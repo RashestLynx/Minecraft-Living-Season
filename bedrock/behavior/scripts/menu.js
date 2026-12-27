@@ -26,6 +26,7 @@ const SWITCHES = [
   ["severeStorms", "Severe storms"],
   ["tornadoes", "Tornadoes (tear up the land, never buildings)"],
   ["foodSpoils", "Food spoils"],
+  ["breedingSeasons", "Breeding seasons (each farm animal has its own months)"],
   ["foggyMornings", "Foggy mornings"],
   ["footprints", "Footprints in the snow"],
 ];

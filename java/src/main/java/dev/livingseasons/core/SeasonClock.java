@@ -41,7 +41,7 @@ public record SeasonClock(double year, double yearPerTick, float windX, float wi
 	public static final String[] STAGES = {"Early Spring", "Mid-Spring", "Late Spring", "Early Summer", "Midsummer", "Late Summer", "Early Fall", "Mid-Fall", "Late Fall", "Early Winter", "Midwinter", "Late Winter"};
 	/** How heavily it snows in each of them: lightly in the snow showers of March and November, most of all in January. */
 	private static final double[] SNOWS = {0.6, 1, 1, 1, 1, 1, 1, 1, 0.6, 0.8, 1.4, 1};
-	private static final String[] MONTHS = {"March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "January", "February"};
+	public static final String[] MONTHS = {"March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "January", "February"};
 	private static final int[] DAYS = {31, 30, 31, 30, 31, 31, 30, 31, 30, 31, 31, 28};
 
 	/** Calendar date, with spring starting on 1 March. */

@@ -18,9 +18,9 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Living Seasons, Java** (1.13.1) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
+| **Living Seasons, Java** (1.14.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Living Seasons, Bedrock** (1.16.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
+| **Living Seasons, Bedrock** (1.17.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
 
 Living Seasons Tornado is now part of Living Seasons. If you had it, or an older Living Seasons, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -36,8 +36,9 @@ packs when you add this. Deer and reindeer that are already in your world stay.
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.13.1** | | Footprints stay on full snow blocks too, not only on layers of snow |
-| 1.13.0 | **1.16.0** | [Sixteen new kinds of furniture](#furniture) for the kitchen, bathroom, living room and study. [A stove that cooks](#cooking) 26 dishes, and a cookbook. On Java, walking on a dune no longer leaves blue snow prints |
+| **1.14.0** | **1.17.0** | [Breeding seasons](#breeding-seasons): farm animals and deer only have young in their own months |
+| 1.13.1 | | Footprints stay on full snow blocks too, not only on layers of snow |
+| 1.13.0 | 1.16.0 | [Sixteen new kinds of furniture](#furniture) for the kitchen, bathroom, living room and study. [A stove that cooks](#cooking) 26 dishes, and a cookbook. On Java, walking on a dune no longer leaves blue snow prints |
 | 1.12.0 | 1.15.0 | [Dunes](#dunes) that wander through the desert. [Deer and reindeer](#deer-and-reindeer): the Deer Mod becomes part of this mod |
 | 1.11.0 | 1.14.0 | [Heaters](#heaters), and two side by side make a long one. [Furniture](#furniture): Living Furniture is part of this mod now. Snow and leaves pile up against the side of a house the wind hits. On Bedrock, the "MB of dynamic properties were saved" warning is really gone: what the mod remembers is packed five times smaller and saved once a minute |
 | | 1.13.1 | A first try at that warning. It could still come up in big worlds |
@@ -66,6 +67,7 @@ packs when you add this. Deer and reindeer that are already in your world stay.
 | **[Heaters](#heaters)** | Coal stoves that warm a whole house. Two side by side join into a long one that reaches farther |
 | **[Furniture](#furniture)** | A whole house of it: couches, chairs, tables, lamps, kitchen counters, a stove, sinks, a bathtub, desks, bookcases, TVs and more: 187 pieces |
 | **[Cooking](#cooking)** | Mix ingredients in the stove and get one of 26 dishes, from bacon and eggs to chocolate cake |
+| **[Breeding seasons](#breeding-seasons)** | Lambs in spring, chicks until September: each farm animal has its own months |
 | **[Deer and reindeer](#deer-and-reindeer)** | Shy deer to hunt, venison to cook, and rare reindeer you can tame, saddle and fly |
 | **[Footprints](#footprints)** | Different tracks for people, hooves, paws and chickens |
 | **Control** | [Settings](#settings) for all of it inside the game, and [commands](#commands) |
@@ -480,6 +482,25 @@ eggs and a raw porkchop make bacon and eggs.
 | Chocolate Donut | 1 cocoa beans, 1 wheat, 1 sugar | Steak and Potatoes | 1 raw beef, 2 potatoes |
 | Fish and Chips | 1 raw cod, 2 potatoes | Venison Roast | 1 raw venison, 1 carrot, 1 sweet berries |
 
+## Breeding seasons
+
+Farm animals and deer only have young in their own months. Feed one at another time and the food stays in your hand, and the game tells
+you when to come back.
+
+| Animal | Months |
+|---|---|
+| Sheep, goat | March to May |
+| Cow, mooshroom | March to July |
+| Pig | March to May, September to November |
+| Chicken, rabbit | March to September |
+| Deer | May to July |
+
+- **Pets, horses and reindeer** still take their food all year.
+- **Young animals** can be fed in any month to make them grow faster.
+- **Deserts, badlands, savannas and jungles** have no seasons, so animals breed there all year.
+
+Turn it off with **Breeding seasons** in the settings. A [harsh winter](#harsh-winter) still stops them.
+
 ## Deer and reindeer
 
 ![A reindeer calf, a saddled reindeer with a rider, a fawn, a doe and a buck](docs/deer.jpg)
@@ -495,7 +516,7 @@ eggs and a raw porkchop make bacon and eggs.
 - **Tame a reindeer** with the food it likes. Each try works one time in three. Then put a saddle on it. Shears take the saddle off.
 - **Fly it.** Hold jump to take off and climb, and go forward to fly where you look. Look down and fly to the ground to land. On the ground it rides like a horse.
 - **Falling off** in the air gives you slow falling, and reindeer never get hurt by a fall.
-- **In winter** deer are as scarce as other animals and have no young. Reindeer do not mind the cold at all.
+- **Fawns** are born from May to July, see [Breeding seasons](#breeding-seasons). In winter deer are as scarce as other animals. Reindeer do not mind the cold at all.
 
 ![Flying a reindeer, with snowflakes behind it](docs/reindeer.jpg)
 
@@ -535,6 +556,7 @@ how harsh winter is, and a switch for each part of the mod.
 | Time passes while you are away | On | The calendar follows the real clock when nobody plays |
 | How far the seasons reach | 32 chunks on Java, 40 on Bedrock | See below |
 | Harsh winter | Normal | Off, Easy, Normal or Hard. See [Harsh winter](#harsh-winter) |
+| Breeding seasons | On | Farm animals only breed in [their own months](#breeding-seasons) |
 | Food spoils | On | [Food](#food) goes bad with the time you play |
 | Falling leaves | On | Trees go bare in fall and grow back in spring |
 | Roofs break | On | Flat roofs give way under eight layers of snow |

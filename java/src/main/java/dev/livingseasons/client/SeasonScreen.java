@@ -41,10 +41,11 @@ public class SeasonScreen extends Screen {
 		GridLayout grid = layout.addToContents(new GridLayout());
 		grid.defaultCellSetting().padding(4, 1, 4, 0).alignHorizontallyCenter();
 		var rows = grid.createRowHelper(2);
-		rows.addChild(new LengthSlider(config.daysPerYear), 2);
+		rows.addChild(new LengthSlider(config.daysPerYear));
 		rows.addChild(toggle("away", config.timePassesWhileAway, 150, (c, on) -> c.timePassesWhileAway = on));
 		rows.addChild(new DistanceSlider(config.seasonDistance));
 		rows.addChild(toggle("food", config.foodSpoils, 150, (c, on) -> c.foodSpoils = on));
+		rows.addChild(toggle("breeding", config.breedingSeasons, 150, (c, on) -> c.breedingSeasons = on));
 		rows.addChild(toggle("leaves", config.leavesFall, 150, (c, on) -> c.leavesFall = on));
 		rows.addChild(toggle("roofs", config.roofsCollapse, 150, (c, on) -> c.roofsCollapse = on));
 		rows.addChild(toggle("avalanches", config.avalanches, 150, (c, on) -> c.avalanches = on));
@@ -126,7 +127,7 @@ public class SeasonScreen extends Screen {
 		private double days;
 
 		LengthSlider(double days) {
-			super(0, 0, 308, 20, Component.empty(), 0);
+			super(0, 0, 150, 20, Component.empty(), 0);
 			this.days = days;
 			int near = 0;
 			for (int i = 0; i < YEARS.length; i++) if (Math.abs(YEARS[i] - days) < Math.abs(YEARS[near] - days)) near = i;
@@ -137,7 +138,7 @@ public class SeasonScreen extends Screen {
 
 		@Override
 		protected void updateMessage() {
-			setMessage(Component.translatable("living_seasons.settings.length", real(days / 4 * 20), Math.round(days / 4)));
+			setMessage(Component.translatable("living_seasons.settings.length", real(days / 4 * 20)));
 		}
 
 		@Override

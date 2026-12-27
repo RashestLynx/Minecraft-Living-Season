@@ -69,6 +69,7 @@ public class LivingSeasons implements ModInitializer {
 		dev.livingseasons.item.Warmth.init();
 		Spoilage.init();
 		Winter.init();
+		dev.livingseasons.world.Breeding.init();
 		ChunkMemory.init();
 		CatchUp.init();
 		Dunes.init();
