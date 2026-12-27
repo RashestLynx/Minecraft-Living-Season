@@ -52,6 +52,8 @@ public class LivingSeasons implements ModInitializer {
 	public static final SimpleParticleType MIST = FabricParticleTypes.simple(true);
 	public static final SimpleParticleType FOOTPRINT = FabricParticleTypes.simple(true);
 	public static final SimpleParticleType SNOW_POWDER = FabricParticleTypes.simple(true);
+	public static final SimpleParticleType HOT_AIR = FabricParticleTypes.simple(true);
+	public static final SimpleParticleType ROOM_SMOKE = FabricParticleTypes.simple(true);
 
 	/** One ring of a tornado, and a scrap it has picked up. Their place in it is passed where others have a speed. */
 	public static final SimpleParticleType FUNNEL = FabricParticleTypes.simple(true);
@@ -67,6 +69,7 @@ public class LivingSeasons implements ModInitializer {
 		ModBlocks.init();
 		dev.livingseasons.metal.Metals.init();
 		dev.livingseasons.item.Flashlight.init();
+		dev.livingseasons.item.Phone.init();
 		dev.livingseasons.lab.Chemistry.init();
 		dev.livingseasons.item.WarmArmor.init();
 		dev.livingseasons.item.Warmth.init();
@@ -83,6 +86,8 @@ public class LivingSeasons implements ModInitializer {
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("mist"), MIST);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("footprint"), FOOTPRINT);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("snow_powder"), SNOW_POWDER);
+		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("hot_air"), HOT_AIR);
+		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("room_smoke"), ROOM_SMOKE);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("funnel"), FUNNEL);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("debris"), DEBRIS);
 		PayloadTypeRegistry.playS2C().register(TornadoPayload.TYPE, TornadoPayload.CODEC);

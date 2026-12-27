@@ -22,6 +22,10 @@ export const DEFAULTS = {
   tornadoes: true,
   /** Fog that gathers before dawn in low land and over water, mostly in spring and fall. */
   foggyMornings: true,
+  /** Air rises over lava and fire and lifts an elytra. */
+  hotAir: true,
+  /** A campfire fills a room with smoke that has no way out. */
+  smoke: true,
   /** Everybody who walks through snow leaves a trail. */
   footprints: true,
   /** A nuke digs a crater and scorches the land around it. Without this it only hurts, and leaves radiation. */

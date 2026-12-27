@@ -55,6 +55,13 @@ public record SeasonClock(double year, double yearPerTick, float windX, float wi
 		return Math.min(364, (int) (wrap(year) / 4 * 365));
 	}
 
+	/** 1 is the first day of the season. */
+	public int dayOfSeason() {
+		int day = dayOfYear(), s = month() / 3;
+		for (int m = 0; m < s * 3; m++) day -= DAYS[m];
+		return day + 1;
+	}
+
 	/** 0 is March. */
 	public int month() {
 		int day = dayOfYear(), m = 0;

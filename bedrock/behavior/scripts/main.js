@@ -6,7 +6,7 @@ import * as Fire from "./fire.js";
 import * as Ice from "./ice.js";
 import * as Leaves from "./leaves.js";
 import { tickWarmth, sweepLights } from "./warmth.js";
-import { tickAmbience } from "./ambience.js";
+import { tickAmbience, daylight } from "./ambience.js";
 import { registerCommands } from "./menu.js";
 import { later } from "./later.js";
 import * as Frost from "./frost.js";
@@ -22,6 +22,9 @@ import * as Lab from "./lab/main.js";
 import * as Reindeer from "./reindeer.js";
 import { tickWinter, tooCold, lookAgain } from "./winter.js";
 import * as Survive from "./survive.js";
+import * as Phone from "./phone.js";
+import * as HotAir from "./hotair.js";
+import * as Smoke from "./smoke.js";
 
 const overworld = (d) => d.id === "minecraft:overworld";
 
@@ -57,6 +60,9 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(tickWinter);
   Flashlight.start();
   every(Flashlight.tick);
+  every(Phone.tick);
+  every(HotAir.tick);
+  every(() => Smoke.tick(daylight));
   Lab.start();
   every(Lab.tick);
 });
@@ -193,5 +199,6 @@ world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
   if (itemStack?.typeId === "lf:cookbook") read(source);
   if (itemStack?.typeId === "ls:metal_handbook") readMetals(source);
   Flashlight.used(source, itemStack);
+  Phone.used(source, itemStack);
   Lab.used(source, itemStack);
 });

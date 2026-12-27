@@ -36,6 +36,7 @@ packs when you add this. Deer and reindeer that are already in your world stay.
 
 | Java | Bedrock | |
 |---|---|---|
+| Next | Next | [A phone](#phone) that shows the season, the temperature and the wind. [Hot air](#hot-air) that lifts your elytra. [Smoke](#smoke) that fills a room without a chimney |
 | **1.15.0** | **1.18.0** | [Metals](#metals): 16 new ores, an Arc Furnace, 21 alloys, a Gunsmith Table and a flashlight. [A laboratory](#laboratory) with all 118 elements, a nuclear reactor and a particle accelerator, and [nukes](#nukes) |
 | 1.14.0 | 1.17.0 | [Breeding seasons](#breeding-seasons): farm animals and deer only have young in their own months |
 | 1.13.1 | | Footprints stay on full snow blocks too, not only on layers of snow |
@@ -72,6 +73,9 @@ packs when you add this. Deer and reindeer that are already in your world stay.
 | **[Deer and reindeer](#deer-and-reindeer)** | Shy deer to hunt, venison to cook, and rare reindeer you can tame, saddle and fly |
 | **[Metals](#metals)** | 16 new ores, every metal there is, 21 alloys, a flashlight, and gun parts for the guns to come |
 | **[Laboratory](#laboratory)** | Seven machines that make all 118 elements, a periodic table that fills in, hazmat suits, [nukes](#nukes) |
+| **[Phone](#phone)** | The season, the temperature and the wind on a phone in your hand |
+| **[Hot air](#hot-air)** | Lava and fire lift you when you fly over them with an elytra |
+| **[Smoke](#smoke)** | A campfire fills a room with smoke unless it has a chimney |
 | **[Footprints](#footprints)** | Different tracks for people, hooves, paws and chickens |
 | **Control** | [Settings](#settings) for all of it inside the game, and [commands](#commands) |
 
@@ -163,6 +167,33 @@ The year has twelve stages, one for each month, and each has its own weather. Ev
 Wind blows all year, in gusts, and changes direction with the weather. It carries leaves, snow and fire.
 
 The fog of a blizzard stays outside: the air in a room is clear, and the whiteout starts beyond the walls.
+
+### Phone
+
+*Coming in the next version.*
+
+![A phone in the hand, with the season, the temperature and the wind in the top left corner of its screen](docs/phone.jpg)
+
+Hold it, and the top left corner of its screen shows the season and its day, the temperature, which way the wind blows as you
+see it, and how far the season is. Below that are the time and the date. The dial goes once around in a year. Beside a fire or a heater
+the temperature goes up. Use it to switch between °C and °F.
+
+```
+I G I     I = Iron Ingot     G = Glass Pane
+I K I     K = Compass
+I R I     R = Redstone Dust
+```
+
+On Java you see it in your hand. On Bedrock it shows on the right side of the screen while you hold it.
+
+### Hot air
+
+*Coming in the next version.*
+
+![Gliding over lava, with the rising air drawn as pale arrows](docs/hot-air.jpg)
+
+Air rises over lava, fire, wildfires, magma blocks and campfires. Glide through it with an elytra and it carries you up: about 40 blocks above
+a single campfire, 64 above a pool of lava. While you wear an elytra you can see it rise. A roof stops it, and it only works in the Overworld.
 
 ### Wildfires
 
@@ -359,6 +390,21 @@ takes 5. A torch in your hand also lights the way.
 
 On Bedrock, a normal torch only fits the main hand. Turn it into a **Hand Torch** by putting it alone in a crafting grid,
 and it goes in the other hand too.
+
+### Smoke
+
+*Coming in the next version.*
+
+![The same room full of smoke, and with a hole in the roof](docs/smoke.jpg)
+
+A campfire in a closed room fills it with smoke, from the ceiling down, in a minute and a half. It does not hurt you, but you can
+hardly see. Smoke leaves through the highest way out:
+
+- A hole in the roof, or a chimney, clears the room. It does not have to be right above the fire.
+- An open door or a hole in the wall clears it down to the top of the opening.
+- Glass, closed doors and closed trapdoors keep it in. Bars and fences do not.
+
+Heaters and furnaces do not smoke, and big halls and caves never fill up.
 
 ### Warm armor
 
@@ -628,6 +674,8 @@ how harsh winter is, and a switch for each part of the mod.
 | Severe storms | On | Half of all thunderstorms |
 | Tornadoes | On | Four in ten severe storms bring one |
 | Foggy mornings | On | [Fog](#foggy-mornings) before sunrise |
+| Hot air | On | [Lava and fire](#hot-air) lift an elytra. On a Java server each player's own setting counts |
+| Smoky rooms | On | Campfires fill rooms without a chimney with [smoke](#smoke). On a Java server each player's own setting counts |
 | Nukes break land | On | Off, [nukes](#nukes) still hurt and leave radiation, but break nothing |
 | Footprints | On | [Tracks](#footprints) in the snow |
 

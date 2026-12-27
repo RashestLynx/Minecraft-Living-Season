@@ -36,6 +36,10 @@ public class SeasonConfig {
 	public boolean tornadoes = true;
 	/** Fog that gathers before dawn in low land and over water, mostly in spring and fall. */
 	public boolean foggyMornings = true;
+	/** Air rises over lava and fire and lifts an elytra. */
+	public boolean hotAir = true;
+	/** A campfire fills a room with smoke that has no way out. */
+	public boolean smoke = true;
 	/** Everybody who walks through snow leaves a trail. */
 	public boolean footprints = true;
 	/** A nuke digs a crater and scorches the land around it. Without this it only hurts, and leaves radiation. */
