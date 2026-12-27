@@ -50,6 +50,23 @@ public class WorkersClientTest implements FabricClientGameTest {
 			context.takeScreenshot("workers");
 			w.getServer().runOnServer(server -> {
 				ServerLevel l = server.overworld();
+				l.getEntitiesOfClass(Worker.class, new net.minecraft.world.phys.AABB(at[0]).inflate(20)).forEach(k -> k.discard());
+				for (int i = 0; i < 12; i++) {
+					var stand = EntityType.HUSK.create(l, EntitySpawnReason.COMMAND);
+					stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(dev.livingseasons.metal.Metals.SPEARS.get(i)));
+					stand.setNoAi(true);
+					stand.snapTo(at[0].getX() + 5.5 - i % 6 * 2, 200, at[0].getZ() + 3.5 + i / 6 * 3, 150, 0);
+					stand.setYHeadRot(150);
+					stand.setYBodyRot(150);
+					l.addFreshEntity(stand);
+					if (i < 9) l.players().getFirst().getInventory().setItem(i, new ItemStack(dev.livingseasons.metal.Metals.SPEARS.get(i + 3)));
+				}
+			});
+			context.waitTicks(20);
+			context.takeScreenshot("spears");
+			w.getServer().runOnServer(server -> server.overworld().getEntitiesOfClass(net.minecraft.world.entity.monster.zombie.Husk.class, new net.minecraft.world.phys.AABB(at[0]).inflate(20)).forEach(k -> k.discard()));
+			w.getServer().runOnServer(server -> {
+				ServerLevel l = server.overworld();
 				BlockPos o = at[0];
 				l.getEntitiesOfClass(Worker.class, new net.minecraft.world.phys.AABB(o).inflate(20)).forEach(k -> k.discard());
 				for (int x = -5; x <= 5; x++) for (int z = 5; z <= 9; z++) {

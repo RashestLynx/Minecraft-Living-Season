@@ -647,5 +647,17 @@
   "living_seasons.worker.no_feed": "There is no feed for the animals in the chest.",
   "living_seasons.worker.no_stove": "I need a stove nearby.",
   "living_seasons.worker.no_food": "There is nothing to cook in the chest.",
-  "living_seasons.worker.no_fuel": "There is no fuel in the chest."
+  "living_seasons.worker.no_fuel": "There is no fuel in the chest.",
+  "item.living_seasons.lead_spear": "Lead Spear",
+  "item.living_seasons.aluminum_spear": "Aluminum Spear",
+  "item.living_seasons.bronze_spear": "Bronze Spear",
+  "item.living_seasons.silver_spear": "Silver Spear",
+  "item.living_seasons.platinum_spear": "Platinum Spear",
+  "item.living_seasons.steel_spear": "Steel Spear",
+  "item.living_seasons.stainless_steel_spear": "Stainless Steel Spear",
+  "item.living_seasons.titanium_spear": "Titanium Spear",
+  "item.living_seasons.titanium_alloy_spear": "Titanium Alloy Spear",
+  "item.living_seasons.uranium_spear": "Uranium Spear",
+  "item.living_seasons.tungsten_spear": "Tungsten Spear",
+  "item.living_seasons.tungsten_carbide_spear": "Tungsten Carbide Spear"
 }
