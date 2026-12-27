@@ -18,9 +18,9 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Living Seasons, Java** (1.15.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
+| **Living Seasons, Java** (1.16.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Living Seasons, Bedrock** (1.18.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
+| **Living Seasons, Bedrock** (1.19.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
 
 Living Seasons Tornado is now part of Living Seasons. If you had it, or an older Living Seasons, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -36,8 +36,8 @@ packs when you add this. Deer and reindeer that are already in your world stay.
 
 | Java | Bedrock | |
 |---|---|---|
-| Next | Next | [A phone](#phone) that shows the season, the temperature and the wind. [Hot air](#hot-air) that lifts your elytra. [Smoke](#smoke) that fills a room without a chimney |
-| **1.15.0** | **1.18.0** | [Metals](#metals): 16 new ores, an Arc Furnace, 21 alloys, a Gunsmith Table and a flashlight. [A laboratory](#laboratory) with all 118 elements, a nuclear reactor and a particle accelerator, and [nukes](#nukes) |
+| **1.16.0** | **1.19.0** | [A phone](#phone) that shows the season, the temperature and the wind. [Hot air](#hot-air) that lifts your elytra. [Smoke](#smoke) that fills a room without a chimney |
+| 1.15.0 | 1.18.0 | [Metals](#metals): 16 new ores, an Arc Furnace, 21 alloys, a Gunsmith Table and a flashlight. [A laboratory](#laboratory) with all 118 elements, a nuclear reactor and a particle accelerator, and [nukes](#nukes) |
 | 1.14.0 | 1.17.0 | [Breeding seasons](#breeding-seasons): farm animals and deer only have young in their own months |
 | 1.13.1 | | Footprints stay on full snow blocks too, not only on layers of snow |
 | 1.13.0 | 1.16.0 | [Sixteen new kinds of furniture](#furniture) for the kitchen, bathroom, living room and study. [A stove that cooks](#cooking) 26 dishes, and a cookbook. On Java, walking on a dune no longer leaves blue snow prints |
@@ -170,8 +170,6 @@ The fog of a blizzard stays outside: the air in a room is clear, and the whiteou
 
 ### Phone
 
-*Coming in the next version.*
-
 ![A phone in the hand, with the season, the temperature and the wind in the top left corner of its screen](docs/phone.jpg)
 
 Hold it, and the top left corner of its screen shows the season and its day, the temperature, which way the wind blows as you
@@ -187,8 +185,6 @@ I R I     R = Redstone Dust
 On Java you see it in your hand. On Bedrock it shows on the right side of the screen while you hold it.
 
 ### Hot air
-
-*Coming in the next version.*
 
 ![Gliding over lava, with the rising air drawn as pale arrows](docs/hot-air.jpg)
 
@@ -392,8 +388,6 @@ On Bedrock, a normal torch only fits the main hand. Turn it into a **Hand Torch*
 and it goes in the other hand too.
 
 ### Smoke
-
-*Coming in the next version.*
 
 ![The same room full of smoke, and with a hole in the roof](docs/smoke.jpg)
 
