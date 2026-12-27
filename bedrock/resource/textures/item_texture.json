@@ -569,6 +569,9 @@
     "ls_bullet_tip": {
       "textures": "textures/items/metals/bullet_tip"
     },
+    "ls_phone": {
+      "textures": "textures/items/phone"
+    },
     "ls_flashlight": {
       "textures": "textures/items/metals/flashlight"
     },

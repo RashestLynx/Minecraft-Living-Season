@@ -35,6 +35,11 @@ export class Clock {
     return [m, day];
   }
 
+  /** Days in a month. */
+  daysIn(m) {
+    return DAYS[m];
+  }
+
   month() {
     return this.calendar()[0];
   }

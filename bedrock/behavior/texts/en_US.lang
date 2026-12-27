@@ -216,6 +216,7 @@ item.ls:magazine=Magazine
 item.ls:scope=Scope
 item.ls:casing=Casing
 item.ls:bullet_tip=Bullet Tip
+item.ls:phone=Phone
 item.ls:flashlight=Flashlight
 item.ls:flashlight_on=Flashlight
 item.ls:metal_handbook=Metal Handbook
