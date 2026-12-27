@@ -29,6 +29,7 @@ public class LivingSeasonsClient implements ClientModInitializer {
 		BlockRenderLayerMap.putBlock(ModBlocks.FLOODWATER, ChunkSectionLayer.CUTOUT);
 		BlockRenderLayerMap.putBlock(ModBlocks.WILDFIRE, ChunkSectionLayer.CUTOUT);
 		BlockRenderLayerMap.putBlock(ModBlocks.THIN_ICE, ChunkSectionLayer.TRANSLUCENT);
+		dev.livingseasons.metal.Metals.ORE_BLOCKS.forEach(b -> BlockRenderLayerMap.putBlock(b, ChunkSectionLayer.CUTOUT));
 		SeasonColors.register();
 		WarmthBar.register();
 		ColdBoxDoors.register();

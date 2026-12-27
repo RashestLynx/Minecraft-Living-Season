@@ -13,12 +13,14 @@
       "dev.livingseasons.test.DunesTest",
       "dev.livingseasons.test.FoodTest",
       "dev.livingseasons.test.WinterTest",
+      "dev.livingseasons.test.MetalsTest",
       "dev.livingfurniture.test.FurnitureTest",
       "dev.livingdeer.test.DeerTest"
     ],
     "fabric-client-gametest": [
       "dev.livingseasons.test.ScreenshotTest",
       "dev.livingseasons.test.DunesClientTest",
+      "dev.livingseasons.test.MetalsClientTest",
       "dev.livingseasons.test.FootprintsClientTest",
       "dev.livingdeer.test.FlightClientTest"
     ]

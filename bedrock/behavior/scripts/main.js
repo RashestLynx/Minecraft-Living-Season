@@ -15,6 +15,9 @@ import * as Fridge from "./fridge.js";
 import * as Heater from "./heater.js";
 import * as Furniture from "./furniture/main.js";
 import { read } from "./cookbook.js";
+import { read as readMetals } from "./metals/handbook.js";
+import * as Ores from "./metals/ores.js";
+import * as Flashlight from "./flashlight.js";
 import * as Reindeer from "./reindeer.js";
 import { tickWinter, tooCold, lookAgain } from "./winter.js";
 import * as Survive from "./survive.js";
@@ -50,6 +53,8 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(Fridge.tickDoors);
   every(Reindeer.tick);
   every(tickWinter);
+  Flashlight.start();
+  every(Flashlight.tick);
 });
 system.beforeEvents.shutdown.subscribe(() => {
   Survive.saveFires();
@@ -133,7 +138,9 @@ world.afterEvents.playerPlaceBlock.subscribe(({ block }) => {
   }
   W.forgetNear(block.x, block.z, 2);
 });
-world.afterEvents.playerBreakBlock.subscribe(({ player, block, brokenBlockPermutation }) => {
+world.afterEvents.blockExplode.subscribe(({ block, explodedBlockPermutation }) => Ores.blownUp(block, explodedBlockPermutation));
+world.afterEvents.playerBreakBlock.subscribe(({ player, block, brokenBlockPermutation, itemStackBeforeBreak }) => {
+  Ores.mined(player, block, brokenBlockPermutation, itemStackBeforeBreak);
   broken(block);
   Fridge.broken(player, block, brokenBlockPermutation);
   const coal = Heater.brokenHeater(block, brokenBlockPermutation);
@@ -179,4 +186,6 @@ function walkOnIce() {
 
 world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
   if (itemStack?.typeId === "lf:cookbook") read(source);
+  if (itemStack?.typeId === "ls:metal_handbook") readMetals(source);
+  Flashlight.used(source, itemStack);
 });
