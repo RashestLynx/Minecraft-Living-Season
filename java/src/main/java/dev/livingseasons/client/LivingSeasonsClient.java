@@ -33,6 +33,8 @@ public class LivingSeasonsClient implements ClientModInitializer {
 		SeasonColors.register();
 		WarmthBar.register();
 		ColdBoxDoors.register();
+		MushroomCloud.register();
+		dev.livingseasons.lab.PeriodicTableBlock.open = () -> Minecraft.getInstance().setScreen(new PeriodicTableScreen());
 		FrostModel.register();
 
 		var particles = ParticleFactoryRegistry.getInstance();
@@ -79,6 +81,7 @@ public class LivingSeasonsClient implements ClientModInitializer {
 			SeasonColors.refresh(mc, level);
 			Ambience.tick(mc, level);
 			Funnel.show(mc, level);
+			MushroomCloud.tick(mc, level);
 			WindSound.keepPlaying(mc, level);
 		});
 	}

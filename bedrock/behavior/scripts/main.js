@@ -18,17 +18,19 @@ import { read } from "./cookbook.js";
 import { read as readMetals } from "./metals/handbook.js";
 import * as Ores from "./metals/ores.js";
 import * as Flashlight from "./flashlight.js";
+import * as Lab from "./lab/main.js";
 import * as Reindeer from "./reindeer.js";
 import { tickWinter, tooCold, lookAgain } from "./winter.js";
 import * as Survive from "./survive.js";
 
 const overworld = (d) => d.id === "minecraft:overworld";
 
-system.beforeEvents.startup.subscribe(({ blockComponentRegistry, customCommandRegistry }) => {
+system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRegistry, customCommandRegistry }) => {
   Fire.registerFire(blockComponentRegistry);
   Fridge.register(blockComponentRegistry);
   Heater.register(blockComponentRegistry);
   Furniture.register(blockComponentRegistry);
+  Lab.register(blockComponentRegistry, itemComponentRegistry);
   registerCommands(customCommandRegistry);
 });
 
@@ -55,6 +57,8 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(tickWinter);
   Flashlight.start();
   every(Flashlight.tick);
+  Lab.start();
+  every(Lab.tick);
 });
 system.beforeEvents.shutdown.subscribe(() => {
   Survive.saveFires();
@@ -129,7 +133,8 @@ world.beforeEvents.playerInteractWithBlock.subscribe(({ block, itemStack }) => {
 });
 
 /** Anything built or dug changes what the seasons see there. */
-world.afterEvents.playerPlaceBlock.subscribe(({ block }) => {
+world.afterEvents.playerPlaceBlock.subscribe(({ player, block }) => {
+  Lab.placed(player, block);
   Fridge.placed(block);
   Heater.placedHeater(block);
   if (block.typeId === Survive.CAMPFIRE && overworld(block.dimension)) {
@@ -188,4 +193,5 @@ world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
   if (itemStack?.typeId === "lf:cookbook") read(source);
   if (itemStack?.typeId === "ls:metal_handbook") readMetals(source);
   Flashlight.used(source, itemStack);
+  Lab.used(source, itemStack);
 });

@@ -29,6 +29,7 @@ const SWITCHES = [
   ["breedingSeasons", "Breeding seasons (each farm animal has its own months)"],
   ["foggyMornings", "Foggy mornings"],
   ["footprints", "Footprints in the snow"],
+  ["nukesBreakLand", "Nukes break land (off: they still hurt and leave radiation)"],
 ];
 
 function real(minutes) {

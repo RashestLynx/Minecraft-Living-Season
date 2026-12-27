@@ -14,13 +14,13 @@ spoils, winter is a fight, and storms bring tornadoes. With heaters and furnitur
 
 ## Download
 
-These links always give you the newest version, with everything in it: seasons, food and winter, severe storms and tornadoes, heaters, furniture, deer and dunes.
+These links always give you the newest version, with everything in it: seasons, food and winter, severe storms and tornadoes, heaters, furniture, deer, dunes, metals and a laboratory.
 
 | | For | Direct download |
 |---|---|---|
-| **Living Seasons, Java** (1.14.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
+| **Living Seasons, Java** (1.15.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Living Seasons, Bedrock** (1.17.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
+| **Living Seasons, Bedrock** (1.18.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
 
 Living Seasons Tornado is now part of Living Seasons. If you had it, or an older Living Seasons, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -36,7 +36,8 @@ packs when you add this. Deer and reindeer that are already in your world stay.
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.14.0** | **1.17.0** | [Breeding seasons](#breeding-seasons): farm animals and deer only have young in their own months |
+| **1.15.0** | **1.18.0** | [Metals](#metals): 16 new ores, an Arc Furnace, 21 alloys, a Gunsmith Table and a flashlight. [A laboratory](#laboratory) with all 118 elements, a nuclear reactor and a particle accelerator, and [nukes](#nukes) |
+| 1.14.0 | 1.17.0 | [Breeding seasons](#breeding-seasons): farm animals and deer only have young in their own months |
 | 1.13.1 | | Footprints stay on full snow blocks too, not only on layers of snow |
 | 1.13.0 | 1.16.0 | [Sixteen new kinds of furniture](#furniture) for the kitchen, bathroom, living room and study. [A stove that cooks](#cooking) 26 dishes, and a cookbook. On Java, walking on a dune no longer leaves blue snow prints |
 | 1.12.0 | 1.15.0 | [Dunes](#dunes) that wander through the desert. [Deer and reindeer](#deer-and-reindeer): the Deer Mod becomes part of this mod |
@@ -69,6 +70,8 @@ packs when you add this. Deer and reindeer that are already in your world stay.
 | **[Cooking](#cooking)** | Mix ingredients in the stove and get one of 26 dishes, from bacon and eggs to chocolate cake |
 | **[Breeding seasons](#breeding-seasons)** | Lambs in spring, chicks until September: each farm animal has its own months |
 | **[Deer and reindeer](#deer-and-reindeer)** | Shy deer to hunt, venison to cook, and rare reindeer you can tame, saddle and fly |
+| **[Metals](#metals)** | 16 new ores, every metal there is, 21 alloys, a flashlight, and gun parts for the guns to come |
+| **[Laboratory](#laboratory)** | Seven machines that make all 118 elements, a periodic table that fills in, hazmat suits, [nukes](#nukes) |
 | **[Footprints](#footprints)** | Different tracks for people, hooves, paws and chickens |
 | **Control** | [Settings](#settings) for all of it inside the game, and [commands](#commands) |
 
@@ -522,6 +525,62 @@ Turn it off with **Breeding seasons** in the settings. A [harsh winter](#harsh-w
 
 The names in the game are those of the Deer Mod, so on Bedrock the animals already in your world stay when you take that pack out and use this one.
 
+## Metals
+
+16 new ores lie in the ground, in stone and in deepslate: aluminum, tin, zinc, lead, silver, nickel, manganese, magnesium, lithium,
+chromium, titanium, molybdenum, tungsten, platinum, uranium and rare earth. Mine them with a stone pickaxe; the hard ones need an iron one.
+They are only in land nobody has explored yet.
+
+- Raw ore of the softer metals melts in any furnace. The **Arc Furnace** melts all of them, and rarer metals turn up now and then in what
+  it melts: gallium in aluminum, palladium in nickel and platinum, and so on.
+- It also mixes **21 alloys**. Two iron ingots and a coal make steel. Tungsten and a few others take a hotter fire: a blaze rod or lava.
+- The **Gunsmith Table** makes gun parts from them. Guns come in a later version.
+- The **flashlight** lights what you point it at. Use it to turn it on and off.
+- The **Metal Handbook**, a book and an iron ingot, tells where every metal comes from and what goes into every alloy.
+
+## Laboratory
+
+![The machines of the laboratory, with two bombs beside them](docs/laboratory.jpg)
+
+Metals are 63 of the 118 elements. These machines make the rest:
+
+| Machine | What it does | Power |
+|---|---|---|
+| **Chemistry Lab** | Splits things into elements and mixes elements into useful things | None |
+| **Air Separator** | Fills empty Gas Tanks with nitrogen, oxygen, argon, neon, krypton or xenon | Yes |
+| **Electrolyzer** | Splits water into hydrogen and oxygen, and salt into chlorine and sodium | Yes |
+| **Gas Well** | Fills Gas Tanks with helium. Only below height 0 | Yes |
+| **Centrifuge** | Enriches uranium | Yes |
+| **Nuclear Reactor** | Burns one Fuel Rod a day and makes the heavy elements | Makes it |
+| **Particle Accelerator** | Shoots elements at each other and makes the 18 heaviest | A lot |
+
+Put what they need inside and close them. For power, put in redstone (4 jobs), a redstone block (36) or a battery (100). Within 16 blocks of a
+running reactor all machines have free power.
+
+- Hang up a **Periodic Table** and use it. Every element you have carried lights up, and it says where the others come from.
+- The **Chemistry Handbook**, a book and a glass bottle, has every recipe of every machine.
+- The Chemistry Lab also makes **fertilizer** (grows nine crops at once), **medicine**, **batteries**, **plastic**, **glow sticks** and
+  **dry ice** (puts out fires and freezes water).
+
+**Radiation:** jars with a yellow lid, enriched uranium, fuel rods and running reactors make you ill, and so does the ground where a nuke went off. A
+**Gas Mask**, **Hazmat Suit**, **Pants** and **Boots** together keep all of it out. Medicine helps, and a **Geiger Counter** in your hand
+shows how bad it is.
+
+![Every recipe for the crafting table](docs/recipes-lab.png)
+
+## Nukes
+
+![A mushroom cloud over a jungle](docs/nuke.jpg)
+
+Set one down and choose 30, 60 or 120 seconds. On Java, use it to choose, and sneak and use it with an empty hand to start or stop it. On Bedrock,
+use it and pick from the menu; use it again to stop it. Then run.
+
+A Nuke hurts everything within 48 blocks and digs a crater 48 blocks across. A Hydrogen Bomb reaches 80 blocks and digs one 80 across. The land
+around it burns, and the place stays radioactive for three days. Walls between you and the blast help.
+
+**A crater is for good.** Back up your world first, or turn off **Nukes break land** in the [settings](#settings). On a server, anybody who can
+craft one can set it off, so turn it off there if you do not trust everybody.
+
 ## How to keep your roof
 
 - Build it sloped, out of stairs. It sheds snow at four layers.
@@ -569,6 +628,7 @@ how harsh winter is, and a switch for each part of the mod.
 | Severe storms | On | Half of all thunderstorms |
 | Tornadoes | On | Four in ten severe storms bring one |
 | Foggy mornings | On | [Fog](#foggy-mornings) before sunrise |
+| Nukes break land | On | Off, [nukes](#nukes) still hurt and leave radiation, but break nothing |
 | Footprints | On | [Tracks](#footprints) in the snow |
 
 **How far the seasons reach (Java):** as far as you can see. Land in the distance gets its snow, ice and bare trees a piece at

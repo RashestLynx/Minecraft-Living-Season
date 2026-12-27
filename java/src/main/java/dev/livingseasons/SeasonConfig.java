@@ -38,6 +38,8 @@ public class SeasonConfig {
 	public boolean foggyMornings = true;
 	/** Everybody who walks through snow leaves a trail. */
 	public boolean footprints = true;
+	/** A nuke digs a crater and scorches the land around it. Without this it only hurts, and leaves radiation. */
+	public boolean nukesBreakLand = true;
 	/** How many chunks away the land has seasons. Only land the game shows (its render distance) can have them. */
 	public int seasonDistance = 32;
 	/** Average number of dry-lightning strikes near each player during a summer drought. 0 disables them. */

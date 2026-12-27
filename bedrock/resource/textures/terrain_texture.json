@@ -729,6 +729,105 @@
     },
     "ls_gun_drawer": {
       "textures": "textures/blocks/metals/gun_drawer"
+    },
+    "ls_c_stickend": {
+      "textures": "textures/blocks/lab/c_stickend"
+    },
+    "ls_c_panel": {
+      "textures": "textures/blocks/lab/c_panel"
+    },
+    "ls_c_fan": {
+      "textures": "textures/blocks/lab/c_fan"
+    },
+    "ls_c_grey": {
+      "textures": "textures/blocks/lab/c_grey"
+    },
+    "ls_c_conc": {
+      "textures": "textures/blocks/lab/c_conc"
+    },
+    "ls_c_glass": {
+      "textures": "textures/blocks/lab/c_glass"
+    },
+    "ls_c_beam": {
+      "textures": "textures/blocks/lab/c_beam"
+    },
+    "ls_c_ring": {
+      "textures": "textures/blocks/lab/c_ring"
+    },
+    "ls_c_liqp": {
+      "textures": "textures/blocks/lab/c_liqp"
+    },
+    "ls_c_copper": {
+      "textures": "textures/blocks/lab/c_copper"
+    },
+    "ls_c_dark": {
+      "textures": "textures/blocks/lab/c_dark"
+    },
+    "ls_c_green": {
+      "textures": "textures/blocks/lab/c_green"
+    },
+    "ls_c_liqb": {
+      "textures": "textures/blocks/lab/c_liqb"
+    },
+    "ls_c_chart": {
+      "textures": "textures/blocks/lab/c_chart"
+    },
+    "ls_c_core": {
+      "textures": "textures/blocks/lab/c_core"
+    },
+    "ls_c_sink": {
+      "textures": "textures/blocks/lab/c_sink"
+    },
+    "ls_c_chartback": {
+      "textures": "textures/blocks/lab/c_chartback"
+    },
+    "ls_c_stick": {
+      "textures": "textures/blocks/lab/c_stick"
+    },
+    "ls_c_white": {
+      "textures": "textures/blocks/lab/c_white"
+    },
+    "ls_c_beam_lit": {
+      "textures": "textures/blocks/lab/c_beam_lit"
+    },
+    "ls_c_yellow": {
+      "textures": "textures/blocks/lab/c_yellow"
+    },
+    "ls_c_top": {
+      "textures": "textures/blocks/lab/c_top"
+    },
+    "ls_c_door": {
+      "textures": "textures/blocks/lab/c_door"
+    },
+    "ls_c_liqo": {
+      "textures": "textures/blocks/lab/c_liqo"
+    },
+    "ls_c_panel_lit": {
+      "textures": "textures/blocks/lab/c_panel_lit"
+    },
+    "ls_c_liqg": {
+      "textures": "textures/blocks/lab/c_liqg"
+    },
+    "ls_c_gauge": {
+      "textures": "textures/blocks/lab/c_gauge"
+    },
+    "ls_c_haz": {
+      "textures": "textures/blocks/lab/c_haz"
+    },
+    "ls_c_steel": {
+      "textures": "textures/blocks/lab/c_steel"
+    },
+    "ls_c_red": {
+      "textures": "textures/blocks/lab/c_red"
+    },
+    "ls_c_blue": {
+      "textures": "textures/blocks/lab/c_blue"
+    },
+    "ls_c_rad": {
+      "textures": "textures/blocks/lab/c_rad"
+    },
+    "ls_c_core_lit": {
+      "textures": "textures/blocks/lab/c_core_lit"
     }
   }
 }

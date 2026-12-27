@@ -83,6 +83,15 @@
     "living_seasons:electrum_block",
     "living_seasons:solder_block",
     "living_seasons:tungsten_carbide_block",
-    "living_seasons:arc_furnace"
+    "living_seasons:arc_furnace",
+    "living_seasons:chemistry_lab",
+    "living_seasons:air_separator",
+    "living_seasons:electrolyzer",
+    "living_seasons:gas_well",
+    "living_seasons:centrifuge",
+    "living_seasons:nuclear_reactor",
+    "living_seasons:particle_accelerator",
+    "living_seasons:nuke",
+    "living_seasons:hydrogen_bomb"
   ]
 }

@@ -14,6 +14,7 @@
       "dev.livingseasons.test.FoodTest",
       "dev.livingseasons.test.WinterTest",
       "dev.livingseasons.test.MetalsTest",
+      "dev.livingseasons.test.ChemistryTest",
       "dev.livingfurniture.test.FurnitureTest",
       "dev.livingdeer.test.DeerTest"
     ],
@@ -21,6 +22,7 @@
       "dev.livingseasons.test.ScreenshotTest",
       "dev.livingseasons.test.DunesClientTest",
       "dev.livingseasons.test.MetalsClientTest",
+      "dev.livingseasons.test.ChemistryClientTest",
       "dev.livingseasons.test.FootprintsClientTest",
       "dev.livingdeer.test.FlightClientTest"
     ]

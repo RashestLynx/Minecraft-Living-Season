@@ -21,8 +21,8 @@ import java.util.function.ToIntFunction;
 
 /** Cooks what lies in it, while nobody has it open: dishes first, then whatever is raw. */
 public class StoveEntity extends StorageEntity {
-	/** Ticks between two looks, and looks until something is done: five seconds, twice as fast as a furnace. */
-	private static final int LOOK = 20, DONE = 5;
+	/** Ticks between two looks. */
+	private static final int LOOK = 20;
 	/** How many things the fire still cooks, and how far this one is. */
 	protected int heat;
 	private int done;
@@ -60,12 +60,12 @@ public class StoveEntity extends StorageEntity {
 		if (s.getValue(StorageBlock.OPEN)) return;
 		Job job = job(level);
 		boolean on = job != null && fire(job);
-		if (s.getValue(StoveBlock.LIT) != on) level.setBlock(pos, s.setValue(StoveBlock.LIT, on), Block.UPDATE_ALL);
+		if (s.getValue(StoveBlock.LIT) != glows(on)) level.setBlock(pos, s.setValue(StoveBlock.LIT, glows(on)), Block.UPDATE_ALL);
 		if (!on) {
 			done = 0;
 			return;
 		}
-		if (++done < DONE) {
+		if (++done < looks()) {
 			setChanged();
 			return;
 		}
@@ -75,6 +75,16 @@ public class StoveEntity extends StorageEntity {
 		finish(level, job);
 		setChanged();
 		level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.2F, 1.8F);
+	}
+
+	/** Looks until something is done: five seconds, twice as fast as a furnace. */
+	protected int looks() {
+		return 5;
+	}
+
+	/** Whether it looks as if it is on. */
+	protected boolean glows(boolean working) {
+		return working;
 	}
 
 	/** Whether there is a fire for this, with new fuel on it if it has gone out. */

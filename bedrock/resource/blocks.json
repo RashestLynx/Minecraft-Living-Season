@@ -828,5 +828,38 @@
   },
   "ls:gunsmith_table": {
     "sound": "wood"
+  },
+  "ls:chemistry_lab": {
+    "sound": "iron"
+  },
+  "ls:air_separator": {
+    "sound": "iron"
+  },
+  "ls:electrolyzer": {
+    "sound": "iron"
+  },
+  "ls:gas_well": {
+    "sound": "iron"
+  },
+  "ls:centrifuge": {
+    "sound": "iron"
+  },
+  "ls:nuclear_reactor": {
+    "sound": "iron"
+  },
+  "ls:particle_accelerator": {
+    "sound": "iron"
+  },
+  "ls:nuke": {
+    "sound": "iron"
+  },
+  "ls:hydrogen_bomb": {
+    "sound": "iron"
+  },
+  "ls:glow_stick": {
+    "sound": "candle"
+  },
+  "ls:periodic_table": {
+    "sound": "wood"
   }
 }

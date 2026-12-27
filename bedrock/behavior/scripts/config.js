@@ -24,6 +24,8 @@ export const DEFAULTS = {
   foggyMornings: true,
   /** Everybody who walks through snow leaves a trail. */
   footprints: true,
+  /** A nuke digs a crater and scorches the land around it. Without this it only hurts, and leaves radiation. */
+  nukesBreakLand: true,
   /** Food goes bad with the time played. */
   foodSpoils: true,
   /** How hard winter is on people: 0 off, 1 easy, 2 normal, 3 hard. */

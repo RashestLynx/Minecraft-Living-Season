@@ -67,6 +67,7 @@ public class LivingSeasons implements ModInitializer {
 		ModBlocks.init();
 		dev.livingseasons.metal.Metals.init();
 		dev.livingseasons.item.Flashlight.init();
+		dev.livingseasons.lab.Chemistry.init();
 		dev.livingseasons.item.WarmArmor.init();
 		dev.livingseasons.item.Warmth.init();
 		Spoilage.init();
@@ -97,6 +98,8 @@ public class LivingSeasons implements ModInitializer {
 		ServerTickEvents.START_SERVER_TICK.register(server -> CatchUp.tickStarts());
 		ServerTickEvents.END_WORLD_TICK.register(level -> {
 			for (var player : level.players()) dev.livingseasons.block.HeldLightBlock.follow(level, player);
+			dev.livingseasons.lab.Nukes.tick(level);
+			dev.livingseasons.lab.Radiation.tick(level);
 			if (level.dimension() == ServerLevel.OVERWORLD) SeasonEngine.tick(level);
 		});
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
@@ -123,7 +126,7 @@ public class LivingSeasons implements ModInitializer {
 			var held = player.getItemInHand(hand);
 			// Nor does anything take root in frozen ground.
 			boolean sowing = held.getItem() instanceof BlockItem seed && seed.getBlock().defaultBlockState().is(BlockTags.CROPS) && level.getBlockState(pos).is(Blocks.FARMLAND);
-			if (!sowing && !held.is(Items.BONE_MEAL) || level.dimension() != ServerLevel.OVERWORLD
+			if (!sowing && !held.is(Items.BONE_MEAL) && !held.is(dev.livingseasons.lab.Chemistry.FERTILIZER) || level.dimension() != ServerLevel.OVERWORLD
 				|| !Seasonal.is(level.getBiome(pos).value()) || !SeasonClock.current.dormant(pos.getY())) return InteractionResult.PASS;
 			player.displayClientMessage(Component.translatable("living_seasons.winter.frozen"), true);
 			return InteractionResult.FAIL;
