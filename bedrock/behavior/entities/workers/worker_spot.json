@@ -67,10 +67,6 @@
           }
         ]
       },
-      "minecraft:pushable": {
-        "is_pushable": false,
-        "is_pushable_by_piston": false
-      },
       "minecraft:fire_immune": {},
       "minecraft:breathable": {
         "breathes_water": true
