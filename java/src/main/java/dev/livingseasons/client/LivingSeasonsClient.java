@@ -34,6 +34,7 @@ public class LivingSeasonsClient implements ClientModInitializer {
 		WarmthBar.register();
 		ColdBoxDoors.register();
 		MushroomCloud.register();
+		WorkerRenderer.register();
 		dev.livingseasons.lab.PeriodicTableBlock.open = () -> Minecraft.getInstance().setScreen(new PeriodicTableScreen());
 		FrostModel.register();
 

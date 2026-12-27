@@ -20,6 +20,7 @@ import * as Ores from "./metals/ores.js";
 import * as Flashlight from "./flashlight.js";
 import * as Lab from "./lab/main.js";
 import * as Reindeer from "./reindeer.js";
+import * as Workers from "./workers/main.js";
 import { tickWinter, tooCold, lookAgain } from "./winter.js";
 import * as Survive from "./survive.js";
 
@@ -31,6 +32,7 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRe
   Heater.register(blockComponentRegistry);
   Furniture.register(blockComponentRegistry);
   Lab.register(blockComponentRegistry, itemComponentRegistry);
+  Workers.register(itemComponentRegistry);
   registerCommands(customCommandRegistry);
 });
 
@@ -59,6 +61,8 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(Flashlight.tick);
   Lab.start();
   every(Lab.tick);
+  Workers.start();
+  every(Workers.tick);
 });
 system.beforeEvents.shutdown.subscribe(() => {
   Survive.saveFires();
@@ -100,13 +104,15 @@ world.afterEvents.playerInteractWithBlock.subscribe(({ player, block }) => {
   if (overworld(block.dimension)) W.forget(block.x, block.z);
 });
 world.beforeEvents.playerInteractWithEntity.subscribe((e) => {
-  if (Survive.refuses(e.player, e.target, e.itemStack)) e.cancel = true;
+  if (Workers.touched(e.player, e.target, e.itemStack) || Survive.refuses(e.player, e.target, e.itemStack)) e.cancel = true;
   else Fridge.touched(e.player, e.target);
 });
 // The window itself opening and closing says it best, where the game tells us.
 world.afterEvents.entityContainerOpened?.subscribe((e) => Fridge.touched(e.openSource?.entity, e.entity));
 world.afterEvents.entityContainerClosed?.subscribe((e) => Fridge.left(e.closeSource?.entity, e.entity));
 world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Fridge.loaded(entity));
+world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Workers.loaded(entity));
+world.afterEvents.entityDie.subscribe(({ deadEntity }) => deadEntity && Workers.died(deadEntity));
 world.afterEvents.entityHitEntity.subscribe(({ damagingEntity, hitEntity }) => Fridge.struck(damagingEntity, hitEntity));
 world.afterEvents.itemStartUse.subscribe(({ source }) => eating(source, true));
 world.afterEvents.itemStopUse.subscribe(({ source }) => eating(source, false));

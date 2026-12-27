@@ -68,6 +68,7 @@ public class LivingSeasons implements ModInitializer {
 		dev.livingseasons.metal.Metals.init();
 		dev.livingseasons.item.Flashlight.init();
 		dev.livingseasons.lab.Chemistry.init();
+		dev.livingseasons.worker.Workers.init();
 		dev.livingseasons.item.WarmArmor.init();
 		dev.livingseasons.item.Warmth.init();
 		Spoilage.init();

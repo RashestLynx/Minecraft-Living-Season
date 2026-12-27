@@ -310,3 +310,7 @@ tile.ls:nuke.name=Nuke
 tile.ls:hydrogen_bomb.name=Hydrogen Bomb
 tile.ls:glow_stick.name=Glow Stick
 tile.ls:periodic_table.name=Periodic Table
+item.ls:farmer_egg=Farmer Egg
+item.ls:breeder_egg=Breeder Egg
+item.ls:cook_egg=Cook Egg
+entity.ls:worker.name=Hired Villager

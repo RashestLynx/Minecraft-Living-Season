@@ -787,6 +787,15 @@
     },
     "ls_chemistry_handbook": {
       "textures": "textures/items/lab/chemistry_handbook"
+    },
+    "ls_farmer_egg": {
+      "textures": "textures/items/ls_farmer_egg"
+    },
+    "ls_breeder_egg": {
+      "textures": "textures/items/ls_breeder_egg"
+    },
+    "ls_cook_egg": {
+      "textures": "textures/items/ls_cook_egg"
     }
   }
 }
