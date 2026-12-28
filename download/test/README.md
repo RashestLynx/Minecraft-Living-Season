@@ -7,5 +7,5 @@ The last test version stays here, as it was:
 
 | | Download |
 |---|---|
-| Java 1.19.0-test.2 (1.21.11, Fabric) | [living-seasons-test-java.jar](https://raw.githubusercontent.com/RashestLynx/Living-Season/main/download/test/living-seasons-test-java.jar) |
-| Bedrock 1.21.91 | [living-seasons-test-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Living-Season/main/download/test/living-seasons-test-bedrock.mcaddon) |
+| Java 1.19.0-test.2 (1.21.11, Fabric) | [living-seasons-test-java.jar](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/main/download/test/living-seasons-test-java.jar) |
+| Bedrock 1.21.91 | [living-seasons-test-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/main/download/test/living-seasons-test-bedrock.mcaddon) |
