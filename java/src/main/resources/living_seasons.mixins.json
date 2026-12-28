@@ -15,16 +15,15 @@
     "CampfireBlockMixin",
     "CampfireBlockEntityMixin",
     "PathfinderMobMixin",
-    "CompoundContainerAccessor"
+    "CompoundContainerAccessor",
+    "BlockEntityMixin"
   ],
   "client": [
     "client.AtmosphericFogMixin",
-    "client.PlayerScopeMixin",
-    "client.AbstractClientPlayerMixin",
-    "client.AvatarRendererMixin",
-    "client.ItemInHandRendererMixin",
     "client.SkyRendererMixin",
     "client.SpecialModelRenderersAccessor"
   ],
-  "injectors": { "defaultRequire": 1 }
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

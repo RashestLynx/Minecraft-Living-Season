@@ -130,7 +130,7 @@ public class Dunes {
 
 	/** Wild things that sand buries, and that are there again when it has gone. */
 	private static boolean coverable(BlockState s) {
-		return s.isAir() || s.is(ModBlocks.DUNE_SAND) || s.is(ModBlocks.HELD_LIGHT) || s.is(Blocks.DEAD_BUSH) || s.is(Blocks.SHORT_DRY_GRASS) || s.is(Blocks.TALL_DRY_GRASS) || s.is(Blocks.CACTUS) || s.is(Blocks.CACTUS_FLOWER);
+		return s.isAir() || s.is(ModBlocks.DUNE_SAND) || s.is(ModBlocks.CARRIED_LIGHT) || s.is(Blocks.DEAD_BUSH) || s.is(Blocks.SHORT_DRY_GRASS) || s.is(Blocks.TALL_DRY_GRASS) || s.is(Blocks.CACTUS) || s.is(Blocks.CACTUS_FLOWER);
 	}
 
 	private static boolean canLie(ServerLevel level, int x, int g, int z) {
@@ -171,7 +171,7 @@ public class Dunes {
 			if (n > 0 && !was.is(ModBlocks.DUNE_SAND)) {
 				uproot(level, p);
 				for (Direction d : Direction.Plane.HORIZONTAL) uproot(level, p.relative(d));
-				if (!was.isAir() && !was.is(ModBlocks.HELD_LIGHT) && !was.is(Blocks.CACTUS)) ChunkMemory.of(c).put(p, was);
+				if (!was.isAir() && !was.is(ModBlocks.CARRIED_LIGHT) && !was.is(Blocks.CACTUS)) ChunkMemory.of(c).put(p, was);
 			}
 			BlockState now = n > 0 ? ModBlocks.DUNE_SAND.defaultBlockState().setValue(DuneSandBlock.LAYERS, n) : was.is(ModBlocks.DUNE_SAND) ? Blocks.AIR.defaultBlockState() : was;
 			if (was != now) level.setBlock(p, now, QUIET);

@@ -1,4 +1,4 @@
-import { world, system, ItemStack } from "@minecraft/server";
+import { world, system, ItemStack, ItemTypes } from "@minecraft/server";
 import * as W from "./world.js";
 import { config } from "./config.js";
 import { now } from "./clock.js";
@@ -294,6 +294,14 @@ const STEPS = [
   ["axe", [AXE]], ["hides", ["helmet", "chestplate", "leggings", "boots"].map((p) => "ls:warm_leather_" + p)], ["meat", ["ls:dried_meat"]],
   ["bronze", ["ls:bronze_ingot"]], ["iron", ["minecraft:iron_ingot"]], ["steel", ["ls:steel_ingot"]], ["electric", ["ls:battery"]], ["modern", ["ls:phone"]], ["atomic", ["ls:nuclear_reactor"]],
 ];
+/** The ages that come with Living Weapons are left out where it is missing: then iron leads straight to today. */
+let steps, without;
+function known() {
+  if (steps) return steps;
+  steps = STEPS.filter(([, items]) => items.some((i) => ItemTypes.get(i)));
+  without = new Set(STEPS.filter((s) => !steps.includes(s)).map(([k]) => k));
+  return steps;
+}
 const WORN = ["Head", "Chest", "Legs", "Feet"];
 const reachedBy = (p) => new Set(String(p.getDynamicProperty("ls:ages") ?? "").split(" ").filter(Boolean));
 
@@ -311,14 +319,16 @@ function reach(player, step) {
 
 /** What to do next, in words: the next age, or any step. */
 function next(player, ages) {
-  const have = reachedBy(player), i = Object.keys(AGES).find((k) => k !== "stone" && !have.has(k) && (!ages || AGES[k][2]));
+  known();
+  const have = reachedBy(player), i = Object.keys(AGES).find((k) => k !== "stone" && !without.has(k) && !have.has(k) && (!ages || AGES[k][2]));
   return i ? AGES[i][1] : "You made it back to today.";
 }
 
 /** The whole list, for the menu. */
 export function progress(player) {
+  known();
   const have = reachedBy(player);
-  return Object.entries(AGES).map(([k, [name, goal]]) => (have.has(k) ? `\u00a7a${name}\u00a7r` : `\u00a77${name}\u00a7r: ${goal}`)).join("\n");
+  return Object.entries(AGES).filter(([k]) => !without.has(k)).map(([k, [name, goal]]) => (have.has(k) ? `\u00a7a${name}\u00a7r` : `\u00a77${name}\u00a7r: ${goal}`)).join("\n");
 }
 
 export function tick() {
@@ -329,7 +339,7 @@ export function tick() {
     const bag = p.getComponent("minecraft:inventory")?.container, worn = p.getComponent("minecraft:equippable"), held = new Set();
     for (let i = 0; i < (bag?.size ?? 0); i++) held.add(bag.getItem(i)?.typeId);
     for (const s of WORN) held.add(worn?.getEquipment(s)?.typeId);
-    for (const [step, items] of STEPS) {
+    for (const [step, items] of known()) {
       if (items.some((i) => held.has(i))) reach(p, step);
       if (AGES[step][2] && !reachedBy(p).has(step)) break;
     }

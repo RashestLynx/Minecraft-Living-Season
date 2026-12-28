@@ -127,7 +127,7 @@ public class SnowPhysics {
 			BlockPos p = base.above(i);
 			BlockState was = level.getBlockState(p);
 			int n = Math.clamp(layers - i * 8, 0, 8);
-			if (n > 0 && !isSnow(was) && !was.isAir() && !was.is(ModBlocks.LEAF_PILE) && !was.is(ModBlocks.HELD_LIGHT)) {
+			if (n > 0 && !isSnow(was) && !was.isAir() && !was.is(ModBlocks.LEAF_PILE) && !was.is(ModBlocks.CARRIED_LIGHT)) {
 				if (!isCrop(was) && (i == 0 || was.getBlock() instanceof DoublePlantBlock)) memory.put(p, was);
 				if (was.getBlock() instanceof DoublePlantBlock && level.getBlockState(p.above()).is(was.getBlock())) {
 					if (!isCrop(was)) memory.put(p.above(), level.getBlockState(p.above()));
@@ -156,7 +156,7 @@ public class SnowPhysics {
 			BlockState s = e.getValue();
 			if (s.getBlock() instanceof LeavesBlock || !s.getFluidState().isEmpty()) continue;
 			BlockState there = level.getBlockState(e.getKey());
-			if (isSnow(there) || there.is(ModBlocks.FLOODWATER) || there.is(ModBlocks.HELD_LIGHT)) continue;
+			if (isSnow(there) || there.is(ModBlocks.FLOODWATER) || there.is(ModBlocks.CARRIED_LIGHT)) continue;
 			memory.forget(e.getKey());
 			boolean upper = s.hasProperty(DoublePlantBlock.HALF) && level.getBlockState(e.getKey().below()).is(s.getBlock());
 			if (there.isAir() && (upper || s.canSurvive(level, e.getKey()))) level.setBlock(e.getKey(), s, QUIET);

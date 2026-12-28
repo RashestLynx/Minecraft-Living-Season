@@ -1,4 +1,4 @@
-import { cooks, shopping, burns, fuelOf } from "../furniture/stove.js";
+import { cooks, shopping, burns, fuelOf } from "./stove.js";
 import { blocks, count, move, store, slots, lid, inside } from "./chests.js";
 
 /** Carries food and fuel from the chest to the stove, and what is done back again. */
@@ -30,7 +30,7 @@ export function find(me) {
   // Somebody is at it.
   if (stove.b.permutation.getState("lf:open")) return "idle";
   const c = inside(helper), busy = cooks(c);
-  if (busy && burns(helper)) return "cooking";
+  if (busy && burns(stove.b, helper)) return "cooking";
   if (!busy && count(c, (id) => !fuelOf(id))) return { at, act() {
     const from = inside(helper);
     if (from) move(from, bag, (id) => !fuelOf(id));
@@ -39,8 +39,8 @@ export function find(me) {
   const list = busy ? new Map() : shopping(chest.get());
   if (!busy && !list.size) return "no_food";
   let fuel;
-  if (!burns(helper)) for (const [, s] of slots(chest.get())) if (fuelOf(s.typeId)) fuel ??= s.typeId;
-  if (!fuel && !burns(helper)) return "no_fuel";
+  if (!burns(stove.b, helper)) for (const [, s] of slots(chest.get())) if (fuelOf(s.typeId)) fuel ??= s.typeId;
+  if (!fuel && !burns(stove.b, helper)) return "no_fuel";
   return { at: chest.at, act() {
     const from = chest.get();
     if (!from) return;

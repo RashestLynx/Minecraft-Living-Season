@@ -86,7 +86,6 @@ public class SeasonScreen extends Screen {
 		rows.addChild(rule(toggle("footprints", config.footprints, wide, (c, on) -> c.footprints = on)));
 		rows.addChild(rule(toggle("hotAir", config.hotAir, wide, (c, on) -> c.hotAir = on)));
 		rows.addChild(rule(toggle("smoke", config.smoke, wide, (c, on) -> c.smoke = on)));
-		rows.addChild(rule(toggle("nukes", config.nukesBreakLand, wide, (c, on) -> c.nukesBreakLand = on)));
 		rows.addChild(rule(CycleButton.<Integer>builder(v -> Component.translatable("living_seasons.settings.winter." + Winter.LEVELS[v]), Winter.harsh()).withValues(0, 1, 2, 3)
 			.withTooltip(v -> Tooltip.create(Component.translatable("living_seasons.settings.winter.tip")))
 			.create(0, 0, wide, 20, Component.translatable("living_seasons.settings.winter"), (button, value) -> change(c -> c.winterSurvival = value))));

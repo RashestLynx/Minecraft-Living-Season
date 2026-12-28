@@ -2,8 +2,6 @@ package dev.livingseasons.client;
 
 import dev.livingseasons.LivingSeasons;
 import dev.livingseasons.SeasonConfig;
-import dev.livingseasons.block.HeaterBlock;
-import dev.livingseasons.block.HeaterEntity;
 import dev.livingseasons.world.Smoke;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -24,6 +22,7 @@ public class Hearths {
 	/** Ticks one campfire takes to fill a room, whatever its size, and to clear it once there is a way out. */
 	private static final int FILLS = 1800, CLEARS = 300;
 	private static final int CHUNKS = 2;
+	private static final net.minecraft.resources.Identifier HEATER = LivingSeasons.id("heater");
 
 	private static class Smoky {
 		Smoke.Room room;
@@ -70,6 +69,11 @@ public class Hearths {
 		}
 	}
 
+	/** From Living Furniture, if it is there. */
+	private static boolean heater(net.minecraft.world.level.block.state.BlockState s) {
+		return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()).equals(HEATER) && s.getValueOrElse(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT, false);
+	}
+
 	private static void look(ClientLevel level, BlockPos at) {
 		FIRES.clear();
 		HEATERS.clear();
@@ -78,7 +82,7 @@ public class Hearths {
 			if (chunk == null) continue;
 			for (var e : chunk.getBlockEntities().values()) {
 				if (e instanceof CampfireBlockEntity && CampfireBlock.isLitCampfire(e.getBlockState())) FIRES.add(e.getBlockPos());
-				else if (e instanceof HeaterEntity && e.getBlockState().getValue(HeaterBlock.LIT)) HEATERS.add(e.getBlockPos());
+				else if (heater(e.getBlockState())) HEATERS.add(e.getBlockPos());
 			}
 		}
 		FIRES.sort(null);

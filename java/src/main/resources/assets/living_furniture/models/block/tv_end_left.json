@@ -1,7 +1,0 @@
-{
-  "parent": "living_furniture:block/template/tv_end_left",
-  "textures": {
-    "particle": "living_furniture:block/room_black",
-    "black": "living_furniture:block/room_black"
-  }
-}

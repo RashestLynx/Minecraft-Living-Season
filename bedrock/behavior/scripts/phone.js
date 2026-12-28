@@ -1,7 +1,7 @@
 import { EquipmentSlot, system, world } from "@minecraft/server";
 import { now, clamp } from "./clock.js";
 import * as W from "./world.js";
-import * as Heater from "./heater.js";
+import * as Links from "./links.js";
 import { flames, underRoof } from "./warmth.js";
 
 /**
@@ -38,7 +38,7 @@ function measure(p) {
   let t = outside(now.clock, y, (W.climate(a, b, c) & 3) === 2, world.getTimeOfDay(), now.storm ? 1 : 0);
   // Walls keep out some of the cold and some of the heat.
   if (roof) t += (12 - t) * 0.25;
-  if (Heater.warms(p.location, () => roof)) t += 20;
+  if (Links.warms(p.location, () => roof)) t += 20;
   else if (W.hearth(a - 3, b - 1, c - 3, a + 3, b + 2, c + 3)) t += 14;
   return roof ? Math.min(t, 28) : t;
 }

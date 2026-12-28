@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "living_seasons:block/chromoly_steel_block"
-  }
-}

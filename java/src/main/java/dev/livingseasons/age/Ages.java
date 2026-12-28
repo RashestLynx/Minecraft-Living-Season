@@ -6,8 +6,6 @@ import dev.livingseasons.SeasonConfig;
 import dev.livingseasons.world.SeasonEngine;
 import dev.livingseasons.core.Season;
 import dev.livingseasons.core.SeasonClock;
-import dev.livingseasons.lab.Chemistry;
-import dev.livingseasons.metal.Metals;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
@@ -109,18 +107,23 @@ public class Ages {
 		return BuiltInRegistries.ITEM.getValue(LivingSeasons.id(id));
 	}
 
+	/** An age that comes with Living Weapons. Without it the Iron Age leads straight to today. */
+	private static void maybe(String step, String item) {
+		if (BuiltInRegistries.ITEM.containsKey(LivingSeasons.id(item))) STEPS.put(step, List.of(named(item)));
+	}
+
 	/** fresh: this world was made a moment ago. */
 	public static void start(ServerLevel level, boolean fresh) {
 		overworld = level;
 		STEPS.put("axe", List.of(StoneAge.FLINT_AXE));
 		STEPS.put("hides", List.of(named("warm_leather_helmet"), named("warm_leather_chestplate"), named("warm_leather_leggings"), named("warm_leather_boots")));
 		STEPS.put("meat", List.of(StoneAge.DRIED_MEAT));
-		STEPS.put("bronze", List.of(Metals.of("bronze")));
+		STEPS.put("bronze", List.of(Tin.bronze()));
 		STEPS.put("iron", List.of(Items.IRON_INGOT));
-		STEPS.put("steel", List.of(Metals.of("steel")));
-		STEPS.put("electric", List.of(Chemistry.named("battery")));
+		maybe("steel", "steel_ingot");
+		maybe("electric", "battery");
 		STEPS.put("modern", List.of(named("phone")));
-		STEPS.put("atomic", List.of(named("nuclear_reactor")));
+		maybe("atomic", "nuclear_reactor");
 		if (!level.hasAttached(MODE)) {
 			boolean ages = level.getAttachedOrElse(WORLD, false), calm = level.getAttachedOrElse(OLD_NORMAL, false);
 			boolean stone = fresh && !level.hasAttached(WORLD) ? SeasonConfig.INSTANCE.newWorldsStartInStoneAge : ages && !calm;

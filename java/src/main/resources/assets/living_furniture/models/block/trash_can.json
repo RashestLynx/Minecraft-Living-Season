@@ -1,8 +1,0 @@
-{
-  "parent": "living_furniture:block/template/trash_can",
-  "textures": {
-    "particle": "living_furniture:block/room_steel",
-    "black": "living_furniture:block/room_black",
-    "steel": "living_furniture:block/room_steel"
-  }
-}

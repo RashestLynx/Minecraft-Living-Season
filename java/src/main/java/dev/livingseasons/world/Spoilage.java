@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec;
 import dev.livingdeer.LivingDeer;
 import dev.livingseasons.LivingSeasons;
 import dev.livingseasons.SeasonConfig;
-import dev.livingseasons.block.ColdBoxEntity;
 import dev.livingseasons.mixin.CompoundContainerAccessor;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
@@ -51,6 +50,9 @@ public class Spoilage {
 	public static final int DAY = 24000;
 	/** On ice, food ages this many times slower. */
 	public static final int ICE = 6;
+
+	/** Food ages this many times slower in there. The fridge and the freezer are from Living Furniture. */
+	private static final Map<String, Integer> SLOWER = Map.of("living_seasons:storage_pot", 3, "living_seasons:fridge", 12, "living_seasons:freezer", 30);
 
 	/** The moment, by {@link #now}, at which this goes bad. */
 	public static final DataComponentType<Long> SPOILS = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, LivingSeasons.id("spoils"),
@@ -212,8 +214,8 @@ public class Spoilage {
 		if (parts.isEmpty()) return;
 		int slower = 1;
 		for (BlockEntity b : parts) {
-			if (b instanceof ColdBoxEntity box) slower = Math.max(slower, box.slower());
-			else if (b.getLevel() != null && onIce(b.getLevel(), b.getBlockPos())) slower = Math.max(slower, ICE);
+			slower = Math.max(slower, SLOWER.getOrDefault(BuiltInRegistries.BLOCK.getKey(b.getBlockState().getBlock()).toString(), 1));
+			if (b.getLevel() != null && onIce(b.getLevel(), b.getBlockPos())) slower = Math.max(slower, ICE);
 		}
 		boolean cold = slower > 1;
 		Long looked = parts.getFirst().getAttached(LOOKED);

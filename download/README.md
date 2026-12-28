@@ -7,6 +7,7 @@ world before you go back to one.
 
 | Version | Download |
 |---|---|
+| 1.19.0, the last one with weapons and furniture in it | [living-seasons-java.jar](https://raw.githubusercontent.com/RashestLynx/Living-Season/4934034e3e5663126ffb20cb895baf0c5d8635b2/download/living-seasons-java.jar) |
 | 1.18.1 | [living-seasons-java.jar](https://raw.githubusercontent.com/RashestLynx/Living-Season/7fd0b817887cb4446fc36e9d8a1adebd9c84a835/download/living-seasons-java.jar) |
 | 1.18.0 | [living-seasons-java.jar](https://raw.githubusercontent.com/RashestLynx/Living-Season/b4990ced714f832da6527172a9c73b35e2172ae5/download/living-seasons-java.jar) |
 | 1.17.0 | [living-seasons-java.jar](https://raw.githubusercontent.com/RashestLynx/Living-Season/8467fb46e9cbb8ef7fa651f47e8000fc4a072203/download/living-seasons-java.jar) |
@@ -31,6 +32,7 @@ world before you go back to one.
 
 | Version | Download |
 |---|---|
+| 1.22.1, the last one with weapons and furniture in it | [living-seasons-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Living-Season/4934034e3e5663126ffb20cb895baf0c5d8635b2/download/living-seasons-bedrock.mcaddon) |
 | 1.22.0 | [living-seasons-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Living-Season/5db2a824cb630888d13da33c2eb48ba9b38c7bb8/download/living-seasons-bedrock.mcaddon) |
 | 1.21.1 | [living-seasons-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Living-Season/7fd0b817887cb4446fc36e9d8a1adebd9c84a835/download/living-seasons-bedrock.mcaddon) |
 | 1.21.0 | [living-seasons-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Living-Season/b4990ced714f832da6527172a9c73b35e2172ae5/download/living-seasons-bedrock.mcaddon) |

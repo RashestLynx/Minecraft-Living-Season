@@ -30,8 +30,6 @@ export const DEFAULTS = {
   smoke: true,
   /** Everybody who walks through snow leaves a trail. */
   footprints: true,
-  /** A nuke digs a crater and scorches the land around it. Without this it only hurts, and leaves radiation. */
-  nukesBreakLand: true,
   /** "stone": the Stone Age, where everything is on. "normal": everything can be chosen. A brand new world is the first, see engine.js. */
   mode: "normal",
   /** No tree falls to bare hands, and fires are lit by hand. */
@@ -68,7 +66,7 @@ const RULES = ["stoneAge", "noWinterFarming", "foodSpoils", "breedingSeasons", "
 /** Normal starts out as the game without the mod: nothing that hurts people, breaks things or changes a rule of the game. */
 const CALM = { winterSurvival: 0 };
 /** The Stone Age. */
-const ALL = { winterSurvival: DEFAULTS.winterSurvival, leavesFall: true, treesFall: true, foggyMornings: true, footprints: true, nukesBreakLand: true };
+const ALL = { winterSurvival: DEFAULTS.winterSurvival, leavesFall: true, treesFall: true, foggyMornings: true, footprints: true };
 for (const k of RULES) {
   CALM[k] = false;
   ALL[k] = true;

@@ -13,12 +13,10 @@
   "entrypoints": {
     "main": [
       "dev.livingseasons.LivingSeasons",
-      "dev.livingfurniture.LivingFurniture",
       "dev.livingdeer.LivingDeer"
     ],
     "client": [
       "dev.livingseasons.client.LivingSeasonsClient",
-      "dev.livingfurniture.client.LivingFurnitureClient",
       "dev.livingdeer.client.LivingDeerClient"
     ]
   },
@@ -32,7 +30,11 @@
     "fabric-api": "*"
   },
   "breaks": {
-    "living_furniture": "*",
+    "living_furniture": "<2.0.0",
     "deermod": "*"
+  },
+  "suggests": {
+    "living_furniture": ">=2.0.0",
+    "living_weapons": "*"
   }
 }

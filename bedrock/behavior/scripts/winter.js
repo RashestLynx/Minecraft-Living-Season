@@ -1,4 +1,3 @@
-import { saveHeaters } from "./heater.js";
 import { saveRacks } from "./stoneage.js";
 import { system } from "@minecraft/server";
 import { now } from "./clock.js";
@@ -27,7 +26,7 @@ const dormant = (x, y, z) => config.noWinterFarming && now.clock.dormant(y) && (
 /** Sowing on farmland, or bone meal on anything, while it is winter there. */
 export function tooCold(block, item) {
   if (block.dimension.id !== "minecraft:overworld") return false;
-  if (item !== "minecraft:bone_meal" && !(SEEDS.has(item) && (block.typeId === "minecraft:farmland" || block.typeId === W.FIELD))) return false;
+  if (item !== "minecraft:bone_meal" && item !== "ls:fertilizer" && !(SEEDS.has(item) && (block.typeId === "minecraft:farmland" || block.typeId === W.FIELD))) return false;
   return block.typeId === W.FIELD || block.typeId === W.FROZEN_CROP || dormant(block.x, block.y, block.z);
 }
 
@@ -36,7 +35,6 @@ export function tickWinter() {
   if (!here.length) return;
   if (system.currentTick % 1200 === 0) {
     Survive.saveFires();
-    saveHeaters();
     saveRacks();
   }
   if (!now.clock.dormant(319) && wintry) {

@@ -43,18 +43,9 @@ public class ModBlocks {
 	public static final Block HELD_LIGHT = register("held_light", HeldLightBlock::new, Properties.of()
 		.replaceable().forceSolidOff().noCollision().instabreak().noOcclusion().lightLevel(s -> s.getValue(HeldLightBlock.LEVEL)).noLootTable().sound(SoundType.EMPTY).pushReaction(PushReaction.DESTROY));
 
-	private static final Properties COLD = Properties.of().mapColor(MapColor.QUARTZ).strength(2.5F, 6).sound(SoundType.IRON).noOcclusion()
-		.lightLevel(s -> s.getValue(ColdBoxBlock.OPEN) ? 8 : 0).pushReaction(PushReaction.BLOCK);
-	public static final Block FRIDGE = register("fridge", FridgeBlock::new, COLD);
-	public static final Block FREEZER = register("freezer", FreezerBlock::new, COLD);
 	public static final Block STORAGE_POT = register("storage_pot", PotBlock::new, Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.25F, 3).sound(SoundType.DECORATED_POT).noOcclusion().pushReaction(PushReaction.BLOCK));
-	public static final BlockEntityType<ColdBoxEntity> COLD_BOX = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, LivingSeasons.id("cold_box"),
-		FabricBlockEntityTypeBuilder.create(ColdBoxEntity::new, FRIDGE, FREEZER, STORAGE_POT).build());
-
-	public static final Block HEATER = register("heater", HeaterBlock::new, Properties.of().mapColor(MapColor.COLOR_GRAY).strength(2.5F, 6).sound(SoundType.IRON).noOcclusion()
-		.lightLevel(s -> s.getValue(HeaterBlock.LIT) ? 14 : 0).pushReaction(PushReaction.BLOCK));
-	public static final BlockEntityType<HeaterEntity> HEATER_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, LivingSeasons.id("heater"),
-		FabricBlockEntityTypeBuilder.create(HeaterEntity::new, HEATER).build());
+	public static final BlockEntityType<PotEntity> POTS = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, LivingSeasons.id("storage_pot"),
+		FabricBlockEntityTypeBuilder.create(PotEntity::new, STORAGE_POT).build());
 
 	/** Leaves that turn and drop in fall. */
 	public static final TagKey<Block> DECIDUOUS = tag("deciduous_leaves");
@@ -64,6 +55,9 @@ public class ModBlocks {
 	public static final TagKey<Block> SNOW_PROOF_ROOF = tag("snow_proof_roof");
 	/** Natural ground, never treated as a roof. */
 	public static final TagKey<Block> NATURAL_GROUND = tag("natural_ground");
+
+	/** The light somebody carries: as good as air to everything that falls or grows. */
+	public static final TagKey<Block> CARRIED_LIGHT = tag("carried_light");
 
 	private static TagKey<Block> tag(String name) {
 		return TagKey.create(Registries.BLOCK, LivingSeasons.id(name));
@@ -79,15 +73,9 @@ public class ModBlocks {
 		Items.registerBlock(GLACIER);
 		Items.registerBlock(BURNED_GROUND);
 		Items.registerBlock(DUNE_SAND);
-		Items.registerBlock(FRIDGE);
-		Items.registerBlock(FREEZER);
 		Items.registerBlock(STORAGE_POT);
-		Items.registerBlock(HEATER);
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(e -> {
-			e.accept(FRIDGE);
-			e.accept(FREEZER);
 			e.accept(STORAGE_POT);
-			e.accept(HEATER);
 		});
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(e -> {
 			e.accept(LEAF_PILE);

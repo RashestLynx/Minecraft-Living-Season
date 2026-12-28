@@ -29,16 +29,11 @@ public class LivingSeasonsClient implements ClientModInitializer {
 		BlockRenderLayerMap.putBlock(ModBlocks.FLOODWATER, ChunkSectionLayer.CUTOUT);
 		BlockRenderLayerMap.putBlock(ModBlocks.WILDFIRE, ChunkSectionLayer.CUTOUT);
 		BlockRenderLayerMap.putBlock(ModBlocks.THIN_ICE, ChunkSectionLayer.TRANSLUCENT);
-		dev.livingseasons.metal.Metals.ORE_BLOCKS.forEach(b -> BlockRenderLayerMap.putBlock(b, ChunkSectionLayer.CUTOUT));
+		dev.livingseasons.age.Tin.ORES.forEach(b -> BlockRenderLayerMap.putBlock(b, ChunkSectionLayer.CUTOUT));
 		SeasonColors.register();
 		WarmthBar.register();
 		PhoneScreen.register();
-		GunHud.register();
-		GunFire.register();
-		ColdBoxDoors.register();
-		MushroomCloud.register();
 		WorkerRenderer.register();
-		dev.livingseasons.lab.PeriodicTableBlock.open = () -> Minecraft.getInstance().setScreen(new PeriodicTableScreen());
 		FrostModel.register();
 
 		var particles = ParticleFactoryRegistry.getInstance();
@@ -91,7 +86,6 @@ public class LivingSeasonsClient implements ClientModInitializer {
 			PhoneScreen.tick(mc, level);
 			HotAir.tick(mc, level);
 			Funnel.show(mc, level);
-			MushroomCloud.tick(mc, level);
 			WindSound.keepPlaying(mc, level);
 		});
 	}

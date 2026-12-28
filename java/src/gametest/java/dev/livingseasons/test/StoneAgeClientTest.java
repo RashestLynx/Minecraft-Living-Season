@@ -77,7 +77,7 @@ public class StoneAgeClientTest implements FabricClientGameTest {
 				var pot = dev.livingseasons.block.ModBlocks.STORAGE_POT.defaultBlockState();
 				l.setBlockAndUpdate(o.offset(0, 0, 2), BronzeAge.QUERN.defaultBlockState());
 				l.setBlockAndUpdate(o.offset(2, 0, 3), pot);
-				l.setBlockAndUpdate(o.offset(-2, 0, 3), pot.setValue(dev.livingseasons.block.ColdBoxBlock.OPEN, true));
+				l.setBlockAndUpdate(o.offset(-2, 0, 3), pot.setValue(dev.livingseasons.block.PotBlock.OPEN, true));
 				for (int x = -5; x <= 5; x++) for (int z = 5; z <= 8; z++) {
 					l.setBlock(o.offset(x, -1, z), Blocks.FARMLAND.defaultBlockState(), 2);
 					l.setBlock(o.offset(x, 0, z), Blocks.WHEAT.defaultBlockState().setValue(net.minecraft.world.level.block.CropBlock.AGE, 7), 2);

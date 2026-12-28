@@ -4,7 +4,7 @@ import * as W from "./world.js";
 import { perm, AIR } from "./world.js";
 import { players } from "./engine.js";
 import * as Survive from "./survive.js";
-import * as Heater from "./heater.js";
+import * as Links from "./links.js";
 import { inHand } from "./phone.js";
 
 /**
@@ -77,7 +77,7 @@ function outside(p) {
 
 function byFire(p) {
   const { x, y, z } = p.location, a = Math.floor(x), b = Math.floor(y), c = Math.floor(z);
-  return Heater.warms(p.location, () => underRoof(p)) || W.hearth(a - 3, b - 1, c - 3, a + 3, b + 2, c + 3);
+  return Links.warms(p.location, () => underRoof(p)) || W.hearth(a - 3, b - 1, c - 3, a + 3, b + 2, c + 3);
 }
 
 /** Called every tick. The cold itself is worked out five times a second. */

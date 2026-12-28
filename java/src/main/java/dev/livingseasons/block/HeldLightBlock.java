@@ -1,7 +1,6 @@
 package dev.livingseasons.block;
 
 import com.mojang.serialization.MapCodec;
-import dev.livingseasons.item.Flashlight;
 import dev.livingseasons.item.WarmArmor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -23,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-/** The light of a torch or a flashlight in somebody's hand. Invisible, follows them around, and goes out by itself once they have gone. */
+/** The light of a torch in somebody's hand. Invisible, follows them around, and goes out by itself once they have gone. */
 public class HeldLightBlock extends Block {
 	public static final IntegerProperty LEVEL = BlockStateProperties.LEVEL;
 	public static final MapCodec<HeldLightBlock> CODEC = simpleCodec(HeldLightBlock::new);
@@ -41,7 +40,6 @@ public class HeldLightBlock extends Block {
 		Map<BlockPos, Integer> lights = new HashMap<>();
 		if (!p.isSpectator()) {
 			if (WarmArmor.holdsTorch(p)) lights.put(BlockPos.containing(p.getEyePosition()), 14);
-			Flashlight.shine(p, at -> free(level.getBlockState(at)), lights);
 		}
 		if (lights.isEmpty()) {
 			SHINING.remove(p);

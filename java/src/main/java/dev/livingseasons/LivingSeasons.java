@@ -34,7 +34,6 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.BlockTags;
@@ -59,6 +58,9 @@ public class LivingSeasons implements ModInitializer {
 	public static final SimpleParticleType FUNNEL = FabricParticleTypes.simple(true);
 	public static final SimpleParticleType DEBRIS = FabricParticleTypes.simple(true);
 
+	/** Bone meal, and the fertilizer of Living Weapons. */
+	private static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> FEEDS_PLANTS = net.minecraft.tags.TagKey.create(Registries.ITEM, id("feeds_plants"));
+
 	public static Identifier id(String path) {
 		return Identifier.fromNamespaceAndPath(ID, path);
 	}
@@ -67,15 +69,10 @@ public class LivingSeasons implements ModInitializer {
 	public void onInitialize() {
 		SeasonConfig.load();
 		ModBlocks.init();
-		dev.livingseasons.metal.Metals.init();
-		dev.livingseasons.gun.Guns.init();
 		dev.livingseasons.world.Timber.init();
-		dev.livingseasons.gun.ReloadPayload.register();
-		dev.livingseasons.gun.ShotPayload.register();
-		dev.livingseasons.item.Flashlight.init();
 		dev.livingseasons.item.Phone.init();
-		dev.livingseasons.lab.Chemistry.init();
 		dev.livingseasons.worker.Workers.init();
+		dev.livingseasons.age.Tin.init();
 		dev.livingseasons.age.StoneAge.init();
 		dev.livingseasons.age.BronzeAge.init();
 		dev.livingseasons.age.Ages.init();
@@ -117,8 +114,6 @@ public class LivingSeasons implements ModInitializer {
 				dev.livingseasons.block.HeldLightBlock.follow(level, player);
 				if (player.tickCount % 20 == 1) dev.livingseasons.age.Ages.tell(player);
 			}
-			dev.livingseasons.lab.Nukes.tick(level);
-			dev.livingseasons.lab.Radiation.tick(level);
 			if (level.dimension() == ServerLevel.OVERWORLD) SeasonEngine.tick(level);
 		});
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
@@ -144,7 +139,7 @@ public class LivingSeasons implements ModInitializer {
 			var held = player.getItemInHand(hand);
 			// Nor does anything take root in frozen ground.
 			boolean sowing = held.getItem() instanceof BlockItem seed && seed.getBlock().defaultBlockState().is(BlockTags.CROPS) && level.getBlockState(pos).is(Blocks.FARMLAND);
-			if (!sowing && !held.is(Items.BONE_MEAL) && !held.is(dev.livingseasons.lab.Chemistry.FERTILIZER) || level.dimension() != ServerLevel.OVERWORLD
+			if (!sowing && !held.is(FEEDS_PLANTS) || level.dimension() != ServerLevel.OVERWORLD
 				|| dev.livingseasons.age.Ages.winterFields(player) || !Seasonal.is(level.getBiome(pos).value()) || !SeasonClock.current.dormant(pos.getY())) return InteractionResult.PASS;
 			player.displayClientMessage(Component.translatable("living_seasons.winter.frozen"), true);
 			return InteractionResult.FAIL;

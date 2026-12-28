@@ -2,12 +2,11 @@
 
 A Minecraft mod where the seasons change the world, not just its colors. Fall rolls down the mountain, snow piles up,
 slides and breaks roofs, spring floods the valley, and summer drought catches fire. Glaciers creep down the mountains, food
-spoils, winter is a fight, and storms bring tornadoes. Cut trees come down whole, villagers work for pay, and at the end of the
-road are 30 guns, a laboratory and nukes. You start in the Stone Age with nothing in your hands and climb back up to the
+spoils, winter is a fight, and storms bring tornadoes. Cut trees come down whole and villagers work for pay. You start in the Stone Age with nothing in your hands and climb back up to the
 modern day. Or play it as Normal and pick what you want. For Java and Bedrock.
 
 **[Download](#download)** · [Install on Java](#install-java) · [Install on Bedrock](#install-bedrock) · [What is new](#what-is-new) · [Everything in it](#everything-in-it) ·
-[The ages](#from-the-stone-age-to-today) · [Stone Age or Normal](#stone-age-or-normal) · [The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Food](#food) · [Winter](#winter) · [Heaters](#heaters) · [Furniture](#furniture) · [Cooking](#cooking) · [Villagers](#hired-villagers) · [Metals](#metals) · [Guns](#guns) · [Laboratory](#laboratory) ·
+[The ages](#from-the-stone-age-to-today) · [Stone Age or Normal](#stone-age-or-normal) · [The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Food](#food) · [Winter](#winter) · [Villagers](#hired-villagers) ·
 [Deer and reindeer](#deer-and-reindeer) · [Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
 
 ![A year in the mod: summer, fall, snowstorms, a blizzard, an avalanche, spring floods, wildfire](docs/year.jpg)
@@ -21,40 +20,53 @@ Short clips of nearly everything in it: [YouTube Shorts](https://www.youtube.com
 
 ## Download
 
-These links always give you the newest version, with everything in it: seasons, food and winter, severe storms and tornadoes, heaters, furniture, cooking, deer, dunes, hired villagers, metals, guns and a laboratory.
+These links always give you the newest version: seasons, food and winter, severe storms and tornadoes, the ages, deer, dunes and hired villagers.
 
 | | For | Direct download |
 |---|---|---|
-| **Living Seasons, Java** (1.19.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
+| **Living Seasons, Java** (2.0.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Living Seasons, Bedrock** (1.22.1) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
+| **Living Seasons, Bedrock** (2.0.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
 
 Living Seasons Tornado is now part of Living Seasons. If you had it, or an older Living Seasons, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
 **[old versions page](download/README.md)**.
 
-**Living Furniture is part of it now, too.** On Java, take the old Living Furniture jar out of your `mods` folder. On Bedrock, take
-Living Furniture out of your world's packs when you add this. Furniture that already stands in your world stays.
+### The other two mods
 
-**So is the Deer Mod.** On Java, take the old Deer Mod jar out of your `mods` folder. On Bedrock, take the Deer Mod out of your world's
-packs when you add this. Deer and reindeer that are already in your world stay.
+Living Seasons used to have weapons and furniture in it. Since version 2.0.0 they are mods of their own, and all three work together:
+
+| | What it has | With Living Seasons |
+|---|---|---|
+| **[Living Furniture](https://github.com/RashestLynx/Minecraft-Furniture-mod)** | Heaters, fridge, freezer, a stove that cooks 26 dishes, 187 kinds of furniture | Heaters keep you warm in winter, and fridges keep food from spoiling |
+| **[Living Weapons](https://github.com/RashestLynx/Minecraft-Weapons-Mod)** | 30 guns, 12 spears, 16 ores, a laboratory, nukes | The Steel, Electric and Atomic Ages |
+
+**Does your world have guns, metals, heaters, fridges or furniture from Living Seasons 1 in it? Add both mods before you open it.** Without them those things
+disappear for good. Back up your world first. All three need to be the newest version.
+
+On Bedrock a few things start over after the change, because packs cannot read each other's notes: the elements you have found, your radiation, shots
+already loaded into a gun, and running nukes. Blocks, items and what is stored in them stay.
+
+**The Deer Mod is part of Living Seasons.** Take the old Deer Mod out of your `mods` folder or your world's packs. Deer and reindeer that are already in your
+world stay.
 
 ## What is new
 
 | Java | Bedrock | |
 |---|---|---|
-| | **1.22.1** | When you look at a tall machine, the outline goes around all of it, not only the lower half: Gunsmith Table, Arc Furnace, Chemistry Lab, Air Separator, Centrifuge, Gas Well and Nuclear Reactor |
-| **1.19.0** | 1.22.0 | [30 guns](#guns) with 11 attachments that fire and kick like the real ones. [Trees fall](#falling-trees) when you cut through the bottom |
+| **2.0.0** | **2.0.0** | Living Seasons is seasons only now. Guns, spears, metals and the laboratory moved to [Living Weapons](https://github.com/RashestLynx/Minecraft-Weapons-Mod). Heaters, fridges, furniture and cooking moved to [Living Furniture](https://github.com/RashestLynx/Minecraft-Furniture-mod). See [the other two mods](#the-other-two-mods) |
+| | 1.22.1 | When you look at a tall machine, the outline goes around all of it, not only the lower half: Gunsmith Table, Arc Furnace, Chemistry Lab, Air Separator, Centrifuge, Gas Well and Nuclear Reactor |
+| 1.19.0 | 1.22.0 | [30 guns](https://github.com/RashestLynx/Minecraft-Weapons-Mod#guns) with 11 attachments that fire and kick like the real ones. [Trees fall](#falling-trees) when you cut through the bottom |
 | 1.18.1 | 1.21.1 | [Stone Age or Normal](#stone-age-or-normal): the Stone Age has everything on, and in Normal you choose every part yourself |
 | 1.18.0 | 1.21.0 | [The ages](#from-the-stone-age-to-today): new worlds start in the Stone Age, then comes the Bronze Age. [Normal](#stone-age-or-normal) plays like Minecraft always did. [Hired villagers](#hired-villagers) open their pockets when you use them. The [phone](#phone) shows the exact time and needs a battery |
-| 1.17.0 | 1.20.0 | [Hired villagers](#hired-villagers): pay a farmer, a breeder and a cook to do the work. [12 spears](#spears) with tips of the new metals. The phone also counts the days to winter and to spring, and the chat stays free of season messages |
+| 1.17.0 | 1.20.0 | [Hired villagers](#hired-villagers): pay a farmer, a breeder and a cook to do the work. [12 spears](https://github.com/RashestLynx/Minecraft-Weapons-Mod#spears) with tips of the new metals. The phone also counts the days to winter and to spring, and the chat stays free of season messages |
 | 1.16.0 | 1.19.0 | [A phone](#phone) that shows the season, the temperature and the wind. [Hot air](#hot-air) that lifts your elytra. [Smoke](#smoke) that fills a room without a chimney |
-| 1.15.0 | 1.18.0 | [Metals](#metals): 16 new ores, an Arc Furnace, 21 alloys, a Gunsmith Table and a flashlight. [A laboratory](#laboratory) with all 118 elements, a nuclear reactor and a particle accelerator, and [nukes](#nukes) |
+| 1.15.0 | 1.18.0 | [Metals](https://github.com/RashestLynx/Minecraft-Weapons-Mod#metals): 16 new ores, an Arc Furnace, 21 alloys, a Gunsmith Table and a flashlight. [A laboratory](https://github.com/RashestLynx/Minecraft-Weapons-Mod#laboratory) with all 118 elements, a nuclear reactor and a particle accelerator, and [nukes](https://github.com/RashestLynx/Minecraft-Weapons-Mod#nukes) |
 | 1.14.0 | 1.17.0 | [Breeding seasons](#breeding-seasons): farm animals and deer only have young in their own months |
 | 1.13.1 | | Footprints stay on full snow blocks too, not only on layers of snow |
-| 1.13.0 | 1.16.0 | [Sixteen new kinds of furniture](#furniture) for the kitchen, bathroom, living room and study. [A stove that cooks](#cooking) 26 dishes, and a cookbook. On Java, walking on a dune no longer leaves blue snow prints |
+| 1.13.0 | 1.16.0 | [Sixteen new kinds of furniture](https://github.com/RashestLynx/Minecraft-Furniture-mod#furniture) for the kitchen, bathroom, living room and study. [A stove that cooks](https://github.com/RashestLynx/Minecraft-Furniture-mod#cooking) 26 dishes, and a cookbook. On Java, walking on a dune no longer leaves blue snow prints |
 | 1.12.0 | 1.15.0 | [Dunes](#dunes) that wander through the desert. [Deer and reindeer](#deer-and-reindeer): the Deer Mod becomes part of this mod |
-| 1.11.0 | 1.14.0 | [Heaters](#heaters), and two side by side make a long one. [Furniture](#furniture): Living Furniture is part of this mod now. Snow and leaves pile up against the side of a house the wind hits. On Bedrock, the "MB of dynamic properties were saved" warning is really gone: what the mod remembers is packed five times smaller and saved once a minute |
+| 1.11.0 | 1.14.0 | [Heaters](https://github.com/RashestLynx/Minecraft-Furniture-mod#heaters), and two side by side make a long one. [Furniture](https://github.com/RashestLynx/Minecraft-Furniture-mod#furniture): Living Furniture is part of this mod now. Snow and leaves pile up against the side of a house the wind hits. On Bedrock, the "MB of dynamic properties were saved" warning is really gone: what the mod remembers is packed five times smaller and saved once a minute |
 | | 1.13.1 | A first try at that warning. It could still come up in big worlds |
 | 1.10.0 | 1.13.0 | Twelve stages in a year, [each with its own weather](#weather-and-wind). Snow showers in March and November, [light frost](#light-frost) at night, and [wildfires](#wildfires) mostly in August |
 | 1.9.2 | 1.12.1 | Worlds from an older version get their glaciers within minutes of being opened, not hours later |
@@ -64,32 +76,26 @@ packs when you add this. Deer and reindeer that are already in your world stay.
 | 1.7.0 | 1.10.0 | [Foggy mornings](#foggy-mornings) and [footprints in the snow](#footprints) |
 | 1.6.0 | 1.9.0 | Spoiled food can give you [food poisoning](#food) |
 | 1.5.0 | 1.8.0 | [Harsh winter](#harsh-winter), [frost](#frost), snow kills crops, smooth fridge and freezer doors |
-| 1.4.0 | 1.7.0 | One mod with everything: [tornadoes](#severe-storms-and-tornadoes), food that spoils, [fridges and freezers](#fridge-and-freezer), no farming in winter |
+| 1.4.0 | 1.7.0 | One mod with everything: [tornadoes](#severe-storms-and-tornadoes), food that spoils, [fridges and freezers](https://github.com/RashestLynx/Minecraft-Furniture-mod#fridge-and-freezer), no farming in winter |
 
 ## Everything in it
 
 | | |
 |---|---|
-| **[Ages](#from-the-stone-age-to-today)** | Start with bare hands in the Stone Age and work your way up to today: flint, fire, bronze, iron, steel, electricity |
+| **[Ages](#from-the-stone-age-to-today)** | Start with bare hands in the Stone Age and work your way up to today: flint, fire, bronze, iron and on |
 | **[Normal](#stone-age-or-normal)** | One switch, and it plays like Minecraft always did, with the seasons to look at. Then switch on what you like |
 | **[Seasons](#what-happens-in-a-year)** | A 12-month calendar. Leaves turn, fall, pile up and grow back. Snow stacks, drifts and slides. Lakes freeze. Meltwater floods, ponds dry up |
 | **[Land](#grass)** | [Grass](#grass) dies in fall and returns in spring, [frost](#frost) in winter, [glaciers](#glaciers) in the mountains, burned forests that grow back |
 | **[Dunes](#dunes)** | Sand that the wind heaps up in the desert and moves along, over houses too |
 | **[Danger](#avalanches)** | [Avalanches](#avalanches), breaking [roofs](#how-to-keep-your-roof), thin ice, blizzards, wildfires |
 | **[Weather](#weather-and-wind)** | Weather that suits each month, wind you can see, [foggy mornings](#foggy-mornings), [severe storms, tornadoes and waterspouts](#severe-storms-and-tornadoes) |
-| **[Food](#food)** | Food that spoils, food poisoning, storage on ice, [fridges and freezers](#fridge-and-freezer) |
+| **[Food](#food)** | Food that spoils, food poisoning, storage on ice, storage pots |
 | **[Winter](#winter)** | No farming, snow that kills crops, and a [harsh winter](#harsh-winter) with cold, firewood and scarce animals |
 | **[Staying warm](#staying-warm)** | A warmth bar, 24 pieces of [warm armor](#warm-armor), torches that light your way in your hand |
-| **[Heaters](#heaters)** | Coal stoves that warm a whole house. Two side by side join into a long one that reaches farther |
-| **[Furniture](#furniture)** | A whole house of it: couches, chairs, tables, lamps, kitchen counters, a stove, sinks, a bathtub, desks, bookcases, TVs and more: 187 pieces |
-| **[Cooking](#cooking)** | Mix ingredients in the stove and get one of 26 dishes, from bacon and eggs to chocolate cake |
 | **[Breeding seasons](#breeding-seasons)** | Lambs in spring, chicks until September: each farm animal has its own months |
 | **[Hired villagers](#hired-villagers)** | A farmer, a breeder and a cook who work for gold, emeralds or diamonds |
 | **[Deer and reindeer](#deer-and-reindeer)** | Shy deer to hunt, venison to cook, and rare reindeer you can tame, saddle and fly |
-| **[Metals](#metals)** | 16 new ores, every metal there is, 21 alloys, [12 spears](#spears), a flashlight |
-| **[Guns](#guns)** | 30 of them with 11 attachments, made at the Gunsmith Table |
 | **[Falling trees](#falling-trees)** | Cut through the bottom and the whole tree comes down |
-| **[Laboratory](#laboratory)** | Seven machines that make all 118 elements, a periodic table that fills in, hazmat suits, [nukes](#nukes) |
 | **[Phone](#phone)** | The season, the temperature, the wind and the exact time on a phone in your hand |
 | **[Hot air](#hot-air)** | Lava and fire lift you when you fly over them with an elytra |
 | **[Smoke](#smoke)** | A campfire fills a room with smoke unless it has a chimney |
@@ -140,7 +146,7 @@ Every world has a switch, **How to play**. It is the first one in the [settings]
 | Switching parts of the mod on and off | No, everything is on | Yes, every one of them |
 | Time passes while you are away | You choose | You choose |
 | How long a season lasts, how far the seasons reach | You choose | You choose |
-| New items: furniture, metals, laboratory, deer, workers | Yes | Yes |
+| New items: ages, deer, workers | Yes | Yes |
 
 You can change it at any time, and Normal remembers what you chose. Worlds from before version 1.18.0 (Java) or 1.21.0 (Bedrock) open as Normal, with
 all of their settings as they were. It has nothing to do with Minecraft's own difficulty.
@@ -149,20 +155,20 @@ all of their settings as they were. It has nothing to do with Minecraft's own di
 
 ## From the Stone Age to today
 
-You start with nothing, and there are seven ages up to today. Each age gives you what you need for the next one, so there is always a way back to the modern day.
+You start with nothing, and there are seven ages up to today, four without [Living Weapons](https://github.com/RashestLynx/Minecraft-Weapons-Mod). Each age gives you what you need for the next one, so there is always a way back to the modern day.
 On Java the steps are advancements (press L). On Bedrock they are in the `/seasons` menu.
 
 | Age | You reach it when you | It gives you |
 |---|---|---|
 | **Stone** | Begin | Flint tools, fire, clothes of hide, dried meat, clay |
 | **Bronze** | Cast bronze from copper and tin | A pickaxe that is hard enough for iron, a sickle, a quern, pots |
-| **Iron** | Smelt iron | Minecraft's iron tools, buckets, the [Arc Furnace](#metals) |
-| **Steel** | Mix iron and coal in an Arc Furnace | [Alloys](#metals) and the machines of the [laboratory](#laboratory) |
+| **Iron** | Smelt iron | Minecraft's iron tools, buckets, the [Arc Furnace](https://github.com/RashestLynx/Minecraft-Weapons-Mod#metals) |
+| **Steel** | Mix iron and coal in an Arc Furnace | [Alloys](https://github.com/RashestLynx/Minecraft-Weapons-Mod#metals) and the machines of the [laboratory](https://github.com/RashestLynx/Minecraft-Weapons-Mod#laboratory) |
 | **Electric** | Make a battery in the Chemistry Lab | What the phone runs on |
 | **Modern** | Craft a [phone](#phone) | The season in your pocket |
-| **Atomic** | Build a [nuclear reactor](#laboratory) | Uranium and more |
+| **Atomic** | Build a [nuclear reactor](https://github.com/RashestLynx/Minecraft-Weapons-Mod#laboratory) | Uranium and more |
 
-The Stone and Bronze Ages have their own tools and rules. The later ones are made of what was already in the mod, and will get more of their own.
+The Steel, Electric and Atomic Ages come with [Living Weapons](https://github.com/RashestLynx/Minecraft-Weapons-Mod). Without it, iron leads straight to the Modern Age.
 
 New worlds start in the Stone Age. In a world on [Normal](#stone-age-or-normal), switch on **Ages** in the settings to play with them.
 
@@ -196,7 +202,7 @@ S = Flint Shard   F = Plant Fiber   / = Stick   C = Clay Ball
 
 ![Cutting a wheat field with a bronze sickle](docs/bronze-age.jpg)
 
-Copper and tin are soft enough for a stone pickaxe. Put three raw copper and one raw tin into a crucible and melt it on a campfire or in a furnace.
+Tin ore lies in stone and deepslate, in land nobody has explored yet. Copper and tin are soft enough for a stone pickaxe. Put three raw copper and one raw tin into a crucible and melt it on a campfire or in a furnace.
 That makes **four bronze ingots**, and you get the crucible back.
 
 **Iron ore is too hard for stone.** In the ages it takes a bronze pickaxe or better.
@@ -275,7 +281,7 @@ the temperature goes up. Use it to switch between °C and °F.
 ```
 I G I     I = Iron Ingot     G = Glass Pane
 I K I     K = Compass
-I B I     B = Battery, made in a Chemistry Lab
+I B I     B = Block of Redstone, or a Battery with Living Weapons
 ```
 
 On Java you see it in your hand. On Bedrock it shows on the right side of the screen while you hold it.
@@ -364,7 +370,8 @@ Seas and lakes fill up again after it has passed. Land with anything built on it
 | Wheat, honey, dried kelp, golden food | For good |
 
 - **Keep it on ice.** A chest or barrel that touches ice or a snow block keeps food six times as long: vegetables last the winter.
-- **Build a [fridge or a freezer](#fridge-and-freezer).** They keep it far longer.
+- **A [storage pot](#bronze-age)** keeps it three times as long.
+- **Build a [fridge or a freezer](https://github.com/RashestLynx/Minecraft-Furniture-mod#fridge-and-freezer)**, from Living Furniture: 12 and 30 times as long.
 - **Store wheat, not bread.** Wheat never spoils, so bake as you go.
 - Only time you play counts. Nothing spoils while you are away.
 - The same food in your inventory and in the chest you have open shares one date, the average, so it stacks.
@@ -372,28 +379,6 @@ Seas and lakes fill up again after it has passed. Land with anything built on it
 - Three spoiled food make one bone meal.
 
 Turn it off with **Food spoils** in the settings.
-
-### Fridge and freezer
-
-![A fridge with its door open, and two freezers joined into a large one with its lid up](docs/fridge.jpg)
-
-| | Size | Slots | Keeps food |
-|---|---|---|---|
-| Chest or barrel touching ice | | | 6 times as long |
-| **[Storage pot](#bronze-age)** | One block | 27 | 3 times as long |
-| **Fridge** | Two blocks tall | 27 | 12 times as long: bread lasts the whole winter |
-| **Freezer** | One block | 27 | 30 times as long |
-| **Large freezer** | Two freezers side by side, facing the same way | 54 | 30 times as long |
-
-They need no power and no ice around them.
-
-| Fridge | | | | Freezer | | |
-|---|---|---|---|---|---|---|
-| Iron ingot | Iron ingot | Iron ingot | | Iron ingot | Blue ice | Iron ingot |
-| Iron ingot | Chest | Iron ingot | | Blue ice | Chest | Blue ice |
-| Iron ingot | Packed ice | Iron ingot | | Iron ingot | Iron ingot | Iron ingot |
-
-On Bedrock, hit a fridge or freezer three times to take it down, and place the second freezer by clicking the ground beside the first. Hoppers do not reach into it there.
 
 ## Winter
 
@@ -450,7 +435,7 @@ To see them move, type `/seasons speed 100` (Bedrock: `/seasonspeed 100`), and s
 Winter is something to get ready for.
 
 - **The cold bites every day**, not only in blizzards. Outside, your flames burn down slowly. Under a roof they stay where they are, and only a fire fills them up. Warm armor and a torch make them last longer. When they are gone, you get hurt.
-- **[Heaters](#heaters) need coal** and warm a whole house.
+- **[Heaters](https://github.com/RashestLynx/Minecraft-Furniture-mod#heaters)**, from Living Furniture, need coal and warm a whole house.
 - **Campfires need wood.** Click one with a log to feed it. It holds eight. With an empty hand you see how long it will burn. One that went out needs flint and steel. Soul campfires burn for good.
 - **Animals are scarce** and have no young. Those already around stay.
 - **Berry bushes are bare**, and being out in the cold makes you hungry sooner.
@@ -511,117 +496,6 @@ X W X    X X X        X W X      X . X
 . . .    X X X        X W X      X . X
 ```
 
-## Heaters
-
-![A furnished room with a long heater burning](docs/furniture-room.jpg)
-
-A heater burns coal and warms far more of a house than a campfire does. It gives light, has no smoke and never burns you.
-
-| Iron | Iron | Iron |
-|---|---|---|
-| **Iron** | **Campfire** | **Iron** |
-| **Iron** | **Redstone** | **Iron** |
-
-- **Fill it** by clicking it with coal, charcoal or a block of coal. It lights by itself.
-- **Turn it off** with an empty hand to save fuel, and on again the same way. It tells you how many minutes are left.
-- **Two side by side**, facing the same way, join into one long heater. They share their coal and both burn it.
-
-| | Warms, indoors | Up and down | Out in the open | Holds | Burns, on normal |
-|---|---|---|---|---|---|
-| **Heater** | 8 blocks around it | 4 | 3 blocks | 9 coal | 3 hours |
-| **Long heater** | 14 blocks | 6 | 5 blocks | 18 coal | 3 hours |
-
-It needs a roof over it, and over you, to reach that far. On easy a coal lasts twice as long, on hard half as long. Take a heater
-down and the coal it has not burned yet drops out.
-
-## Furniture
-
-![Couches, chairs, tables, nightstands, lamps and chandeliers](docs/furniture.png)
-
-![The sixteen newer kinds](docs/furniture-new.png)
-
-- **Couches** in 16 colors. Side by side they become one long couch, of any colors. Put one in front of another, facing
-  sideways, and you get a corner couch. Use a dye on a couch to recolor it.
-- **Chairs, tables, coffee tables and nightstands** in all 12 kinds of wood. Tables of the same kind join into one big table.
-- **Sitting:** click a chair or couch with an empty hand. Sneak to get up.
-- **Nightstands** have a drawer with 27 slots.
-- **Lamps and chandeliers** turn on and off with a click. Chandeliers are iron, gold or copper and hang from the ceiling.
-  A chandelier lights a whole room, about 17 blocks across, but not past its walls.
-- **Stools, benches and armchairs** to sit on as well, and so are the toilet and the bathtub. Benches join into a long one.
-  Armchairs come in 16 colors and take a dye, like couches.
-- **Desks, dressers, bookcases, kitchen counters and wall cabinets** in all 12 kinds of wood. All of them hold things.
-- **Sinks:** click one with an empty bucket or glass bottle to fill it.
-- **TVs** side by side become one wide screen. One click turns all of it on or off.
-- **Bathtubs** side by side make a long one. **Floor lamps** turn on and off with a click.
-- **The trash can** destroys what is in it when you close it. There is no way back.
-- **The stove** [cooks](#cooking).
-
-| | Top row | Middle row | Bottom row | Makes |
-|---|---|---|---|---|
-| Couch | wool, –, wool | wool, wool, wool | planks, –, planks | 1 |
-| Chair | planks, –, – | planks, planks, planks | stick, –, stick | 2 |
-| Table | planks, planks, planks | stick, –, stick | stick, –, stick | 2 |
-| Coffee table | planks, planks, planks | stick, –, stick | | 2 |
-| Nightstand | planks, planks, planks | planks, chest, planks | stick, –, stick | 1 |
-| Lamp | wool, wool, wool | wool, torch, wool | –, stick, – | 1 |
-| Chandelier | –, ingot, – | torch, ingot, torch | ingot, ingot, ingot | 1 |
-| Stool | planks, planks | stick, stick | | 2 |
-| Bench | slab, slab, slab | stick, –, stick | | 2 |
-| Armchair | wool, – | wool, wool | planks, planks | 1 |
-| Desk | planks, planks, planks | planks, chest, stick | planks, –, stick | 1 |
-| Dresser | planks, planks, planks | chest, planks, chest | planks, planks, planks | 1 |
-| Bookcase | planks, book, planks | planks, –, planks | planks, book, planks | 1 |
-| Kitchen counter | polished andesite ×3 | planks, chest, planks | planks, planks, planks | 1 |
-| Wall cabinet | planks, planks, planks | planks, chest, planks | planks, planks, planks | 1 |
-| Kitchen sink | polished andesite, iron ingot, polished andesite | planks, bucket, planks | planks, planks, planks | 1 |
-| Stove | iron ingot ×3 | iron ingot, furnace, iron ingot | iron ingot ×3 | 1 |
-| Floor lamp | lamp | iron ingot | iron ingot | 1 |
-| TV | iron ingot ×3 | glass pane, redstone, glass pane | iron ingot ×3 | 1 |
-| Toilet | white concrete, –, – | white concrete, bucket, white concrete | –, white concrete, – | 1 |
-| Bathtub | iron ingot, –, – | white concrete, bucket, white concrete | white concrete ×3 | 1 |
-| Bathroom sink | –, iron ingot, – | white concrete, bucket, white concrete | –, white concrete, – | 1 |
-| Trash can | iron nugget ×3 | iron ingot, –, iron ingot | iron ingot ×3 | 1 |
-
-A couch and a dye together also make a couch of that color. Chandelier ingots are iron, gold or copper. On Bedrock, hit
-furniture that holds things three times to take it down.
-
-The fridge and freezer are the [ones of this mod](#fridge-and-freezer). Those that Living Furniture put in your world keep working.
-
-![The same room at night](docs/furniture-night.jpg)
-
-![A bathroom with a toilet, a sink and a bathtub](docs/bathroom.jpg)
-
-## Cooking
-
-![A kitchen with a stove, a sink, counters and cabinets](docs/kitchen.jpg)
-
-Open the stove, put in the ingredients and some fuel, and close it. It cooks one dish every 5 seconds, until something runs out. Two
-eggs and a raw porkchop make bacon and eggs.
-
-- **Fuel:** one log cooks 2 dishes, coal or charcoal 8, a blaze rod 12, a dried kelp block 20 and a block of coal 80.
-- Raw meat, fish and potatoes that fit no dish are cooked on their own, as in a furnace.
-- When the stove is full, it waits until you take something out.
-- Dishes fill you up more than their parts, and [keep](#food) for 8 days.
-- **The cookbook** lists every dish. Craft it from a book and wheat.
-
-![The 26 dishes](docs/dishes.png)
-
-| Dish | What goes in | Dish | What goes in |
-|---|---|---|---|
-| Apple Pie | 2 apples, 1 wheat, 1 sugar | French Toast | 1 bread, 1 egg, 1 sugar |
-| Bacon and Eggs | 2 eggs, 1 raw porkchop | Glow Berry Muffin | 1 glow berries, 1 wheat, 1 egg |
-| Berry Muffin | 1 sweet berries, 1 wheat, 1 egg | Ham Sandwich | 1 raw porkchop, 1 bread |
-| Berry Pie | 2 sweet berries, 1 wheat, 1 sugar | Meat Pie | 1 raw beef, 1 potato, 1 wheat |
-| Brownies | 2 cocoa beans, 1 egg, 1 sugar | Omelet | 2 eggs, 1 brown mushroom |
-| Burger | 1 raw beef, 1 bread | Pancakes | 2 wheat, 1 egg, 1 sugar |
-| Carrot Cake | 2 carrots, 1 wheat, 1 egg, 1 sugar | Pizza | 2 wheat, 1 beetroot, 1 raw porkchop |
-| Chicken Dinner | 1 raw chicken, 1 carrot, 1 potato | Pumpkin Bread | 1 pumpkin, 2 wheat |
-| Chicken Pot Pie | 1 raw chicken, 1 carrot, 1 wheat | Roasted Vegetables | 1 carrot, 1 potato, 1 beetroot |
-| Chicken Sandwich | 1 raw chicken, 1 bread | Salmon Rolls | 1 raw salmon, 1 kelp, 1 wheat |
-| Chocolate Cake | 2 cocoa beans, 2 wheat, 1 egg, 1 sugar | Shepherd's Pie | 1 raw mutton, 2 potatoes |
-| Chocolate Donut | 1 cocoa beans, 1 wheat, 1 sugar | Steak and Potatoes | 1 raw beef, 2 potatoes |
-| Fish and Chips | 1 raw cod, 2 potatoes | Venison Roast | 1 raw venison, 1 carrot, 1 sweet berries |
-
 ## Breeding seasons
 
 Farm animals and deer only have young in their own months. Feed one at another time and the food stays in your hand, and the game tells
@@ -649,7 +523,7 @@ Some villagers sell an egg with a worker in it, for 16 emeralds:
 |---|---|---|
 | **Farmer** | Farmers | Harvests what is ripe, sows it again and sows bare farmland. Also melons, pumpkins and sugar cane |
 | **Breeder** | Shepherds | Feeds two of a kind so that they have young, up to 16 of a kind and only in [their months](#breeding-seasons) |
-| **Cook** | Butchers | Carries food and fuel to a [stove](#cooking), cooks dishes from it and puts them away |
+| **Cook** | Butchers | Needs the [stove](https://github.com/RashestLynx/Minecraft-Furniture-mod#cooking) of Living Furniture. Carries food and fuel to it, cooks dishes from it and puts them away |
 
 In Java the egg is one of the villager's trades. In Bedrock, sneak and use the villager.
 
@@ -687,153 +561,6 @@ Cut the lowest log of a tree and the whole tree comes down. All of its logs drop
 apples. It wears your axe as much as cutting every log by hand. Sneak to take one log only.
 
 Turn it off with **Trees Fall** in the settings (on Bedrock: **Whole trees fall**), in a world on [Normal](#stone-age-or-normal).
-
-## Metals
-
-16 new ores lie in the ground, in stone and in deepslate: aluminum, tin, zinc, lead, silver, nickel, manganese, magnesium, lithium,
-chromium, titanium, molybdenum, tungsten, platinum, uranium and rare earth. Mine them with a stone pickaxe; the hard ones need an iron one.
-They are only in land nobody has explored yet.
-
-- Raw ore of the softer metals melts in any furnace. The **Arc Furnace** melts all of them, and rarer metals turn up now and then in what
-  it melts: gallium in aluminum, palladium in nickel and platinum, and so on.
-- It also mixes **21 alloys**. Two iron ingots and a coal make steel. Tungsten and a few others take a hotter fire: a blaze rod or lava.
-- The **Gunsmith Table** makes [guns](#guns) from them.
-- The **flashlight** lights what you point it at. Use it to turn it on and off.
-- The **Metal Handbook**, a book and an iron ingot, tells where every metal comes from and what goes into every alloy.
-
-### Spears
-
-Twelve spears, made like the game's own: an ingot on two sticks. They stab, charge, lunge and take enchantments like any spear, and
-their own ingot repairs them.
-
-| Spear | Damage | Stabs before it breaks | Seconds between stabs |
-|---|---|---|---|
-| Lead | 2 | 140 | 1.2 |
-| Aluminum | 2 | 220 | 0.75 |
-| Silver | 3 | 180 | 0.85 |
-| Bronze | 3 | 320 | 0.9 |
-| Platinum | 3 | 450 | 0.95 |
-| Steel | 4 | 800 | 1 |
-| Stainless Steel | 4 | 1100 | 1 |
-| Titanium | 4 | 1300 | 0.85 |
-| Titanium Alloy | 5 | 1700 | 0.9 |
-| Uranium | 5 | 600 | 1.2 |
-| Tungsten | 5 | 1900 | 1.25 |
-| Tungsten Carbide | 6 | 2500 | 1.2 |
-
-Silver and platinum take enchantments best.
-
-### Guns
-
-30 guns, from the Brown Bess Musket to the Minigun. All of them are made at the **Gunsmith Table** (two steel ingots over a crafting table and
-three planks): first the parts, then the gun, its ammo and its attachments.
-
-![The 30 guns](docs/guns.png)
-
-| Gun | Ammo | Damage | Shots | Shots a minute | Keeps firing |
-|---|---|---|---|---|---|
-| Colt Single Action Army | Pistol Rounds | 5 | 6 | 100 |  |
-| Colt Python | Pistol Rounds | 6 | 6 | 160 |  |
-| Colt 1911 | Pistol Rounds | 4 | 7 | 240 |  |
-| Luger P08 | Pistol Rounds | 4 | 8 | 240 |  |
-| Glock 17 | Pistol Rounds | 3 | 17 | 300 |  |
-| Beretta 92 | Pistol Rounds | 4 | 15 | 300 |  |
-| Desert Eagle | Pistol Rounds | 8 | 7 | 150 |  |
-| Thompson | Pistol Rounds | 4 | 30 | 700 | Yes |
-| MP40 | Pistol Rounds | 4 | 32 | 500 | Yes |
-| MP5 | Pistol Rounds | 4 | 30 | 800 | Yes |
-| Uzi | Pistol Rounds | 3 | 32 | 600 | Yes |
-| P90 | Pistol Rounds | 3 | 50 | 900 | Yes |
-| Winchester 1873 | Rifle Rounds | 8 | 12 | 120 |  |
-| Mauser 98k | Rifle Rounds | 10 | 5 | 40 |  |
-| Lee-Enfield | Rifle Rounds | 10 | 10 | 60 |  |
-| M1 Garand | Rifle Rounds | 9 | 8 | 150 |  |
-| Dragunov SVD | Rifle Rounds | 11 | 10 | 120 |  |
-| StG 44 | Rifle Rounds | 6 | 30 | 550 | Yes |
-| AK-47 | Rifle Rounds | 7 | 30 | 600 | Yes |
-| M16 | Rifle Rounds | 6 | 30 | 800 | Yes |
-| FAMAS | Rifle Rounds | 6 | 25 | 950 | Yes |
-| Steyr AUG | Rifle Rounds | 6 | 30 | 700 | Yes |
-| SCAR-L | Rifle Rounds | 6 | 30 | 600 | Yes |
-| MG 42 | Rifle Rounds | 6 | 100 | 1200 | Yes |
-| Minigun | Rifle Rounds | 5 | 300 | 3000 | Yes |
-| Double Barrel | Shotgun Shells | 12 | 2 | 150 |  |
-| Remington 870 | Shotgun Shells | 10 | 6 | 80 |  |
-| SPAS-12 | Shotgun Shells | 10 | 8 | 240 |  |
-| Barrett M82 | Heavy Rounds | 18 | 10 | 60 |  |
-| Brown Bess Musket | Musket Balls | 14 | 1 | 4 |  |
-
-Damage is for one shot: 2 is one heart. A shotgun splits it over eight pellets, so it only does all of it up close.
-
-- **Shoot:** hold use. An empty gun loads itself when you have its ammo. To load early, press R (Java) or punch the air (Bedrock).
-- **Ammo:** pistol rounds, rifle rounds, shotgun shells, heavy rounds or musket balls. Without the right one the gun does nothing and tells you what it needs.
-- **Like the real ones:** each fires about as fast and kicks about as hard as the real gun. The musket takes 14 seconds to load.
-- **Fire at the barrel:** bigger for bigger guns, and other players see it too. A suppressor hides it.
-- **11 attachments:** put the gun and up to four of them on the Gunsmith Table, one for each place. They show on the gun in your hand.
-- **Crouch** to aim straighter, and to look through a scope. On Bedrock a scope zooms in less than on Java.
-- On Java, monsters hear shots from far away, unless you use a suppressor.
-- The **Gun Handbook**, a book and gunpowder, has every recipe.
-
-![The attachments and how they look on a gun](docs/attachments.png)
-
-| Attachment | Goes on | What it does |
-|---|---|---|
-| Red Dot Sight | Top | Aims 30% straighter |
-| Scope | Top | Zooms in 3 times when you crouch |
-| Long Range Scope | Top | Zooms in 8 times when you crouch |
-| Suppressor | Barrel | Mobs far away do not hear it |
-| Compensator | Barrel | Kicks half as much |
-| Bayonet | Barrel | Hit things with the gun: 7 damage |
-| Extended Magazine | Magazine | Half as many shots again |
-| Drum Magazine | Magazine | Two and a half times the shots |
-| Foregrip | Under the barrel | Kicks a third less |
-| Bipod | Under the barrel | Crouch: hardly any spread or kick |
-| Laser Sight | Under the barrel | Shoots straight from the hip |
-
-Not every gun takes every attachment. The Gun Handbook says which ones fit.
-
-## Laboratory
-
-![The machines of the laboratory, with two bombs beside them](docs/laboratory.jpg)
-
-Metals are 63 of the 118 elements. These machines make the rest:
-
-| Machine | What it does | Power |
-|---|---|---|
-| **Chemistry Lab** | Splits things into elements and mixes elements into useful things | None |
-| **Air Separator** | Fills empty Gas Tanks with nitrogen, oxygen, argon, neon, krypton or xenon | Yes |
-| **Electrolyzer** | Splits water into hydrogen and oxygen, and salt into chlorine and sodium | Yes |
-| **Gas Well** | Fills Gas Tanks with helium. Only below height 0 | Yes |
-| **Centrifuge** | Enriches uranium | Yes |
-| **Nuclear Reactor** | Burns one Fuel Rod a day and makes the heavy elements | Makes it |
-| **Particle Accelerator** | Shoots elements at each other and makes the 18 heaviest | A lot |
-
-Put what they need inside and close them. For power, put in redstone (4 jobs), a redstone block (36) or a battery (100). Within 16 blocks of a
-running reactor all machines have free power.
-
-- Hang up a **Periodic Table** and use it. Every element you have carried lights up, and it says where the others come from.
-- The **Chemistry Handbook**, a book and a glass bottle, has every recipe of every machine.
-- The Chemistry Lab also makes **fertilizer** (grows nine crops at once), **medicine**, **batteries**, **plastic**, **glow sticks** and
-  **dry ice** (puts out fires and freezes water).
-
-**Radiation:** jars with a yellow lid, enriched uranium, fuel rods and running reactors make you ill, and so does the ground where a nuke went off. A
-**Gas Mask**, **Hazmat Suit**, **Pants** and **Boots** together keep all of it out. Medicine helps, and a **Geiger Counter** in your hand
-shows how bad it is.
-
-![Every recipe for the crafting table](docs/recipes-lab.png)
-
-## Nukes
-
-![A mushroom cloud over a jungle](docs/nuke.jpg)
-
-Set one down and choose 30, 60 or 120 seconds. On Java, use it to choose, and sneak and use it with an empty hand to start or stop it. On Bedrock,
-use it and pick from the menu; use it again to stop it. Then run.
-
-A Nuke hurts everything within 48 blocks and digs a crater 48 blocks across. A Hydrogen Bomb reaches 80 blocks and digs one 80 across. The land
-around it burns, and the place stays radioactive for three days. Walls between you and the blast help.
-
-**A crater is for good.** Back up your world first, or play as [Normal](#stone-age-or-normal) and turn off **Nukes break land**. On a server, anybody who can
-craft one can set it off, so do that there if you do not trust everybody.
 
 ## How to keep your roof
 
@@ -890,7 +617,6 @@ On Java, press Esc, then **Seasons...**. On Bedrock, type `/seasons` and pick **
 | Foggy mornings | On | [Fog](#foggy-mornings) before sunrise |
 | Hot air | On | [Lava and fire](#hot-air) lift an elytra. On a Java server each player's own setting counts |
 | Smoky rooms | On | Campfires fill rooms without a chimney with [smoke](#smoke). On a Java server each player's own setting counts |
-| Nukes break land | On | Off, [nukes](#nukes) still hurt and leave radiation, but break nothing |
 | Footprints | On | [Tracks](#footprints) in the snow |
 
 **How far the seasons reach (Java):** as far as you can see. Land in the distance gets its snow, ice and bare trees a piece at
@@ -979,8 +705,8 @@ cd java
 
 The mod ends up in `java/build/libs`.
 
-**Bedrock:** the add-on is in [`bedrock`](bedrock). Zip the `behavior` and `resource` folders together and name the file
-`.mcaddon`.
+**Bedrock:** the add-on is in [`bedrock`](bedrock). `node bedrock/test/simulate.mjs` tries a part of its scripts, and `python3 tools/package.py` puts
+both editions in [`download`](download).
 
 ## Good to know
 

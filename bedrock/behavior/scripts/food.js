@@ -2,7 +2,7 @@ import { world, system, ItemStack } from "@minecraft/server";
 import { config } from "./config.js";
 import { now } from "./clock.js";
 import { later } from "./later.js";
-import { MEALS } from "./furniture/meals.js";
+import { MEALS } from "./workers/meals.js";
 
 /**
  * Food goes bad. Every piece carries the moment it spoils, so nothing has to be counted down. It gets that moment when
@@ -19,7 +19,7 @@ const keeps = (days, names) => names.split(" ").forEach((n) => DAYS.set(n.includ
 keeps(3, "beef porkchop chicken mutton rabbit cod salmon tropical_fish pufferfish deermod:venison");
 keeps(5, "sweet_berries glow_berries melon_slice mushroom_stew beetroot_soup rabbit_stew suspicious_stew");
 keeps(8, "cooked_beef cooked_porkchop cooked_chicken cooked_mutton cooked_rabbit cooked_cod cooked_salmon deermod:cooked_venison");
-// The dishes of the stove.
+// The dishes of the stove in Living Furniture.
 for (const [dish] of MEALS) DAYS.set(dish, 8);
 keeps(10, "bread baked_potato pumpkin_pie");
 keeps(20, "apple carrot potato beetroot");
@@ -78,10 +78,28 @@ export function opened(player, block) {
   look(player);
 }
 
-/** The same for a fridge or a freezer, whose things are kept by an entity. */
+/** The same for a pot, whose things are kept by an entity. Without a number that entity belongs to another mod, which cools it by itself. */
 export function openedStore(player, store, slower) {
   open.set(player.id, { dim: store.dimension, store, slower, at: { ...player.location }, since: system.currentTick });
   look(player);
+}
+
+/** How much slower food aged in these while they were a part of this mod. */
+const ONCE = { "ls:fridge_store": 12, "ls:freezer_store": 30, "ls:large_freezer_store_x": 30, "ls:large_freezer_store_z": 30, "lf:fridge_store": 12, "lf:freezer_store": 30, "lf:large_freezer_store_x": 30, "lf:large_freezer_store_z": 30 };
+
+/** Furniture of Living Furniture with room inside. */
+export function openedElsewhere(player, store) {
+  if (!player || !/^(ls|lf):\w+_store(_[xz])?$/.test(store?.typeId ?? "") || store.typeId === "ls:pot_store") return;
+  // First that mod brings its dates up to date.
+  later(3, () => {
+    if (!player.isValid || !store.isValid) return;
+    if (store.getDynamicProperty("looked") !== undefined) {
+      // The time it was cold before the mods went separate ways. From now on the other one counts.
+      if (ONCE[store.typeId]) settle(store, ONCE[store.typeId]);
+      store.setDynamicProperty("looked", undefined);
+    }
+    openedStore(player, store);
+  });
 }
 
 /** A meal in progress is cut short if the food in the hand changes. */
@@ -144,7 +162,7 @@ function chest(p) {
     open.delete(p.id);
     return undefined;
   }
-  if (o.store) coolStore(o);
+  if (o.store) o.slower && settle(o.store, o.slower);
   else chill(o, it);
   return it.container;
 }
@@ -182,9 +200,6 @@ function chill(o, it) {
   if (!cold || looked === undefined || now.food - looked <= 40) return;
   giveBack(it.container, now.food - looked, ICE);
 }
-
-/** A fridge or a freezer does the same, only better. */
-const coolStore = ({ store, slower }) => settle(store, slower);
 
 /** Brings the dates in it up to date. Also before its food goes somewhere else. */
 export function settle(store, slower) {

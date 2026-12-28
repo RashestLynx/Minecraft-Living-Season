@@ -1,8 +1,0 @@
-{
-  "parent": "living_furniture:block/template/stool",
-  "textures": {
-    "particle": "minecraft:block/birch_planks",
-    "dark": "minecraft:block/dark_oak_planks",
-    "wood": "minecraft:block/birch_planks"
-  }
-}

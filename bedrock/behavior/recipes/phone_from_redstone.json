@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:phone_from_redstone"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:redstone_block"
+      }
+    ],
+    "pattern": [
+      "IGI",
+      "IKI",
+      "IBI"
+    ],
+    "key": {
+      "I": {
+        "item": "minecraft:iron_ingot"
+      },
+      "G": {
+        "item": "minecraft:glass_pane"
+      },
+      "K": {
+        "item": "minecraft:compass"
+      },
+      "B": {
+        "item": "minecraft:redstone_block"
+      }
+    },
+    "result": {
+      "item": "ls:phone",
+      "count": 1
+    }
+  }
+}

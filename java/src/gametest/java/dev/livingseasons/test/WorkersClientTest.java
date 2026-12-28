@@ -1,6 +1,5 @@
 package dev.livingseasons.test;
 
-import dev.livingfurniture.block.ModBlocks;
 import dev.livingseasons.worker.*;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -42,28 +41,12 @@ public class WorkersClientTest implements FabricClientGameTest {
 					l.addFreshEntity(k);
 					player.getInventory().setItem(j.ordinal(), new ItemStack(Workers.EGGS.get(j)));
 				}
-				l.setBlockAndUpdate(o.offset(-4, 0, 3), ModBlocks.STOVE.defaultBlockState());
+				l.setBlockAndUpdate(o.offset(-4, 0, 3), net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(net.minecraft.resources.Identifier.parse("living_furniture:stove")).defaultBlockState());
 				l.setBlockAndUpdate(o.offset(-5, 0, 3), Blocks.CHEST.defaultBlockState());
 				player.teleportTo(l, o.getX() + 0.5, 200, o.getZ() - 1.5, java.util.Set.of(), 0, 8, true);
 			});
 			context.waitTicks(40);
 			context.takeScreenshot("workers");
-			w.getServer().runOnServer(server -> {
-				ServerLevel l = server.overworld();
-				l.getEntitiesOfClass(Worker.class, new net.minecraft.world.phys.AABB(at[0]).inflate(20)).forEach(k -> k.discard());
-				for (int i = 0; i < 12; i++) {
-					var stand = EntityType.HUSK.create(l, EntitySpawnReason.COMMAND);
-					stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(dev.livingseasons.metal.Metals.SPEARS.get(i)));
-					stand.setNoAi(true);
-					stand.snapTo(at[0].getX() + 5.5 - i % 6 * 2, 200, at[0].getZ() + 3.5 + i / 6 * 3, 150, 0);
-					stand.setYHeadRot(150);
-					stand.setYBodyRot(150);
-					l.addFreshEntity(stand);
-					if (i < 9) l.players().getFirst().getInventory().setItem(i, new ItemStack(dev.livingseasons.metal.Metals.SPEARS.get(i + 3)));
-				}
-			});
-			context.waitTicks(20);
-			context.takeScreenshot("spears");
 			// A real click on a real worker, and pay put in by hand.
 			w.getServer().runOnServer(server -> {
 				ServerLevel l = server.overworld();

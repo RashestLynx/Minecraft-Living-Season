@@ -210,7 +210,7 @@ public class Meltwater {
 		}
 		boolean tuft = was.is(Blocks.SHORT_GRASS) || was.is(Blocks.FERN);
 		if (was.getBlock() instanceof CropBlock) level.destroyBlock(p, true); // the harvest floats away
-		else if (!was.isAir() && !was.is(ModBlocks.LEAF_PILE) && !was.is(ModBlocks.HELD_LIGHT) && !(was.getBlock() instanceof net.minecraft.world.level.block.DoublePlantBlock)) ChunkMemory.of(level.getChunkAt(p)).put(p, was);
+		else if (!was.isAir() && !was.is(ModBlocks.LEAF_PILE) && !was.is(ModBlocks.CARRIED_LIGHT) && !(was.getBlock() instanceof net.minecraft.world.level.block.DoublePlantBlock)) ChunkMemory.of(level.getChunkAt(p)).put(p, was);
 		level.setBlock(p, ModBlocks.FLOODWATER.defaultBlockState().setValue(FloodwaterBlock.DEPTH, depth).setValue(FloodwaterBlock.GRASS, tuft), Block.UPDATE_ALL);
 	}
 

@@ -2,8 +2,6 @@ package dev.livingseasons.test;
 
 import dev.livingseasons.LivingSeasons;
 import dev.livingseasons.age.*;
-import dev.livingseasons.lab.Chemistry;
-import dev.livingseasons.metal.Metals;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -44,8 +42,25 @@ public class StoneAgeTest {
 		return o;
 	}
 
+	static ServerPlayer somebody(ServerLevel level) {
+		var profile = new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "tester");
+		var cookie = net.minecraft.server.network.CommonListenerCookie.createInitial(profile, false);
+		ServerPlayer p = new ServerPlayer(level.getServer(), level, profile, cookie.clientInformation()) {
+			@Override
+			public net.minecraft.world.level.GameType gameMode() {
+				return net.minecraft.world.level.GameType.SURVIVAL;
+			}
+		};
+		var connection = new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);
+		new io.netty.channel.embedded.EmbeddedChannel(connection);
+		level.getServer().getPlayerList().placeNewPlayer(connection, p, cookie);
+		p.getAbilities().instabuild = false;
+		p.getAbilities().invulnerable = false;
+		return p;
+	}
+
 	private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-		ServerPlayer p = ChemistryTest.somebody(h.getLevel());
+		ServerPlayer p = somebody(h.getLevel());
 		p.teleportTo(h.getLevel(), at.getX() + 0.5, at.getY(), at.getZ() + 0.5, Set.of(), 0, 0, false);
 		return p;
 	}
@@ -169,12 +184,13 @@ public class StoneAgeTest {
 			p.getInventory().add(new ItemStack(Items.IRON_INGOT));
 			Ages.tell(p);
 			check(h, !Ages.reached(p, "iron"), "no Iron Age before the Bronze Age");
-			p.getInventory().add(new ItemStack(Metals.of("bronze")));
+			p.getInventory().add(new ItemStack(Tin.bronze()));
 			Ages.tell(p);
 			check(h, Ages.reached(p, "bronze") && Ages.reached(p, "iron") && !Ages.reached(p, "steel"), "bronze first, then iron");
 			for (String i : new String[]{"steel_ingot", "battery", "phone", "nuclear_reactor"}) p.getInventory().add(new ItemStack(BuiltInRegistries.ITEM.getValue(LivingSeasons.id(i))));
 			Ages.tell(p);
-			check(h, Ages.reached(p, "atomic"), "and all the way to the Atomic Age");
+			boolean weapons = !Tin.OURS;
+			check(h, Ages.reached(p, "modern") && Ages.reached(p, "atomic") == weapons && Ages.reached(p, "steel") == weapons, "and all the way to today, by way of steel and to the Atomic Age with Living Weapons");
 			bronze(h, l, p, o);
 			normal(h, l, p, o);
 			worlds(h, l);
@@ -369,9 +385,11 @@ public class StoneAgeTest {
 		for (String s : MOBS) have.add(vanilla(s));
 		for (String s : PLANTS) have.add(vanilla(s));
 		List<Block> ground = new ArrayList<>(GROUND);
-		ground.addAll(Metals.ORE_BLOCKS);
+		for (String ore : new String[]{"tin_ore", "deepslate_tin_ore"}) ground.add(BuiltInRegistries.BLOCK.getValue(LivingSeasons.id(ore)));
 		ContextMap context = SlotDisplayContext.fromLevel(l);
-		List<String> goals = List.of("flint_axe", "fire_drill", "dried_meat", "bronze_ingot", "bronze_pickaxe", "flour", "storage_pot", "steel_ingot", "battery", "phone", "nuclear_reactor");
+		List<String> goals = new ArrayList<>(List.of("flint_axe", "fire_drill", "dried_meat", "bronze_ingot", "bronze_pickaxe", "flour", "storage_pot", "phone"));
+		// Next to Living Weapons a phone needs a battery from its laboratory. That mod tests its machines itself.
+		if (!Tin.OURS) goals.remove("phone");
 		Map<String, Integer> when = new LinkedHashMap<>();
 		int round = 0;
 		for (int before = 0; before != have.size(); ) {
@@ -409,19 +427,13 @@ public class StoneAgeTest {
 				if (needs.isEmpty() || !needs.stream().allMatch(n -> n.items().anyMatch(i -> have.contains(i.value())))) continue;
 				for (var d : r.value().display()) now.add(d.result().resolveForFirstStack(context).getItem());
 			}
-			if (have.contains(Metals.ARC_FURNACE.asItem())) for (var a : Metals.ALLOYS) if (a.needs().stream().allMatch(n -> Arrays.stream(n.any()).anyMatch(have::contains))) now.add(a.out());
-			if (have.contains(Metals.ARC_FURNACE.asItem())) for (var o : Metals.ORES) if (have.contains(o.raw())) {
-				if (o.ingot() != null) now.add(o.ingot());
-				o.sides().forEach(x -> now.add(x.what()));
-			}
-			for (var r : Chemistry.RECIPES) if (have.contains(Chemistry.MACHINES.get(r.kind()).asItem()) && r.needs().stream().allMatch(n -> Arrays.stream(n.any()).anyMatch(have::contains))) r.outs().forEach(x -> now.addAll(x.what()));
 			if (now.contains(Items.IRON_INGOT) && !have.contains(Items.IRON_INGOT)) when.put("iron", round);
 			have.addAll(now);
 			for (String g : goals) if (!when.containsKey(g) && have.contains(BuiltInRegistries.ITEM.getValue(LivingSeasons.id(g)))) when.put(g, round);
 		}
 		System.out.println("[way back] " + when + ", " + have.size() + " things in " + round + " rounds");
 		for (String g : goals) h.assertTrue(when.containsKey(g), Component.literal("no way to get " + g));
-		h.assertTrue(when.get("flint_axe") <= 2 && when.get("bronze_ingot") <= when.get("steel_ingot") && when.get("bronze_pickaxe") < when.get("iron") && when.get("iron") < when.get("steel_ingot") && when.get("battery") < when.get("phone"), Component.literal("the order: " + when));
+		h.assertTrue(when.get("flint_axe") <= 2 && when.get("bronze_pickaxe") < when.get("iron") && (!Tin.OURS || when.get("iron") < when.get("phone")), Component.literal("the order: " + when));
 		// Everything else of the mod that is made by hand can be made, too.
 		List<String> missing = new ArrayList<>();
 		for (Item i : BuiltInRegistries.ITEM) {

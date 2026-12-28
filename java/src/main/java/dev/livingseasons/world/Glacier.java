@@ -183,7 +183,7 @@ public class Glacier {
 			BlockPos p = new BlockPos(x, bed + i, z);
 			BlockState was = level.getBlockState(p);
 			if (!was.isAir() && !was.canBeReplaced() && !was.is(Blocks.POWDER_SNOW) && !(was.getBlock() instanceof VegetationBlock) || was.is(ModBlocks.WILDFIRE) || was.is(Blocks.WATER)) break;
-			boolean plant = was.getFluidState().isEmpty() && !was.isAir() && !was.is(ModBlocks.LEAF_PILE) && !was.is(ModBlocks.FLOODWATER) && !was.is(ModBlocks.HELD_LIGHT);
+			boolean plant = was.getFluidState().isEmpty() && !was.isAir() && !was.is(ModBlocks.LEAF_PILE) && !was.is(ModBlocks.FLOODWATER) && !was.is(ModBlocks.CARRIED_LIGHT);
 			if (plant && was.getBlock() instanceof DoublePlantBlock && level.getBlockState(p.above()).is(was.getBlock())) {
 				ChunkMemory.of(chunk).put(p.above(), level.getBlockState(p.above()));
 				level.setBlock(p.above(), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);

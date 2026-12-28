@@ -1,0 +1,9 @@
+{
+  "values": [
+    "living_seasons:held_light",
+    {
+      "id": "living_seasons:flashlight_beam",
+      "required": false
+    }
+  ]
+}

@@ -14,10 +14,7 @@
       "minecraft:raw_copper",
       "minecraft:copper_ingot"
     ],
-    [
-      "living_seasons:raw_tin",
-      "living_seasons:tin_ingot"
-    ],
+    "living_seasons:raw_tin",
     "living_seasons:clay_crucible"
   ],
   "result": {

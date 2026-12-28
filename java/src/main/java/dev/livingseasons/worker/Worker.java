@@ -1,8 +1,5 @@
 package dev.livingseasons.worker;
 
-import dev.livingfurniture.block.StorageEntity;
-import dev.livingfurniture.block.StoveEntity;
-import dev.livingfurniture.block.TrashCanBlock;
 import dev.livingseasons.core.SeasonClock;
 import dev.livingseasons.world.Breeding;
 import dev.livingseasons.world.Seasonal;
@@ -464,11 +461,7 @@ public class Worker extends PathfinderMob {
 	/** Chests, barrels, fridges and the furniture with room inside, but no machines and no trash cans. */
 	private static boolean holds(BlockEntity e) {
 		return e instanceof ChestBlockEntity || e instanceof BarrelBlockEntity
-			|| e instanceof StorageEntity s && !(s instanceof StoveEntity) && !(s.getBlockState().getBlock() instanceof TrashCanBlock);
-	}
-
-	private static boolean stove(BlockEntity e) {
-		return e instanceof StoveEntity && e.getType() == dev.livingfurniture.block.ModBlocks.STOVES;
+			|| Stove.holds(e);
 	}
 
 	private @Nullable BlockEntity nearest(ServerLevel level, Predicate<BlockEntity> kind) {
@@ -716,15 +709,18 @@ public class Worker extends PathfinderMob {
 	// ---------------------------------------------------------------- the cook
 
 	private @Nullable Task cook(ServerLevel level, BlockEntity chest) {
-		if (!(nearest(level, Worker::stove) instanceof StoveEntity stove)) return bag.isEmpty() ? idle("no_stove") : store(level, chest);
+		BlockEntity found = nearest(level, Stove::is);
+		if (found == null) return bag.isEmpty() ? idle("no_stove") : store(level, chest);
 		if (!loading && !bag.isEmpty()) return store(level, chest);
-		BlockPos at = stove.getBlockPos();
+		Stove stove = new Stove(found);
+		Container oven = stove.inside();
+		BlockPos at = found.getBlockPos();
 		if (loading) {
 			if (bag.isEmpty()) loading = false;
 			else return go(at, () -> {
 				loading = false;
-				if (stove.isRemoved()) return;
-				for (int i = 0; i < bag.getContainerSize(); i++) bag.setItem(i, HopperBlockEntity.addItem(null, stove, bag.getItem(i), null));
+				if (found.isRemoved()) return;
+				for (int i = 0; i < bag.getContainerSize(); i++) bag.setItem(i, HopperBlockEntity.addItem(null, oven, bag.getItem(i), null));
 				lid(level, at);
 			});
 		}
@@ -736,8 +732,8 @@ public class Worker extends PathfinderMob {
 			note = "cooking";
 			return null;
 		}
-		if (!cooks && count(stove, s -> !s.isEmpty() && StoveEntity.fuel(s) == 0) > 0) return go(at, () -> {
-			if (!stove.isRemoved()) take(stove, s -> StoveEntity.fuel(s) == 0, Integer.MAX_VALUE);
+		if (!cooks && count(oven, s -> !s.isEmpty() && Stove.fuel(s) == 0) > 0) return go(at, () -> {
+			if (!found.isRemoved()) take(oven, s -> Stove.fuel(s) == 0, Integer.MAX_VALUE);
 			lid(level, at);
 		});
 		Map<Item, Integer> list = cooks ? Map.of() : stove.shopping(level, c);
@@ -748,14 +744,14 @@ public class Worker extends PathfinderMob {
 			Container in = inside(level, chest);
 			if (in == null) return;
 			list.forEach((what, n) -> take(in, s -> s.is(what), n));
-			if (fuel != null) take(in, s -> s.is(fuel), Math.max(1, 8 / StoveEntity.fuel(new ItemStack(fuel))));
+			if (fuel != null) take(in, s -> s.is(fuel), Math.max(1, 8 / Stove.fuel(new ItemStack(fuel))));
 			loading = true;
 			lid(level, chest.getBlockPos());
 		});
 	}
 
 	private static @Nullable Item fuel(@Nullable Container c) {
-		for (int i = 0; c != null && i < c.getContainerSize(); i++) if (StoveEntity.fuel(c.getItem(i)) > 0) return c.getItem(i).getItem();
+		for (int i = 0; c != null && i < c.getContainerSize(); i++) if (Stove.fuel(c.getItem(i)) > 0) return c.getItem(i).getItem();
 		return null;
 	}
 }
