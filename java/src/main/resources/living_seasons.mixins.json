@@ -11,17 +11,13 @@
     "SnowballMixin",
     "ServerExplosionMixin",
     "PlayerMixin",
-    "PlayerDigMixin",
-    "CampfireBlockMixin",
     "CampfireBlockEntityMixin",
     "PathfinderMobMixin",
-    "CompoundContainerAccessor",
     "BlockEntityMixin"
   ],
   "client": [
     "client.AtmosphericFogMixin",
-    "client.SkyRendererMixin",
-    "client.SpecialModelRenderersAccessor"
+    "client.SkyRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

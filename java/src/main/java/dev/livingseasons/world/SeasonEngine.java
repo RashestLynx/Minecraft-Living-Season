@@ -36,7 +36,7 @@ public class SeasonEngine {
 	/** A gap in real time this long means nobody was playing: paused, asleep, or an empty server. */
 	private static final long AWAY_MS = 60_000;
 
-	private record Save(double year, double speed, double wind, int storm, boolean blizzard, double total, long wall, boolean asked, boolean severe, int tornado, double food, int look, double since, boolean flurry) {
+	private record Save(double year, double speed, double wind, int storm, boolean blizzard, double total, long wall, boolean asked, boolean severe, int tornado, int look, double since, boolean flurry) {
 		static final Codec<Save> CODEC = RecordCodecBuilder.create(i -> i.group(
 			Codec.DOUBLE.fieldOf("year").forGetter(Save::year),
 			Codec.DOUBLE.fieldOf("speed").forGetter(Save::speed),
@@ -48,7 +48,6 @@ public class SeasonEngine {
 			Codec.BOOL.optionalFieldOf("asked", false).forGetter(Save::asked),
 			Codec.BOOL.optionalFieldOf("severe", false).forGetter(Save::severe),
 			Codec.INT.optionalFieldOf("tornado", -1).forGetter(Save::tornado),
-			Codec.DOUBLE.optionalFieldOf("food", 0.0).forGetter(Save::food),
 			Codec.INT.optionalFieldOf("look", 0).forGetter(Save::look),
 			Codec.DOUBLE.optionalFieldOf("since", 0.0).forGetter(Save::since),
 			Codec.BOOL.optionalFieldOf("flurry", false).forGetter(Save::flurry)).apply(i, Save::new));
@@ -88,8 +87,6 @@ public class SeasonEngine {
 	private static double since;
 	/** Real time of the last tick. */
 	private static long wall;
-	/** Ticks played, for food to go bad by. Time away does not count, or every pantry would be ruined overnight. */
-	private static double food;
 	/** 0 = nothing to say, 1 = winter is close, 2 = winter, 3 = its last days, after the new year of the seasons. -1 = just loaded. */
 
 	/** Loads this class before any world does: saved data of a type nobody has registered yet is thrown away. */
@@ -99,8 +96,8 @@ public class SeasonEngine {
 	public static void start(MinecraftServer server) {
 		overworld = server.overworld();
 		Save s = overworld.getAttached(SAVE);
-		dev.livingseasons.age.Ages.start(overworld, s == null && overworld.getGameTime() < 200);
-		if (s == null) s = new Save(SeasonConfig.INSTANCE.startYear, 1, Dunes.heading(overworld), 0, false, 0, 0, false, false, -1, 0, LOOK, 0, false);
+		WorldSettings.start(overworld, s == null && overworld.getGameTime() < 200);
+		if (s == null) s = new Save(SeasonConfig.INSTANCE.startYear, 1, Dunes.heading(overworld), 0, false, 0, 0, false, false, -1, LOOK, 0, false);
 		year = SeasonClock.wrap(s.year);
 		speed = s.speed;
 		wind = windTarget = s.wind;
@@ -114,8 +111,6 @@ public class SeasonEngine {
 		flurry = s.flurry;
 		tornado = s.tornado;
 		Twister.clear();
-		food = s.food;
-		Spoilage.now = (long) food;
 		raining = overworld.getLevelData().isRaining();
 		now = 0;
 		fog = fogLeft = 0;
@@ -150,7 +145,7 @@ public class SeasonEngine {
 	private static void publish() {
 		double a = Math.toRadians(wind);
 		SeasonClock.current = new SeasonClock(year, perTick(), (float) Math.cos(a), (float) Math.sin(a), blizzard, severe, fog, flurry && raining, rime);
-		overworld.setAttached(SAVE, new Save(year, speed, wind, stormTimer, blizzard, total, wall, asked, severe, tornado, food, LOOK, since, flurry));
+		overworld.setAttached(SAVE, new Save(year, speed, wind, stormTimer, blizzard, total, wall, asked, severe, tornado, LOOK, since, flurry));
 	}
 
 	private static void sync() {
@@ -218,7 +213,7 @@ public class SeasonEngine {
 	public static void configure(java.util.function.Consumer<SeasonConfig> edit) {
 		SeasonConfig.edit(edit);
 		changed();
-		dev.livingseasons.age.Ages.keep();
+		WorldSettings.keep();
 	}
 
 	/** Other rules than a moment ago. */
@@ -349,8 +344,6 @@ public class SeasonEngine {
 				windTarget += whole;
 			}
 		}
-		food += speed;
-		Spoilage.now = (long) food;
 		weather(level);
 		severeStorm(level);
 		fog = fogNow(level);

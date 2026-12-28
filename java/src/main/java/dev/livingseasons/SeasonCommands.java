@@ -17,8 +17,6 @@ import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 
 public class SeasonCommands {
-	private static final String LOCKED = "Everything is on in the Stone Age. Change to /seasons play normal to choose";
-
 	private static int say(CommandContext<CommandSourceStack> c, String text) {
 		c.getSource().sendSuccess(() -> Component.literal(text), true);
 		return 1;
@@ -80,22 +78,10 @@ public class SeasonCommands {
 		for (int i = 0; i < Winter.LEVELS.length; i++) {
 			int how = i;
 			winter.then(literal(Winter.LEVELS[i]).executes(c -> {
-				if (!SeasonConfig.INSTANCE.normal) return say(c, LOCKED);
 				SeasonEngine.configure(config -> config.winterSurvival = how);
 				return say(c, "Harsh winter: " + Winter.LEVELS[how]);
 			}));
 		}
-		var stone = literal("ages");
-		for (boolean on : new boolean[]{true, false}) stone.then(literal(on ? "on" : "off").executes(c -> {
-			if (!SeasonConfig.INSTANCE.normal) return say(c, LOCKED);
-			dev.livingseasons.age.Ages.set(on);
-			return say(c, on ? "The ages are on: trees need an axe, iron needs a bronze pickaxe" : "The ages are off");
-		}));
-		var play = literal("play");
-		for (boolean normal : new boolean[]{true, false}) play.then(literal(normal ? "normal" : "stoneage").executes(c -> {
-			dev.livingseasons.age.Ages.playNormal(normal);
-			return say(c, normal ? "This world is now played as Normal. Choose what is on in the settings" : "This world is now played as the Stone Age. Everything is on");
-		}));
 		var weather = literal("weather")
 			.then(literal("clear").executes(c -> {
 				SeasonEngine.setStorm(level(c), false, false);
@@ -135,8 +121,6 @@ public class SeasonCommands {
 					return say(c, "A year now lasts %.0f Minecraft days, so a season is %.1f real hours".formatted(days, days / 12));
 				})))
 			.then(winter.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)))
-			.then(stone.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)))
-			.then(play.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)))
 			.then(literal("skip").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 				.then(argument("days", DoubleArgumentType.doubleArg(0, 100000)).executes(c -> {
 					SeasonEngine.skip(DoubleArgumentType.getDouble(c, "days") * 24000);

@@ -1,11 +1,10 @@
 package dev.livingseasons.block;
 
 import dev.livingseasons.LivingSeasons;
-import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -13,7 +12,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -43,10 +41,6 @@ public class ModBlocks {
 	public static final Block HELD_LIGHT = register("held_light", HeldLightBlock::new, Properties.of()
 		.replaceable().forceSolidOff().noCollision().instabreak().noOcclusion().lightLevel(s -> s.getValue(HeldLightBlock.LEVEL)).noLootTable().sound(SoundType.EMPTY).pushReaction(PushReaction.DESTROY));
 
-	public static final Block STORAGE_POT = register("storage_pot", PotBlock::new, Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.25F, 3).sound(SoundType.DECORATED_POT).noOcclusion().pushReaction(PushReaction.BLOCK));
-	public static final BlockEntityType<PotEntity> POTS = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, LivingSeasons.id("storage_pot"),
-		FabricBlockEntityTypeBuilder.create(PotEntity::new, STORAGE_POT).build());
-
 	/** Leaves that turn and drop in fall. */
 	public static final TagKey<Block> DECIDUOUS = tag("deciduous_leaves");
 	/** Plants that do not grow while it is winter. */
@@ -73,10 +67,9 @@ public class ModBlocks {
 		Items.registerBlock(GLACIER);
 		Items.registerBlock(BURNED_GROUND);
 		Items.registerBlock(DUNE_SAND);
-		Items.registerBlock(STORAGE_POT);
-		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(e -> {
-			e.accept(STORAGE_POT);
-		});
+		// The storage pot was one of ours until version 3.0.0. What people kept in it is in a barrel now, see BlockEntityMixin.
+		BuiltInRegistries.BLOCK.addAlias(LivingSeasons.id("storage_pot"), Identifier.withDefaultNamespace("barrel"));
+		BuiltInRegistries.ITEM.addAlias(LivingSeasons.id("storage_pot"), Identifier.withDefaultNamespace("barrel"));
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(e -> {
 			e.accept(LEAF_PILE);
 			e.accept(THIN_ICE);

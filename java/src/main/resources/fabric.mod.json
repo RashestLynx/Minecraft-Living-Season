@@ -12,12 +12,10 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "dev.livingseasons.LivingSeasons",
-      "dev.livingdeer.LivingDeer"
+      "dev.livingseasons.LivingSeasons"
     ],
     "client": [
-      "dev.livingseasons.client.LivingSeasonsClient",
-      "dev.livingdeer.client.LivingDeerClient"
+      "dev.livingseasons.client.LivingSeasonsClient"
     ]
   },
   "mixins": [
@@ -30,11 +28,11 @@
     "fabric-api": "*"
   },
   "breaks": {
-    "living_furniture": "<2.0.0",
-    "deermod": "*"
+    "living_furniture": "<2.0.0"
   },
   "suggests": {
     "living_furniture": ">=2.0.0",
-    "living_weapons": "*"
+    "living_weapons": "*",
+    "deermod": ">=1.1.0"
   }
 }

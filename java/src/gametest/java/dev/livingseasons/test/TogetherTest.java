@@ -1,8 +1,11 @@
 package dev.livingseasons.test;
 
 import dev.livingseasons.LivingSeasons;
+import dev.livingseasons.core.SeasonClock;
 import dev.livingseasons.world.Links;
+import dev.livingseasons.world.SeasonEngine;
 import dev.livingseasons.world.Spoilage;
+import dev.livingseasons.world.Winter;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
@@ -10,8 +13,11 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -22,7 +28,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
-/** Next to Living Furniture and Living Weapons, if they are there. Without them these have nothing to say. */
+/** Next to Living Furniture, Living Weapons and the Deer Mod, if they are there. Without them these have nothing to say. */
 public class TogetherTest {
 	private static void check(GameTestHelper h, boolean ok, String claim, Object seen) {
 		System.out.println((ok ? "[claim ok]   " : "[claim FAIL] ") + claim + "  (" + seen + ")");
@@ -40,34 +46,47 @@ public class TogetherTest {
 		return BuiltInRegistries.BLOCK.getValue(LivingSeasons.id(id));
 	}
 
+	/** Nothing goes bad here, so a fridge is a place to keep things. What comes out has no date on it. */
 	@GameTest
-	public void fridgeAndFreezerKeepFood(GameTestHelper h) {
+	public void fridgesHoldFood(GameTestHelper h) {
 		if (without(h, "living_furniture")) return;
-		long real = Spoilage.now, DAY = Spoilage.DAY;
+		var level = h.getLevel();
+		var player = h.makeMockPlayer(GameType.SURVIVAL);
+		int n = 0;
+		for (String id : new String[]{"fridge", "freezer"}) {
+			BlockPos at = h.absolutePos(new BlockPos(1, 2, 1 + 4 * n++));
+			level.setBlockAndUpdate(at, named(id).defaultBlockState());
+			Container c = (Container) level.getBlockEntity(at);
+			ItemStack old = new ItemStack(Items.BREAD, 5);
+			old.set(Spoilage.SPOILS, 77L);
+			c.setItem(0, old);
+			ChestMenu.threeRows(1, player.getInventory(), c).removed(player);
+			level.destroyBlock(at, true);
+			var bread = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(at).inflate(1.9)).stream().map(e -> e.getItem()).filter(s -> s.is(Items.BREAD)).findFirst().orElse(ItemStack.EMPTY);
+			check(h, bread.getCount() == 5 && !bread.has(Spoilage.SPOILS), "a " + id + " gives its bread back", bread);
+		}
+		h.succeed();
+	}
+
+	@GameTest
+	public void deerMindTheSeasons(GameTestHelper h) {
+		if (without(h, "deermod")) return;
+		double was = SeasonClock.current.year();
+		int[] gone = new int[2];
 		try {
-			var level = h.getLevel();
-			var player = h.makeMockPlayer(GameType.SURVIVAL);
+			SeasonEngine.setYear(3.5);
 			int n = 0;
-			for (String id : new String[]{"fridge", "freezer"}) {
-				BlockPos at = h.absolutePos(new BlockPos(1, 2, 1 + 4 * n++));
-				level.setBlockAndUpdate(at, named(id).defaultBlockState());
-				Container c = (Container) level.getBlockEntity(at);
-				Spoilage.now = 5000;
-				c.setItem(0, new ItemStack(Items.BREAD, 5));
-				var menu = ChestMenu.threeRows(1, player.getInventory(), c);
-				Spoilage.check(player.getInventory(), Spoilage.opened(menu));
-				menu.removed(player);
-				Spoilage.now += 60 * DAY;
-				// Broken: what falls out was kept cold until now.
-				level.destroyBlock(at, true);
-				long left = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(at).inflate(1.9)).stream().map(e -> e.getItem()).filter(s -> s.is(Items.BREAD))
-					.mapToLong(s -> s.getOrDefault(Spoilage.SPOILS, 0L) - Spoilage.now).findFirst().orElse(-1);
-				long want = 10 * DAY - 60 * DAY / (n == 1 ? 12 : 30);
-				check(h, Math.abs(left - want) < 5, "sixty days in a " + id, left / (double) DAY + " days left");
+			for (String id : new String[]{"deer", "reindeer"}) {
+				var type = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.fromNamespaceAndPath("deermod", id));
+				var mob = (Mob) type.create(h.getLevel(), EntitySpawnReason.NATURAL);
+				for (int i = 0; i < 400; i++) if (Winter.gone(mob, h.getLevel(), EntitySpawnReason.NATURAL)) gone[n]++;
+				n++;
 			}
 		} finally {
-			Spoilage.now = real;
+			SeasonEngine.setYear(was);
 		}
+		check(h, gone[0] > 240 && gone[0] < 360, "three in four deer stay away in winter", gone[0]);
+		check(h, gone[1] == 0, "reindeer do not mind", gone[1]);
 		h.succeed();
 	}
 
@@ -94,15 +113,15 @@ public class TogetherTest {
 		});
 	}
 
+	/** Seasons and weather only. Everything else comes from the mod it belongs to. */
 	@GameTest
 	public void oneOfEach(GameTestHelper h) {
-		boolean weapons = FabricLoader.getInstance().isModLoaded("living_weapons"), furniture = FabricLoader.getInstance().isModLoaded("living_furniture");
-		for (String id : new String[]{"tin_ore", "deepslate_tin_ore", "raw_tin", "bronze_ingot", "storage_pot", "phone"}) check(h, BuiltInRegistries.ITEM.containsKey(LivingSeasons.id(id)), "always there: " + id, "");
-		for (String id : new String[]{"steel_ingot", "battery", "glock_17", "nuclear_reactor", "arc_furnace"}) if (!id.equals("glock_17")) check(h, BuiltInRegistries.ITEM.containsKey(LivingSeasons.id(id)) == weapons, "comes with the weapons: " + id, weapons);
+		var loader = FabricLoader.getInstance();
+		boolean weapons = loader.isModLoaded("living_weapons"), furniture = loader.isModLoaded("living_furniture");
+		for (String id : new String[]{"phone", "quern", "drying_rack", "flint_axe", "bronze_axe", "hide", "farmer_egg"}) check(h, !BuiltInRegistries.ITEM.containsKey(LivingSeasons.id(id)), "gone: " + id, "");
+		for (String id : new String[]{"steel_ingot", "battery", "nuclear_reactor", "arc_furnace", "tin_ore", "bronze_ingot"}) check(h, BuiltInRegistries.ITEM.containsKey(LivingSeasons.id(id)) == weapons, "comes with the weapons: " + id, weapons);
 		for (String id : new String[]{"fridge", "freezer", "heater"}) check(h, BuiltInRegistries.ITEM.containsKey(LivingSeasons.id(id)) == furniture, "comes with the furniture: " + id, furniture);
-		var recipes = h.getLevel().getServer().getRecipeManager().getRecipes().stream().map(r -> r.id().identifier().toString()).toList();
-		check(h, recipes.contains("living_seasons:phone") == weapons && recipes.contains("living_seasons:phone_from_redstone") != weapons, "one way to make a phone", weapons);
-		check(h, recipes.contains("living_seasons:filled_crucible") && recipes.contains("living_seasons:filled_crucible_from_tin_ingot") == weapons, "bronze can be made", weapons);
+		check(h, BuiltInRegistries.ENTITY_TYPE.containsKey(Identifier.fromNamespaceAndPath("deermod", "deer")) == loader.isModLoaded("deermod"), "deer come with the Deer Mod", "");
 		h.succeed();
 	}
 }

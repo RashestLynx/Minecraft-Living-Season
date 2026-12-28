@@ -17,12 +17,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** The fires around you: smoke that gathers under a roof without a chimney, and how warm they make the air. */
+/** The fires around you: smoke that gathers under a roof without a chimney. */
 public class Hearths {
 	/** Ticks one campfire takes to fill a room, whatever its size, and to clear it once there is a way out. */
 	private static final int FILLS = 1800, CLEARS = 300;
 	private static final int CHUNKS = 2;
-	private static final net.minecraft.resources.Identifier HEATER = LivingSeasons.id("heater");
 
 	private static class Smoky {
 		Smoke.Room room;
@@ -32,7 +31,7 @@ public class Hearths {
 	}
 
 	private static final Map<BlockPos, Smoky> SMOKY = new HashMap<>();
-	private static final List<BlockPos> FIRES = new ArrayList<>(), HEATERS = new ArrayList<>();
+	private static final List<BlockPos> FIRES = new ArrayList<>();
 	private static ClientLevel world;
 	private static boolean told;
 	/** 0..1, how thick the smoke is right where you look from, eased. */
@@ -69,20 +68,13 @@ public class Hearths {
 		}
 	}
 
-	/** From Living Furniture, if it is there. */
-	private static boolean heater(net.minecraft.world.level.block.state.BlockState s) {
-		return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()).equals(HEATER) && s.getValueOrElse(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT, false);
-	}
-
 	private static void look(ClientLevel level, BlockPos at) {
 		FIRES.clear();
-		HEATERS.clear();
 		for (int cx = -CHUNKS; cx <= CHUNKS; cx++) for (int cz = -CHUNKS; cz <= CHUNKS; cz++) {
 			var chunk = level.getChunkSource().getChunkNow((at.getX() >> 4) + cx, (at.getZ() >> 4) + cz);
 			if (chunk == null) continue;
 			for (var e : chunk.getBlockEntities().values()) {
 				if (e instanceof CampfireBlockEntity && CampfireBlock.isLitCampfire(e.getBlockState())) FIRES.add(e.getBlockPos());
-				else if (heater(e.getBlockState())) HEATERS.add(e.getBlockPos());
 			}
 		}
 		FIRES.sort(null);
@@ -119,13 +111,5 @@ public class Hearths {
 			left--;
 			level.addParticle(LivingSeasons.ROOM_SMOKE, x, y, z, (random.nextDouble() - 0.5) * 0.012, 0.002, (random.nextDouble() - 0.5) * 0.012);
 		}
-	}
-
-	/** How many degrees the fires add here, 0 to 24. */
-	public static double warmth(ClientLevel level, Vec3 at, boolean roof) {
-		double most = 0;
-		for (BlockPos p : FIRES) most = Math.max(most, 20 * (1 - Math.sqrt(p.distToCenterSqr(at)) / 8));
-		for (BlockPos p : HEATERS) if (roof || p.distToCenterSqr(at) < 16) most = Math.max(most, 26 * (1 - Math.sqrt(p.distToCenterSqr(at)) / 18));
-		return most;
 	}
 }

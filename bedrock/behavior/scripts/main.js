@@ -10,27 +10,17 @@ import { tickAmbience, daylight } from "./ambience.js";
 import { registerCommands } from "./menu.js";
 import { later } from "./later.js";
 import * as Frost from "./frost.js";
-import { ate, tickFood, opened, openedElsewhere, broken, eating } from "./food.js";
-import * as Pot from "./pot.js";
 import * as Links from "./links.js";
-import * as Tin from "./tin.js";
-import * as Timber from "./timber.js";
-import * as Reindeer from "./reindeer.js";
-import * as Workers from "./workers/main.js";
 import { tickWinter, tooCold, lookAgain } from "./winter.js";
 import * as Survive from "./survive.js";
-import * as StoneAge from "./stoneage.js";
-import * as Phone from "./phone.js";
 import * as HotAir from "./hotair.js";
 import * as Smoke from "./smoke.js";
+import * as Leftovers from "./leftovers.js";
 
 const overworld = (d) => d.id === "minecraft:overworld";
 
-system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRegistry, customCommandRegistry }) => {
+system.beforeEvents.startup.subscribe(({ blockComponentRegistry, customCommandRegistry }) => {
   Fire.registerFire(blockComponentRegistry);
-  Pot.register(blockComponentRegistry);
-  Workers.register(itemComponentRegistry);
-  StoneAge.register(blockComponentRegistry);
   registerCommands(customCommandRegistry);
 });
 
@@ -51,26 +41,18 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(tickWarmth);
   every(tickAmbience);
   every(walkOnIce);
-  every(tickFood);
-  every(Pot.tick);
   every(Links.tick);
-  every(Reindeer.tick);
   every(tickWinter);
-  every(Phone.tick);
-  every(StoneAge.tick);
   every(HotAir.tick);
   every(() => Smoke.tick(daylight));
-  Workers.start();
-  every(Workers.tick);
+  Leftovers.start();
+  every(Leftovers.tick);
 });
 system.beforeEvents.shutdown.subscribe(() => {
   Survive.saveFires();
-  StoneAge.saveRacks();
   Engine.stop();
 });
 
-world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => {
-});
 world.afterEvents.weatherChange.subscribe(({ dimension, newWeather }) => {
   if (/overworld/.test(dimension)) Engine.weatherChanged(newWeather);
 });
@@ -95,45 +77,21 @@ world.afterEvents.entitySpawn.subscribe(({ entity, cause }) => {
   later(3, () => Fire.ignite(Math.floor(x), Math.floor(z), 2));
 });
 
-world.afterEvents.playerInteractWithBlock.subscribe(({ player, block }) => {
-  opened(player, block);
-  Pot.usedBlock(block);
+world.afterEvents.playerInteractWithBlock.subscribe(({ block }) => {
+  if (/chest$|barrel$|shulker_box$|:(hopper|dispenser|dropper)$/.test(block.typeId)) Leftovers.opened(block);
   // A hoe or a shovel just changed the ground here. Going by what it was would undo that.
   if (overworld(block.dimension)) W.forget(block.x, block.z);
 });
 world.beforeEvents.playerInteractWithEntity.subscribe((e) => {
-  if (Workers.touched(e.player, e.target, e.itemStack) || Survive.refuses(e.player, e.target, e.itemStack)) e.cancel = true;
-  else Pot.touched(e.player, e.target);
+  if (Survive.refuses(e.player, e.target, e.itemStack)) e.cancel = true;
 });
-// The window itself opening and closing says it best, where the game tells us.
-world.afterEvents.entityContainerOpened?.subscribe((e) => {
-  Pot.touched(e.openSource?.entity, e.entity);
-  openedElsewhere(e.openSource?.entity, e.entity);
-  Workers.opened(e.openSource?.entity, e.entity);
-});
-world.afterEvents.entityContainerClosed?.subscribe((e) => {
-  Pot.left(e.closeSource?.entity, e.entity);
-  Workers.closed(e.closeSource?.entity, e.entity);
-});
-world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Workers.loaded(entity));
-world.afterEvents.entityDie.subscribe(({ deadEntity }) => deadEntity && Workers.died(deadEntity));
-world.afterEvents.entityDie.subscribe(({ deadEntity, damageSource }) => StoneAge.died(deadEntity, damageSource));
-world.afterEvents.entityHitBlock.subscribe(({ damagingEntity, hitBlock }) => StoneAge.struck(damagingEntity, hitBlock));
-world.afterEvents.entityHitEntity.subscribe(({ damagingEntity, hitEntity }) => {
-  Pot.struck(damagingEntity, hitEntity);
-});
-world.afterEvents.itemStartUse.subscribe(({ source, itemStack }) => {
-  eating(source, true);
-});
-world.afterEvents.itemStopUse.subscribe(({ source }) => {
-  eating(source, false);
-});
-world.afterEvents.itemCompleteUse.subscribe(({ source, itemStack }) => ate(source, itemStack));
+world.afterEvents.entityContainerOpened?.subscribe((e) => Leftovers.opened(e.entity));
+world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Leftovers.loaded(entity));
 
 /** Nothing takes root in frozen ground. */
 world.beforeEvents.playerInteractWithBlock.subscribe((e) => {
   const { player, block, itemStack } = e;
-  if (StoneAge.used(e) || Survive.tendFire(e)) return void (e.cancel = true);
+  if (Survive.tendFire(e)) return void (e.cancel = true);
   if (!itemStack || !tooCold(block, itemStack.typeId)) return;
   e.cancel = true;
   later(0, () => player.isValid && player.onScreenDisplay.setActionBar("The ground is frozen. Nothing grows until spring."));
@@ -151,24 +109,16 @@ world.beforeEvents.playerInteractWithBlock.subscribe(({ block, itemStack }) => {
 });
 
 /** Anything built or dug changes what the seasons see there. */
-world.afterEvents.playerPlaceBlock.subscribe(({ player, block }) => {
+world.afterEvents.playerPlaceBlock.subscribe(({ block }) => {
   // A roof closed just now counts at once, for smoke and shelter.
   if (overworld(block.dimension)) W.forget(block.x, block.z);
-  Pot.placed(block);
-  StoneAge.placed(player, block);
   if (block.typeId === Survive.CAMPFIRE && overworld(block.dimension)) {
     Survive.forgetFire(block);
     lookAgain(block.x, block.z);
   }
   W.forgetNear(block.x, block.z, 2);
 });
-world.afterEvents.blockExplode.subscribe(({ block, explodedBlockPermutation }) => Tin.blownUp(block, explodedBlockPermutation));
-world.afterEvents.playerBreakBlock.subscribe(({ player, block, brokenBlockPermutation, itemStackBeforeBreak }) => {
-  Tin.mined(player, block, brokenBlockPermutation, itemStackBeforeBreak);
-  StoneAge.mined(player, block, brokenBlockPermutation, itemStackBeforeBreak);
-  Timber.cut(player, block, brokenBlockPermutation);
-  broken(block);
-  Pot.broken(player, block, brokenBlockPermutation);
+world.afterEvents.playerBreakBlock.subscribe(({ block, brokenBlockPermutation }) => {
   if (!overworld(block.dimension)) return;
   if (brokenBlockPermutation.type.id === Survive.CAMPFIRE) Survive.forgetFire(block);
   W.forgetNear(block.x, block.z, 2);
@@ -178,7 +128,6 @@ world.afterEvents.playerBreakBlock.subscribe(({ player, block, brokenBlockPermut
 /** Frozen farmland and crops are dug up as what they really are, so they drop what they should. */
 world.beforeEvents.playerBreakBlock.subscribe((e) => {
   const { player, block } = e;
-  if (StoneAge.tooHard(player, block, e.itemStack)) return void (e.cancel = true);
   if (block.typeId !== W.FIELD && block.typeId !== W.FROZEN_CROP) return;
   e.cancel = true;
   const { x, y, z } = block, creative = player.getGameMode() === "Creative";
@@ -208,7 +157,3 @@ function walkOnIce() {
     Ice.crack(Math.floor(x), Math.floor(y - 0.1), Math.floor(z));
   }
 }
-
-world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
-  Phone.used(source, itemStack);
-});

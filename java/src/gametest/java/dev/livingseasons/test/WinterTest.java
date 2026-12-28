@@ -282,7 +282,7 @@ public class WinterTest {
 			check(takes.test(wolf, 10), "pets eat all year", "");
 			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WHEAT, 5));
 			check(dev.livingseasons.world.Breeding.when(EntityType.PIG).equals("March to May, September to November"), "pigs twice a year", dev.livingseasons.world.Breeding.when(EntityType.PIG));
-			for (var kind : List.of(EntityType.COW, EntityType.SHEEP, EntityType.PIG, EntityType.CHICKEN, EntityType.RABBIT, EntityType.GOAT, EntityType.BEE, dev.livingdeer.LivingDeer.DEER))
+			for (var kind : List.of(EntityType.COW, EntityType.SHEEP, EntityType.PIG, EntityType.CHICKEN, EntityType.RABBIT, EntityType.GOAT, EntityType.BEE))
 				check(!dev.livingseasons.world.Breeding.inSeason(kind, 9) && !dev.livingseasons.world.Breeding.inSeason(kind, 11) && dev.livingseasons.world.Breeding.inSeason(kind, 2), kind + " has young in May, none in winter", "");
 			SeasonConfig.INSTANCE.breedingSeasons = false;
 			check(takes.test(sheep, 6) && takes.test(cow, 10), "switched off: any month", "");

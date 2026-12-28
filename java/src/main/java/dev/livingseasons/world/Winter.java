@@ -8,6 +8,7 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -17,6 +18,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.player.Player;
@@ -134,9 +136,15 @@ public class Winter {
 
 	// ---------------------------------------------------------------- animals
 
+	/** Whether it is this animal of the Deer Mod, which may or may not be here. */
+	static boolean named(EntityType<?> type, String name) {
+		var key = BuiltInRegistries.ENTITY_TYPE.getKey(type);
+		return key.getNamespace().equals("deermod") && key.getPath().equals(name);
+	}
+
 	/** Most animals are somewhere warmer. Those already here, and yours above all, are left alone. Reindeer like it here. */
 	public static boolean gone(Mob mob, LevelAccessor level, EntitySpawnReason why) {
-		if (harsh() == 0 || mob.getType().getCategory() != MobCategory.CREATURE || why != EntitySpawnReason.NATURAL && why != EntitySpawnReason.CHUNK_GENERATION || mob instanceof dev.livingdeer.Reindeer) return false;
+		if (harsh() == 0 || mob.getType().getCategory() != MobCategory.CREATURE || why != EntitySpawnReason.NATURAL && why != EntitySpawnReason.CHUNK_GENERATION || named(mob.getType(), "reindeer")) return false;
 		if (mob.level().dimension() != Level.OVERWORLD || !SeasonClock.current.freezing(mob.getBlockY()) || !Seasonal.is(level.getBiome(mob.blockPosition()).value())) return false;
 		return mob.getRandom().nextFloat() >= WILD;
 	}

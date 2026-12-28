@@ -1,13 +1,14 @@
 # Living Seasons
 
 A Minecraft mod where the seasons change the world, not just its colors. Fall rolls down the mountain, snow piles up,
-slides and breaks roofs, spring floods the valley, and summer drought catches fire. Glaciers creep down the mountains, food
-spoils, winter is a fight, and storms bring tornadoes. Cut trees come down whole and villagers work for pay. You start in the Stone Age with nothing in your hands and climb back up to the
-modern day. Or play it as Normal and pick what you want. For Java and Bedrock.
+slides and breaks roofs, spring floods the valley, and summer drought catches fire. Glaciers creep down the mountains,
+winter is a fight, and storms bring tornadoes. Seasons and weather, and nothing else. For Java and Bedrock.
+
+Want the Stone Age, hired villagers, spoiling food, weapons, furniture and deer as well? The **[Stone Age Mod](https://github.com/RashestLynx/Stone-Age-Mod)** has all of it in one.
 
 **[Download](#download)** · [Install on Java](#install-java) · [Install on Bedrock](#install-bedrock) · [What is new](#what-is-new) · [Everything in it](#everything-in-it) ·
-[The ages](#from-the-stone-age-to-today) · [Stone Age or Normal](#stone-age-or-normal) · [The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Food](#food) · [Winter](#winter) · [Villagers](#hired-villagers) ·
-[Deer and reindeer](#deer-and-reindeer) · [Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
+[The year](#what-happens-in-a-year) · [Weather](#weather-and-wind) · [Storms](#severe-storms-and-tornadoes) · [Winter](#winter) · [Staying warm](#staying-warm) ·
+[Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
 
 ![A year in the mod: summer, fall, snowstorms, a blizzard, an avalanche, spring floods, wildfire](docs/year.jpg)
 
@@ -16,56 +17,64 @@ modern day. Or play it as Normal and pick what you want. For Java and Bedrock.
 [![Watch the Living Seasons update video](https://i.ytimg.com/vi/2lexAzcjuJM/maxresdefault.jpg)](https://www.youtube.com/watch?v=2lexAzcjuJM)
 
 **[Watch the update video on YouTube](https://www.youtube.com/watch?v=2lexAzcjuJM)** (3:02) · [First video](https://www.youtube.com/watch?v=MXPpqSHpDtM) (2:47) · [Short](https://www.youtube.com/shorts/xt0gpl7qEDg) (0:40)  
-Short clips of nearly everything in it: [YouTube Shorts](https://www.youtube.com/@rashestlynx7743/shorts) · [TikTok](https://www.tiktok.com/@rashestlynx)
+Short clips: [YouTube Shorts](https://www.youtube.com/@rashestlynx7743/shorts) · [TikTok](https://www.tiktok.com/@rashestlynx)
 
 ## Download
 
-These links always give you the newest version: seasons, food and winter, severe storms and tornadoes, the ages, deer, dunes and hired villagers.
+These links always give you the newest version.
 
 | | For | Direct download |
 |---|---|---|
-| **Living Seasons, Java** (2.0.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
+| **Living Seasons, Java** (3.0.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Living Seasons, Bedrock** (2.0.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
+| **Living Seasons, Bedrock** (3.0.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
 
 Living Seasons Tornado is now part of Living Seasons. If you had it, or an older Living Seasons, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
 **[old versions page](download/README.md)**.
 
-### The other two mods
+### Mods that go with it
 
-Living Seasons used to have weapons and furniture in it. Since version 2.0.0 they are mods of their own, and all three work together:
+Living Seasons is only seasons and weather. Everything else that was in it once is a mod of its own, and they all work together:
 
 | | What it has | With Living Seasons |
 |---|---|---|
-| **[Living Furniture](https://github.com/RashestLynx/Minecraft-Furniture-mod)** | Heaters, fridge, freezer, a stove that cooks 26 dishes, 187 kinds of furniture | Heaters keep you warm in winter, and fridges keep food from spoiling |
-| **[Living Weapons](https://github.com/RashestLynx/Minecraft-Weapons-Mod)** | 30 guns, 12 spears, 16 ores, a laboratory, nukes | The Steel, Electric and Atomic Ages |
+| **[Deer Mod](https://github.com/RashestLynx/Minecraft-Deer-Mod)** | Deer, venison, and reindeer you can tame and fly | Deer have their young from May to July and are scarce in winter. Take version 1.1.0 (Java, the file for 1.21.11) or 1.2.0 (Bedrock), or newer |
+| **[Living Furniture](https://github.com/RashestLynx/Minecraft-Furniture-mod)** | Heaters, fridge, freezer, a stove that cooks 26 dishes, 187 kinds of furniture | Heaters keep you warm in winter |
+| **[Living Weapons](https://github.com/RashestLynx/Minecraft-Living-Weapons)** | 30 guns, 12 spears, 16 ores, a laboratory, nukes | |
+| **[Stone Age Mod](https://github.com/RashestLynx/Stone-Age-Mod)** | All of the above, and the Stone Age, hired villagers, the phone, falling trees, spoiling food | Has the seasons built in. Use it **instead** of Living Seasons, not beside it |
 
-**Does your world have guns, metals, heaters, fridges or furniture from Living Seasons 1 in it? Add both mods before you open it.** Without them those things
-disappear for good. Back up your world first. All three need to be the newest version.
+### Coming from an older version
 
-On Bedrock a few things start over after the change, because packs cannot read each other's notes: the elements you have found, your radiation, shots
-already loaded into a gun, and running nukes. Blocks, items and what is stored in them stay.
+**Back up your world first.** What is not in this version disappears from the world when you open it, for good:
 
-**The Deer Mod is part of Living Seasons.** Take the old Deer Mod out of your `mods` folder or your world's packs. Deer and reindeer that are already in your
-world stay.
+- **Tools of flint and bronze, crucibles, drying racks, querns, phones and hired villagers.** To keep them, open the world with the [Stone Age Mod](https://github.com/RashestLynx/Stone-Age-Mod) and not with this one.
+- **Deer and reindeer.** To keep them, add the [Deer Mod](https://github.com/RashestLynx/Minecraft-Deer-Mod) before you open the world.
+- **Guns, metals, heaters, fridges and furniture** from Living Seasons 1. To keep them, add Living Weapons and Living Furniture before you open the world.
+
+These are looked after:
+
+- **Storage pots** turn into barrels with everything still in them. On Bedrock that goes for pots standing in the world. Put down any you carry before you update.
+- **Food** no longer spoils, and old food stacks with new again. On Java, spoiled food turns into rotten flesh.
+- **Settings:** a world on Normal keeps what you chose. In a Stone Age world the seasons, storms and harsh winter stay on.
 
 ## What is new
 
 | Java | Bedrock | |
 |---|---|---|
-| **2.0.0** | **2.0.0** | Living Seasons is seasons only now. Guns, spears, metals and the laboratory moved to [Living Weapons](https://github.com/RashestLynx/Minecraft-Weapons-Mod). Heaters, fridges, furniture and cooking moved to [Living Furniture](https://github.com/RashestLynx/Minecraft-Furniture-mod). See [the other two mods](#the-other-two-mods) |
+| **3.0.0** | **3.0.0** | Only seasons and weather. Deer and reindeer moved to the [Deer Mod](https://github.com/RashestLynx/Minecraft-Deer-Mod). The ages, hired villagers, the phone, falling trees, spoiling food and storage pots are in the [Stone Age Mod](https://github.com/RashestLynx/Stone-Age-Mod). Every setting can be changed in every world. See [coming from an older version](#coming-from-an-older-version) |
+| 2.0.0 | 2.0.0 | Guns, spears, metals and the laboratory moved to [Living Weapons](https://github.com/RashestLynx/Minecraft-Living-Weapons). Heaters, fridges, furniture and cooking moved to [Living Furniture](https://github.com/RashestLynx/Minecraft-Furniture-mod). See [mods that go with it](#mods-that-go-with-it) |
 | | 1.22.1 | When you look at a tall machine, the outline goes around all of it, not only the lower half: Gunsmith Table, Arc Furnace, Chemistry Lab, Air Separator, Centrifuge, Gas Well and Nuclear Reactor |
-| 1.19.0 | 1.22.0 | [30 guns](https://github.com/RashestLynx/Minecraft-Weapons-Mod#guns) with 11 attachments that fire and kick like the real ones. [Trees fall](#falling-trees) when you cut through the bottom |
-| 1.18.1 | 1.21.1 | [Stone Age or Normal](#stone-age-or-normal): the Stone Age has everything on, and in Normal you choose every part yourself |
-| 1.18.0 | 1.21.0 | [The ages](#from-the-stone-age-to-today): new worlds start in the Stone Age, then comes the Bronze Age. [Normal](#stone-age-or-normal) plays like Minecraft always did. [Hired villagers](#hired-villagers) open their pockets when you use them. The [phone](#phone) shows the exact time and needs a battery |
-| 1.17.0 | 1.20.0 | [Hired villagers](#hired-villagers): pay a farmer, a breeder and a cook to do the work. [12 spears](https://github.com/RashestLynx/Minecraft-Weapons-Mod#spears) with tips of the new metals. The phone also counts the days to winter and to spring, and the chat stays free of season messages |
-| 1.16.0 | 1.19.0 | [A phone](#phone) that shows the season, the temperature and the wind. [Hot air](#hot-air) that lifts your elytra. [Smoke](#smoke) that fills a room without a chimney |
-| 1.15.0 | 1.18.0 | [Metals](https://github.com/RashestLynx/Minecraft-Weapons-Mod#metals): 16 new ores, an Arc Furnace, 21 alloys, a Gunsmith Table and a flashlight. [A laboratory](https://github.com/RashestLynx/Minecraft-Weapons-Mod#laboratory) with all 118 elements, a nuclear reactor and a particle accelerator, and [nukes](https://github.com/RashestLynx/Minecraft-Weapons-Mod#nukes) |
+| 1.19.0 | 1.22.0 | [30 guns](https://github.com/RashestLynx/Minecraft-Living-Weapons#guns) with 11 attachments that fire and kick like the real ones. [Trees fall](https://github.com/RashestLynx/Stone-Age-Mod/blob/main/stone-age-mod/README.md#falling-trees) when you cut through the bottom |
+| 1.18.1 | 1.21.1 | [Stone Age or Normal](https://github.com/RashestLynx/Stone-Age-Mod/blob/main/stone-age-mod/README.md#stone-age-or-normal): the Stone Age has everything on, and in Normal you choose every part yourself |
+| 1.18.0 | 1.21.0 | [The ages](https://github.com/RashestLynx/Stone-Age-Mod/blob/main/stone-age-mod/README.md#from-the-stone-age-to-today): new worlds start in the Stone Age, then comes the Bronze Age. [Normal](https://github.com/RashestLynx/Stone-Age-Mod/blob/main/stone-age-mod/README.md#stone-age-or-normal) plays like Minecraft always did. [Hired villagers](https://github.com/RashestLynx/Stone-Age-Mod/blob/main/stone-age-mod/README.md#hired-villagers) open their pockets when you use them. The [phone](https://github.com/RashestLynx/Stone-Age-Mod/blob/main/stone-age-mod/README.md#phone) shows the exact time and needs a battery |
+| 1.17.0 | 1.20.0 | [Hired villagers](https://github.com/RashestLynx/Stone-Age-Mod/blob/main/stone-age-mod/README.md#hired-villagers): pay a farmer, a breeder and a cook to do the work. [12 spears](https://github.com/RashestLynx/Minecraft-Living-Weapons#spears) with tips of the new metals. The phone also counts the days to winter and to spring, and the chat stays free of season messages |
+| 1.16.0 | 1.19.0 | [A phone](https://github.com/RashestLynx/Stone-Age-Mod/blob/main/stone-age-mod/README.md#phone) that shows the season, the temperature and the wind. [Hot air](#hot-air) that lifts your elytra. [Smoke](#smoke) that fills a room without a chimney |
+| 1.15.0 | 1.18.0 | [Metals](https://github.com/RashestLynx/Minecraft-Living-Weapons#metals): 16 new ores, an Arc Furnace, 21 alloys, a Gunsmith Table and a flashlight. [A laboratory](https://github.com/RashestLynx/Minecraft-Living-Weapons#laboratory) with all 118 elements, a nuclear reactor and a particle accelerator, and [nukes](https://github.com/RashestLynx/Minecraft-Living-Weapons#nukes) |
 | 1.14.0 | 1.17.0 | [Breeding seasons](#breeding-seasons): farm animals and deer only have young in their own months |
 | 1.13.1 | | Footprints stay on full snow blocks too, not only on layers of snow |
 | 1.13.0 | 1.16.0 | [Sixteen new kinds of furniture](https://github.com/RashestLynx/Minecraft-Furniture-mod#furniture) for the kitchen, bathroom, living room and study. [A stove that cooks](https://github.com/RashestLynx/Minecraft-Furniture-mod#cooking) 26 dishes, and a cookbook. On Java, walking on a dune no longer leaves blue snow prints |
-| 1.12.0 | 1.15.0 | [Dunes](#dunes) that wander through the desert. [Deer and reindeer](#deer-and-reindeer): the Deer Mod becomes part of this mod |
+| 1.12.0 | 1.15.0 | [Dunes](#dunes) that wander through the desert. [Deer and reindeer](https://github.com/RashestLynx/Minecraft-Deer-Mod): the Deer Mod becomes part of this mod |
 | 1.11.0 | 1.14.0 | [Heaters](https://github.com/RashestLynx/Minecraft-Furniture-mod#heaters), and two side by side make a long one. [Furniture](https://github.com/RashestLynx/Minecraft-Furniture-mod#furniture): Living Furniture is part of this mod now. Snow and leaves pile up against the side of a house the wind hits. On Bedrock, the "MB of dynamic properties were saved" warning is really gone: what the mod remembers is packed five times smaller and saved once a minute |
 | | 1.13.1 | A first try at that warning. It could still come up in big worlds |
 | 1.10.0 | 1.13.0 | Twelve stages in a year, [each with its own weather](#weather-and-wind). Snow showers in March and November, [light frost](#light-frost) at night, and [wildfires](#wildfires) mostly in August |
@@ -74,7 +83,7 @@ world stay.
 | 1.9.0 | 1.12.0 | [Glaciers](#glaciers) on high mountains. Snow starts melting on the first day of spring, and none is left behind by summer |
 | 1.8.0 | 1.11.0 | [Grass dies in fall](#grass) and is bare dirt in winter, then grows back in spring. Fixes grass on Bedrock that stayed dirt after deep snow |
 | 1.7.0 | 1.10.0 | [Foggy mornings](#foggy-mornings) and [footprints in the snow](#footprints) |
-| 1.6.0 | 1.9.0 | Spoiled food can give you [food poisoning](#food) |
+| 1.6.0 | 1.9.0 | Spoiled food can give you [food poisoning](https://github.com/RashestLynx/Stone-Age-Mod/blob/main/stone-age-mod/README.md#food) |
 | 1.5.0 | 1.8.0 | [Harsh winter](#harsh-winter), [frost](#frost), snow kills crops, smooth fridge and freezer doors |
 | 1.4.0 | 1.7.0 | One mod with everything: [tornadoes](#severe-storms-and-tornadoes), food that spoils, [fridges and freezers](https://github.com/RashestLynx/Minecraft-Furniture-mod#fridge-and-freezer), no farming in winter |
 
@@ -82,21 +91,14 @@ world stay.
 
 | | |
 |---|---|
-| **[Ages](#from-the-stone-age-to-today)** | Start with bare hands in the Stone Age and work your way up to today: flint, fire, bronze, iron and on |
-| **[Normal](#stone-age-or-normal)** | One switch, and it plays like Minecraft always did, with the seasons to look at. Then switch on what you like |
 | **[Seasons](#what-happens-in-a-year)** | A 12-month calendar. Leaves turn, fall, pile up and grow back. Snow stacks, drifts and slides. Lakes freeze. Meltwater floods, ponds dry up |
 | **[Land](#grass)** | [Grass](#grass) dies in fall and returns in spring, [frost](#frost) in winter, [glaciers](#glaciers) in the mountains, burned forests that grow back |
 | **[Dunes](#dunes)** | Sand that the wind heaps up in the desert and moves along, over houses too |
 | **[Danger](#avalanches)** | [Avalanches](#avalanches), breaking [roofs](#how-to-keep-your-roof), thin ice, blizzards, wildfires |
 | **[Weather](#weather-and-wind)** | Weather that suits each month, wind you can see, [foggy mornings](#foggy-mornings), [severe storms, tornadoes and waterspouts](#severe-storms-and-tornadoes) |
-| **[Food](#food)** | Food that spoils, food poisoning, storage on ice, storage pots |
 | **[Winter](#winter)** | No farming, snow that kills crops, and a [harsh winter](#harsh-winter) with cold, firewood and scarce animals |
 | **[Staying warm](#staying-warm)** | A warmth bar, 24 pieces of [warm armor](#warm-armor), torches that light your way in your hand |
 | **[Breeding seasons](#breeding-seasons)** | Lambs in spring, chicks until September: each farm animal has its own months |
-| **[Hired villagers](#hired-villagers)** | A farmer, a breeder and a cook who work for gold, emeralds or diamonds |
-| **[Deer and reindeer](#deer-and-reindeer)** | Shy deer to hunt, venison to cook, and rare reindeer you can tame, saddle and fly |
-| **[Falling trees](#falling-trees)** | Cut through the bottom and the whole tree comes down |
-| **[Phone](#phone)** | The season, the temperature, the wind and the exact time on a phone in your hand |
 | **[Hot air](#hot-air)** | Lava and fire lift you when you fly over them with an elytra |
 | **[Smoke](#smoke)** | A campfire fills a room with smoke unless it has a chimney |
 | **[Footprints](#footprints)** | Different tracks for people, hooves, paws and chickens |
@@ -133,84 +135,6 @@ wrong, please open an issue.
 Back up any world you care about first: this mod breaks roofs, floods fields and burns forests, and tornadoes
 dig up land and fell trees for good. Spruce trees are added
 only to land nobody has explored yet, so a new world shows the mod at its best.
-
-## Stone Age or Normal
-
-Every world has a switch, **How to play**. It is the first one in the [settings](#settings).
-
-- **Stone Age** is the full challenge. You start with nothing, and everything in the mod is on and stays on. New worlds start with it.
-- **Normal** starts out like Minecraft always was: punch trees, farm all year, no cold, no spoiled food and no disasters. The leaves still turn and the snow still falls. Then switch on whatever you want.
-
-| | Stone Age | Normal |
-|---|---|---|
-| Switching parts of the mod on and off | No, everything is on | Yes, every one of them |
-| Time passes while you are away | You choose | You choose |
-| How long a season lasts, how far the seasons reach | You choose | You choose |
-| New items: ages, deer, workers | Yes | Yes |
-
-You can change it at any time, and Normal remembers what you chose. Worlds from before version 1.18.0 (Java) or 1.21.0 (Bedrock) open as Normal, with
-all of their settings as they were. It has nothing to do with Minecraft's own difficulty.
-
-![The settings of a world on Normal, where every part can be switched on or off](docs/how-to-play.jpg)
-
-## From the Stone Age to today
-
-You start with nothing, and there are seven ages up to today, four without [Living Weapons](https://github.com/RashestLynx/Minecraft-Weapons-Mod). Each age gives you what you need for the next one, so there is always a way back to the modern day.
-On Java the steps are advancements (press L). On Bedrock they are in the `/seasons` menu.
-
-| Age | You reach it when you | It gives you |
-|---|---|---|
-| **Stone** | Begin | Flint tools, fire, clothes of hide, dried meat, clay |
-| **Bronze** | Cast bronze from copper and tin | A pickaxe that is hard enough for iron, a sickle, a quern, pots |
-| **Iron** | Smelt iron | Minecraft's iron tools, buckets, the [Arc Furnace](https://github.com/RashestLynx/Minecraft-Weapons-Mod#metals) |
-| **Steel** | Mix iron and coal in an Arc Furnace | [Alloys](https://github.com/RashestLynx/Minecraft-Weapons-Mod#metals) and the machines of the [laboratory](https://github.com/RashestLynx/Minecraft-Weapons-Mod#laboratory) |
-| **Electric** | Make a battery in the Chemistry Lab | What the phone runs on |
-| **Modern** | Craft a [phone](#phone) | The season in your pocket |
-| **Atomic** | Build a [nuclear reactor](https://github.com/RashestLynx/Minecraft-Weapons-Mod#laboratory) | Uranium and more |
-
-The Steel, Electric and Atomic Ages come with [Living Weapons](https://github.com/RashestLynx/Minecraft-Weapons-Mod). Without it, iron leads straight to the Modern Age.
-
-New worlds start in the Stone Age. In a world on [Normal](#stone-age-or-normal), switch on **Ages** in the settings to play with them.
-
-### Stone Age
-
-![A camp in the Stone Age, with a campfire and meat on a drying rack](docs/stone-age.jpg)
-
-Bare hands cut no tree. Here is how to get your first axe:
-
-1. **Break grass** for plant fiber, and **leaves** for sticks.
-2. **Dig gravel** for flint. Dirt has some too, but rarely.
-3. **Hit a rock with the flint**: use it on stone, and it splits into two shards.
-4. **Tie two shards to a stick** with plant fiber. That is a flint axe, and now trees come down.
-
-```
-Flint axe    Flint knife   Fire drill    Drying rack   Crucible
-S S          S F           / F           / / /         C   C
-F /          /             /             / F /           C
-                                         /   /
-
-S = Flint Shard   F = Plant Fiber   / = Stick   C = Clay Ball
-```
-
-- **Fire** has to be lit by hand. Three sticks, a plant fiber and three logs make a campfire, but it does not burn yet. Use the fire drill on it. It takes a few tries, and in the rain it does not work.
-- **A flint knife** gets more hide from animals, and plant fiber from every grass. Hide makes [warm clothes](#warm-armor), in the shape of any armor.
-- **A drying rack** dries three pieces of raw meat. Dried meat lasts all winter.
-- **Four plant fibers** make a string.
-- **Clay** becomes a crucible in the fire.
-
-### Bronze Age
-
-![Cutting a wheat field with a bronze sickle](docs/bronze-age.jpg)
-
-Tin ore lies in stone and deepslate, in land nobody has explored yet. Copper and tin are soft enough for a stone pickaxe. Put three raw copper and one raw tin into a crucible and melt it on a campfire or in a furnace.
-That makes **four bronze ingots**, and you get the crucible back.
-
-**Iron ore is too hard for stone.** In the ages it takes a bronze pickaxe or better.
-
-- **Bronze tools**: pickaxe, axe, shovel, hoe and sword, made like any others.
-- **Sickle**: cuts ripe crops 3 by 3 and sows them again. Two ingots on top, one below them on the left, a stick under that.
-- **Quern**: six cobblestones and a stick above them. Hold wheat and keep using it to grind flour. Three flour make two loaves, so the same wheat gives twice the bread.
-- **Storage pot**: eight clay balls in a ring, fired in a campfire or furnace. It has 27 slots and keeps food three times as long.
 
 ## What happens in a year
 
@@ -268,23 +192,6 @@ The year has twelve stages, one for each month, and each has its own weather. Ev
 Wind blows all year, in gusts, and changes direction with the weather. It carries leaves, snow and fire.
 
 The fog of a blizzard stays outside: the air in a room is clear, and the whiteout starts beyond the walls.
-
-### Phone
-
-![A phone in the hand, with the season, the temperature and the wind in the top left corner of its screen](docs/phone.jpg)
-
-Hold it, and the top left corner of its screen shows the season and its day, the temperature, which way the wind blows as you
-see it, and how far the season is. Below that are the exact time in the game and the date, and from the middle of fall how many
-days it is to winter, then to spring. The dial goes once around in a year. Beside a fire or a heater
-the temperature goes up. Use it to switch between °C and °F.
-
-```
-I G I     I = Iron Ingot     G = Glass Pane
-I K I     K = Compass
-I B I     B = Block of Redstone, or a Battery with Living Weapons
-```
-
-On Java you see it in your hand. On Bedrock it shows on the right side of the screen while you hold it.
 
 ### Hot air
 
@@ -354,31 +261,6 @@ wider its track and the harder it throws. The damage to the land stays.
 | 5 | 32 | A trench up to 4 deep | Nearly all come down | 5 deep |
 
 Seas and lakes fill up again after it has passed. Land with anything built on it or within three blocks is left alone.
-
-## Food
-
-**Food spoils.** Point at it to see how long it has left, in Minecraft days (20 minutes each).
-
-| Food | Keeps |
-|---|---|
-| Raw meat and fish | 3 days |
-| Berries, melon slices, stews and soups | 5 days |
-| Cooked meat and fish | 8 days |
-| Bread, baked potatoes, pumpkin pie | 10 days |
-| Apples, carrots, potatoes, beetroot | 20 days |
-| Cookies | 40 days |
-| Wheat, honey, dried kelp, golden food | For good |
-
-- **Keep it on ice.** A chest or barrel that touches ice or a snow block keeps food six times as long: vegetables last the winter.
-- **A [storage pot](#bronze-age)** keeps it three times as long.
-- **Build a [fridge or a freezer](https://github.com/RashestLynx/Minecraft-Furniture-mod#fridge-and-freezer)**, from Living Furniture: 12 and 30 times as long.
-- **Store wheat, not bread.** Wheat never spoils, so bake as you go.
-- Only time you play counts. Nothing spoils while you are away.
-- The same food in your inventory and in the chest you have open shares one date, the average, so it stacks.
-- **Do not eat spoiled food.** Half the time it gives you food poisoning: 15 seconds of nausea and 8 seconds of poison, about three hearts. It cannot kill you by itself, and milk cures it. It often makes you hungry too.
-- Three spoiled food make one bone meal.
-
-Turn it off with **Food spoils** in the settings.
 
 ## Winter
 
@@ -498,7 +380,7 @@ X W X    X X X        X W X      X . X
 
 ## Breeding seasons
 
-Farm animals and deer only have young in their own months. Feed one at another time and the food stays in your hand, and the game tells
+Farm animals, and deer from the [Deer Mod](https://github.com/RashestLynx/Minecraft-Deer-Mod), only have young in their own months. Feed one at another time and the food stays in your hand, and the game tells
 you when to come back.
 
 | Animal | Months |
@@ -514,53 +396,6 @@ you when to come back.
 - **Deserts, badlands, savannas and jungles** have no seasons, so animals breed there all year.
 
 Turn it off with **Breeding seasons** in the settings. A [harsh winter](#harsh-winter) still stops them.
-
-## Hired villagers
-
-Some villagers sell an egg with a worker in it, for 16 emeralds:
-
-| Worker | Sold by | What it does |
-|---|---|---|
-| **Farmer** | Farmers | Harvests what is ripe, sows it again and sows bare farmland. Also melons, pumpkins and sugar cane |
-| **Breeder** | Shepherds | Feeds two of a kind so that they have young, up to 16 of a kind and only in [their months](#breeding-seasons) |
-| **Cook** | Butchers | Needs the [stove](https://github.com/RashestLynx/Minecraft-Furniture-mod#cooking) of Living Furniture. Carries food and fuel to it, cooks dishes from it and puts them away |
-
-In Java the egg is one of the villager's trades. In Bedrock, sneak and use the villager.
-
-1. Use the egg on the ground where the work is. The worker stays within 12 blocks of that place.
-2. Put a chest, a barrel or a piece of furniture with room in it next to it. Seeds, feed, food and fuel go in there, and so does all it brings in.
-3. Pay it. Use the worker to open its pockets and put gold, emeralds or diamonds in, as much as it can hold. Gold pays for 1 day of work, an emerald for 2 days, a diamond for 5 days.
-
-Sneak and use it with an empty
-hand to take it along: it goes back into its egg, with its name and what is left of its pay. One that dies leaves its egg behind.
-
-## Deer and reindeer
-
-![A reindeer calf, a saddled reindeer with a rider, a fawn, a doe and a buck](docs/deer.jpg)
-
-| | Deer | Reindeer |
-|---|---|---|
-| **Lives in** | Forests, taiga, plains | Snowy places, alone and rare |
-| **Behavior** | Runs from people and wolves. Sneak to get close | Calm |
-| **Eats** | Apples, wheat, carrots | Golden carrots, glow lichen, sweet berries |
-| **Drops** | 1 to 3 venison, up to 2 leather | 2 or 3 venison, up to 2 leather, its saddle |
-
-- **Venison** is as filling as beef, and steak once it is cooked in a furnace, a smoker or on a campfire. It [spoils](#food) just as fast, so put it in the freezer.
-- **Tame a reindeer** with the food it likes. Each try works one time in three. Then put a saddle on it. Shears take the saddle off.
-- **Fly it.** Hold jump to take off and climb, and go forward to fly where you look. Look down and fly to the ground to land. On the ground it rides like a horse.
-- **Falling off** in the air gives you slow falling, and reindeer never get hurt by a fall.
-- **Fawns** are born from May to July, see [Breeding seasons](#breeding-seasons). In winter deer are as scarce as other animals. Reindeer do not mind the cold at all.
-
-![Flying a reindeer, with snowflakes behind it](docs/reindeer.jpg)
-
-The names in the game are those of the Deer Mod, so on Bedrock the animals already in your world stay when you take that pack out and use this one.
-
-## Falling trees
-
-Cut the lowest log of a tree and the whole tree comes down. All of its logs drop at the stump, and the leaves drop their saplings and
-apples. It wears your axe as much as cutting every log by hand. Sneak to take one log only.
-
-Turn it off with **Trees Fall** in the settings (on Bedrock: **Whole trees fall**), in a world on [Normal](#stone-age-or-normal).
 
 ## How to keep your roof
 
@@ -589,22 +424,17 @@ months. When you come back the land around you catches up, nearest first. New wo
 
 On Java, press Esc, then **Seasons...**. On Bedrock, type `/seasons` and pick **Settings**. Changes apply at once.
 
-**In the [Stone Age](#stone-age-or-normal)** everything is on. You can change how to play, how long a season lasts, whether time passes while you are away and how far the seasons reach.
-**In Normal** you can change all of it.
+Every world keeps its own settings, and a new one starts with everything on.
 
-| Setting | In the Stone Age | What it does |
+| Setting | Normally | What it does |
 |---|---|---|
-| How to play | Stone Age | [Stone Age or Normal](#stone-age-or-normal). Counts for this world |
-| Ages | On | [Trees need an axe, iron needs bronze](#from-the-stone-age-to-today), and fires are lit by hand |
 | No winter farming | On | Fields freeze in [winter](#winter): nothing grows, and snow kills crops |
 | How long a season lasts | 30 h 25 min | From 1 hour up to the real-life calendar, where a season takes three months |
 | Time passes while you are away | On | The calendar follows the real clock when nobody plays |
 | How far the seasons reach | 32 chunks on Java, 40 on Bedrock | See below |
 | Harsh winter | Normal | Off, Easy, Normal or Hard. See [Harsh winter](#harsh-winter) |
 | Breeding seasons | On | Farm animals only breed in [their own months](#breeding-seasons) |
-| Food spoils | On | [Food](#food) goes bad with the time you play |
 | Falling leaves | On | Trees go bare in fall and grow back in spring |
-| Trees fall | On | [Whole trees](#falling-trees) come down when you cut the bottom |
 | Roofs break | On | Flat roofs give way under eight layers of snow |
 | Avalanches | On | Loaded slopes slide |
 | Blizzards | On | Winter storms that freeze you |
@@ -634,12 +464,11 @@ Distance** in the world's own settings to the same number or higher, because Min
 
 ![The settings screen](docs/settings.jpg)
 
-On Java the settings are also in `config/living_seasons.json`. If there is a mistake in that file, the mod starts with its normal settings and keeps
-a copy of yours in `living_seasons.json.broken`. A server on Normal takes them from that file when it starts. Four more are only in there:
+On Java, `config/living_seasons.json` has the settings a new world starts with. If there is a mistake in that file, the mod starts with its normal settings and keeps
+a copy of yours in `living_seasons.json.broken`. A server takes its settings from that file when it starts. Three more are only in there:
 
 | In the file | Normally | What it does |
 |---|---|---|
-| `newWorldsStartInStoneAge` | true | Set it to false, and new worlds are Normal with the settings from this file |
 | `startYear` | 0.7 | When a new world starts: 0 is the first day of spring, 1 summer, 2 fall, 3 winter |
 | `droughtLightningPerSummer` | 1.5 | Dry lightning strikes near each player in a summer. 0 is none |
 | `meltwaterRunoff` | 0.3 | How much of the melting snow runs off as water, from 0 to 1 |
@@ -660,9 +489,7 @@ Everything except `/seasons` needs cheats or operator rights. The percent is how
 | `/seasons speed <number>` | Speed everything up, weather included. 0 pauses the seasons |
 | `/seasons weather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow>` | Change the weather. Snow falls in winter, March and November |
 | `/seasons weather tornado <1 to 5>` | A tornado of that category |
-| `/seasons play <stoneage\|normal>` | [How to play](#stone-age-or-normal) this world |
-| `/seasons ages <on\|off>` | [The ages](#from-the-stone-age-to-today) in a world on Normal |
-| `/seasons winter <off\|easy\|normal\|hard>` | How harsh winter is, in a world on Normal |
+| `/seasons winter <off\|easy\|normal\|hard>` | How harsh winter is |
 | `/seasons wind <east\|south\|west\|north>` | Where the wind blows. A number of degrees works too |
 | `/seasons avalanche` | Set off the slope you stand on |
 | `/seasons lightning` | Lightning ahead of you |
@@ -682,8 +509,7 @@ weather. The rest are shortcuts for operators.
 | `/skipdays <days>` | Move ahead this many Minecraft days |
 | `/yearlength <days>` | Minecraft days in a year |
 | `/seasonspeed <number>` | Speed everything up. 0 pauses the seasons |
-| `/playstyle <stoneage\|normal>` | [How to play](#stone-age-or-normal) this world |
-| `/harshwinter <off\|easy\|normal\|hard>` | How harsh winter is, in a world on Normal |
+| `/harshwinter <off\|easy\|normal\|hard>` | How harsh winter is |
 | `/seasonview <chunks>` | How far away the land looks like the season, up to 64 |
 | `/seasondistance <chunks>` | How far snowfall, wind and melting reach around each player, up to 12 |
 | `/seasonweather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow>` | Change the weather. Snow falls in winter, March and November |
@@ -696,7 +522,7 @@ weather. The rest are shortcuts for operators.
 
 ## Build it yourself
 
-**Java:** the source is in [`java`](java). You need Java 21.
+**Java:** the source is in [`java`](java). You need Java 21 or newer.
 
 ```
 cd java

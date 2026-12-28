@@ -180,39 +180,6 @@
     },
     "ls_glacier_top": {
       "textures": "textures/blocks/ls_glacier_top"
-    },
-    "ls_tin_ore": {
-      "textures": "textures/blocks/metals/tin_ore"
-    },
-    "ls_deepslate_tin_ore": {
-      "textures": "textures/blocks/metals/deepslate_tin_ore"
-    },
-    "ls_arc_panel": {
-      "textures": "textures/blocks/metals/arc_panel"
-    },
-    "ls_rack_wood": {
-      "textures": "textures/blocks/ls_rack_wood"
-    },
-    "ls_rack_raw": {
-      "textures": "textures/blocks/ls_rack_raw"
-    },
-    "ls_rack_dry": {
-      "textures": "textures/blocks/ls_rack_dry"
-    },
-    "ls_quern_stone": {
-      "textures": "textures/blocks/ls_quern_stone"
-    },
-    "ls_quern_wood": {
-      "textures": "textures/blocks/ls_quern_wood"
-    },
-    "ls_pot_side": {
-      "textures": "textures/blocks/ls_pot_side"
-    },
-    "ls_pot_clay": {
-      "textures": "textures/blocks/ls_pot_clay"
-    },
-    "ls_pot_dark": {
-      "textures": "textures/blocks/ls_pot_dark"
     }
   }
 }

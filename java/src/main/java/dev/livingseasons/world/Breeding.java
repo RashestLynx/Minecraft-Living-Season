@@ -1,6 +1,5 @@
 package dev.livingseasons.world;
 
-import dev.livingdeer.LivingDeer;
 import dev.livingseasons.SeasonConfig;
 import dev.livingseasons.core.SeasonClock;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
@@ -34,16 +33,6 @@ public class Breeding {
 		});
 	}
 
-	/** Whether this one is kept for its young. Pets, horses and reindeer are not. */
-	public static boolean farmed(Animal a) {
-		return !(a instanceof TamableAnimal) && !(a instanceof AbstractHorse) && !(a instanceof dev.livingdeer.Reindeer);
-	}
-
-	/** Whether it is the time for it here and now. */
-	public static boolean now(Level level, Animal a) {
-		return !(Winter.harsh() != 0 && Winter.cold(level, a.blockPosition())) && inSeason(level, a);
-	}
-
 	private static boolean breeds(Animal a, ItemStack food) {
 		return !(a instanceof TamableAnimal) && !(a instanceof AbstractHorse) && a.isFood(food) && a.getAge() == 0 && a.canFallInLove();
 	}
@@ -73,7 +62,7 @@ public class Breeding {
 		if (type == EntityType.COW || type == EntityType.MOOSHROOM) return CATTLE;
 		if (type == EntityType.PIG) return PIGS;
 		if (type == EntityType.CHICKEN || type == EntityType.RABBIT) return WARM;
-		if (type == LivingDeer.DEER) return DEER;
+		if (Winter.named(type, "deer")) return DEER;
 		return NOT_WINTER;
 	}
 }

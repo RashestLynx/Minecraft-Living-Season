@@ -42,20 +42,5 @@
   },
   "ls:glacier": {
     "sound": "glass"
-  },
-  "ls:tin_ore": {
-    "sound": "stone"
-  },
-  "ls:deepslate_tin_ore": {
-    "sound": "deepslate"
-  },
-  "ls:drying_rack": {
-    "sound": "wood"
-  },
-  "ls:quern": {
-    "sound": "stone"
-  },
-  "ls:storage_pot": {
-    "sound": "stone"
   }
 }

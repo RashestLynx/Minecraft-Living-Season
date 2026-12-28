@@ -1,10 +1,6 @@
 {
   "replace": false,
   "values": [
-    "living_seasons:glacier",
-    "living_seasons:tin_ore",
-    "living_seasons:deepslate_tin_ore",
-    "living_seasons:quern",
-    "living_seasons:storage_pot"
+    "living_seasons:glacier"
   ]
 }

@@ -13,23 +13,15 @@
       "dev.livingseasons.test.StraySnowTest",
       "dev.livingseasons.test.DunesTest",
       "dev.livingseasons.test.AirTest",
-      "dev.livingseasons.test.FoodTest",
       "dev.livingseasons.test.WinterTest",
-      "dev.livingseasons.test.WorkersTest",
-      "dev.livingseasons.test.StoneAgeTest",
-      "dev.livingdeer.test.DeerTest",
-      "dev.livingseasons.test.TimberTest",
-      "dev.livingseasons.test.PotTest",
+      "dev.livingseasons.test.OldWorldsTest",
       "dev.livingseasons.test.TogetherTest"
     ],
     "fabric-client-gametest": [
       "dev.livingseasons.test.ScreenshotTest",
       "dev.livingseasons.test.DunesClientTest",
       "dev.livingseasons.test.AirClientTest",
-      "dev.livingseasons.test.WorkersClientTest",
-      "dev.livingseasons.test.StoneAgeClientTest",
-      "dev.livingseasons.test.FootprintsClientTest",
-      "dev.livingdeer.test.FlightClientTest"
+      "dev.livingseasons.test.FootprintsClientTest"
     ]
   },
   "depends": {

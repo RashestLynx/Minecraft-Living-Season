@@ -5,7 +5,6 @@ import { perm, AIR } from "./world.js";
 import { players } from "./engine.js";
 import * as Survive from "./survive.js";
 import * as Links from "./links.js";
-import { inHand } from "./phone.js";
 
 /**
  * Works like breath under water: a blizzard uses it up, and once it is gone the cold starts to hurt.
@@ -139,10 +138,9 @@ function cold(p, me, tick) {
 function show(p, me) {
   const on = me.left < 1;
   if (on) {
-    // A phone in the hand shows them itself.
-    if (!inHand(p)) p.onScreenDisplay.setActionBar(rowTaken(p, me) ? bar(me) + " " : bar(me));
+    p.onScreenDisplay.setActionBar(rowTaken(p, me) ? bar(me) + " " : bar(me));
   } else if (me.shown) {
-    if (!inHand(p)) p.onScreenDisplay.setActionBar(" ");
+    p.onScreenDisplay.setActionBar(" ");
     p.setDynamicProperty("ls:warmth", undefined);
   }
   me.shown = on;
@@ -153,14 +151,6 @@ function bar(me) {
   let s = "";
   for (let i = 9; i >= 0; i--) s += i * 2 + 1 < halves ? FULL : i * 2 + 1 === halves ? HALF : EMPTY;
   return s;
-}
-
-/** The same flames for the phone, in two rows, or nothing while they are warm. */
-export function flames(p) {
-  const me = people.get(p.id);
-  if (!me || me.left >= 1) return "";
-  const s = bar(me);
-  return `\n\n§f${s.slice(5)}\n${s.slice(0, 5)}`;
 }
 
 /** The game counts air left and air in all in different units, so full is the most we have seen. */

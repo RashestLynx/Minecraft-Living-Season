@@ -33,7 +33,7 @@ public class Links {
 		HOT.computeIfAbsent(level, l -> new HashMap<>()).put(pos.immutable(), new Heat(roof, two ? 1 : 0, level.getGameTime()));
 	}
 
-	/** Brings the dates in a cold place up to date, before its food goes somewhere else. */
+	/** Living Furniture calls this before what is in a fridge goes somewhere else. */
 	public static void settle(Container c) {
 		Spoilage.settle(c);
 	}

@@ -1,4 +1,3 @@
-import { saveRacks } from "./stoneage.js";
 import { system } from "@minecraft/server";
 import { now } from "./clock.js";
 import { config } from "./config.js";
@@ -33,10 +32,7 @@ export function tooCold(block, item) {
 export function tickWinter() {
   const here = players();
   if (!here.length) return;
-  if (system.currentTick % 1200 === 0) {
-    Survive.saveFires();
-    saveRacks();
-  }
+  if (system.currentTick % 1200 === 0) Survive.saveFires();
   if (!now.clock.dormant(319) && wintry) {
     wintry = false;
     Survive.springFires();

@@ -1,7 +1,5 @@
 package dev.livingseasons.test;
 
-import dev.livingseasons.core.SeasonClock;
-import dev.livingseasons.core.Thermometer;
 import dev.livingseasons.world.Smoke;
 import dev.livingseasons.world.Thermals;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -19,7 +17,7 @@ import net.minecraft.world.phys.Vec3;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Smoke finds its way out, hot air carries, and the thermometer agrees with the ice. */
+/** Smoke finds its way out, and hot air carries. */
 public class AirTest {
 	private final List<String> wrong = new ArrayList<>();
 
@@ -90,25 +88,6 @@ public class AirTest {
 		check(v.y > 0.6 && v.y <= 0.75 && v.x == 0.5, "it carries you up", v);
 		for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) level.setBlock(o.offset(x, 5, z), Blocks.GLASS.defaultBlockState(), 2);
 		check(Thermals.lift(level, over) == 0, "a roof stops it", "");
-		done(helper);
-	}
-
-	@GameTest
-	public void thermometerAgreesWithTheIce(GameTestHelper helper) {
-		String bad = "";
-		double low = 99, high = -99;
-		for (double year = 0; year < 4; year += 0.01) for (int y : new int[]{62, 100, 180}) for (long t = 0; t < 24000; t += 2000) for (int rain = 0; rain < 2; rain++) {
-			var clock = new SeasonClock(year, 0, 1, 0, false);
-			double d = Thermometer.outside(clock, y, false, t, rain);
-			if (clock.freezing(y) != d < 0) bad += year + "@" + y + " ";
-			if (y == 62) {
-				low = Math.min(low, d);
-				high = Math.max(high, d);
-			}
-		}
-		check(bad.isEmpty(), "below zero just when it freezes", bad);
-		check(low < -10 && low > -25 && high > 24 && high < 35, "believable numbers", low + " to " + high);
-		check(new SeasonClock(0, 0, 1, 0, false).dayOfSeason() == 1 && new SeasonClock(1.02, 0, 1, 0, false).dayOfSeason() < 3 && new SeasonClock(3.999, 0, 1, 0, false).dayOfSeason() == 90, "days of a season", new SeasonClock(3.999, 0, 1, 0, false).dayOfSeason());
 		done(helper);
 	}
 }

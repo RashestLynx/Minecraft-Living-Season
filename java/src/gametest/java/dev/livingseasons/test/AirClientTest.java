@@ -2,7 +2,6 @@ package dev.livingseasons.test;
 
 import dev.livingseasons.client.Hearths;
 import dev.livingseasons.client.SeasonScreen;
-import dev.livingseasons.item.Phone;
 import dev.livingseasons.world.SeasonEngine;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -22,7 +21,7 @@ import net.minecraft.world.level.block.Blocks;
 
 import java.util.Set;
 
-/** Holds a Phone in every season, sits in a smoky room, and flies over lava. */
+/** Sits in a smoky room, and flies over lava. */
 public class AirClientTest implements FabricClientGameTest {
 	private static void at(TestSingleplayerContext w, double x, double y, double z, float yaw, float pitch) {
 		w.getServer().runOnServer(server -> server.overworld().players().getFirst().teleportTo(server.overworld(), x, y, z, Set.of(), yaw, pitch, true));
@@ -52,44 +51,13 @@ public class AirClientTest implements FabricClientGameTest {
 					l.setBlock(o.offset(x, -40, z), x == 30 || x == 38 || Math.abs(z) == 4 ? Blocks.STONE.defaultBlockState() : Blocks.LAVA.defaultBlockState(), 2);
 					for (int y = -39; y < 60; y++) if (!l.getBlockState(o.offset(x, y, z)).isAir()) l.setBlock(o.offset(x, y, z), Blocks.AIR.defaultBlockState(), 2);
 				}
-				p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Phone.PHONE));
 				server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "fillbiome " + (o.getX() - 12) + " " + (o.getY() - 8) + " " + (o.getZ() - 12) + " " + (o.getX() + 12) + " " + (o.getY() + 16) + " " + (o.getZ() + 12) + " minecraft:forest");
 			});
-			// On the roof, in every season.
-			at(w, o.getX() + 0.5, o.getY() + 5, o.getZ() - 3.5, 0, 10);
-			double[] years = {0.4, 1.4, 2.4, 3.4};
-			for (int i = 0; i < 4; i++) {
-				double year = years[i];
-				w.getServer().runOnServer(server -> SeasonEngine.setYear(year));
-				context.waitTicks(200);
-				context.takeScreenshot("phone_" + i);
-			}
-			w.getServer().runOnServer(server -> {
-				server.overworld().players().getFirst().getMainHandItem().set(Phone.FAHRENHEIT, Unit.INSTANCE);
-				server.overworld().players().getFirst().setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Phone.PHONE));
-				server.overworld().setDayTime(18000);
-			});
-			context.waitTicks(20);
-			context.takeScreenshot("phone_night_both_hands");
-			w.getServer().runOnServer(server -> server.overworld().setDayTime(6000));
-			context.runOnClient(mc -> mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
-			context.waitTicks(10);
-			context.takeScreenshot("phone_third_person");
-			context.runOnClient(mc -> mc.options.setCameraType(CameraType.THIRD_PERSON_BACK));
-			at(w, o.getX() + 0.5, o.getY() + 5, o.getZ() - 3.5, 0, 50);
-			context.waitTicks(10);
-			context.takeScreenshot("phone_from_behind");
-			context.runOnClient(mc -> mc.options.setCameraType(CameraType.FIRST_PERSON));
 			context.setScreen(() -> new SeasonScreen(null));
 			context.waitTicks(3);
 			context.takeScreenshot("settings");
 			context.setScreen(() -> null);
 			w.getServer().runOnServer(server -> server.overworld().players().getFirst().setGameMode(GameType.SURVIVAL));
-			context.waitTicks(3);
-			context.runOnClient(mc -> mc.setScreen(new InventoryScreen(mc.player)));
-			context.waitTicks(3);
-			context.takeScreenshot("phone_inventory");
-			context.setScreen(() -> null);
 			// Smoke.
 			w.getServer().runOnServer(server -> server.overworld().players().getFirst().setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY));
 			at(w, o.getX() + 0.5, o.getY(), o.getZ() - 3.5, 0, 0);

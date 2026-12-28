@@ -123,7 +123,7 @@ export function tendFire({ player, block, itemStack, isFirstEvent }) {
       saveFires();
       W.sound("dig.wood", at.x, at.y, at.z, 1, 0.8);
     }
-    player.sendMessage(lit ? `This fire burns for about ${minutes(left)}. Add logs to keep it going.` : `There is wood here for about ${minutes(left, "")}. Light it with flint and steel or a fire drill.`);
+    player.sendMessage(lit ? `This fire burns for about ${minutes(left)}. Add logs to keep it going.` : `There is wood here for about ${minutes(left, "")}. Light it with flint and steel.`);
   });
   return true;
 }
@@ -166,14 +166,6 @@ export function refuses(player, target, itemStack) {
   const name = target.typeId.split(":")[1];
   later(0, () => player.isValid && player.sendMessage(cold ? "Animals have no young in winter." : `Not now. ${name[0].toUpperCase()}${name.slice(1)} breeding season: ${mating(target.typeId)}.`));
   return true;
-}
-
-/** Whether it is the time for it here and now. */
-export function mayBreed(a) {
-  if (a.dimension.id !== "minecraft:overworld") return true;
-  const { x, y, z } = a.location, at = [Math.floor(x), Math.floor(y), Math.floor(z)];
-  if (harsh() > 0 && coldAt(...at)) return false;
-  return !config.breedingSeasons || inSeason(a.typeId, now.clock.month()) || !(W.climate(...at) & 3);
 }
 
 /** Most animals are somewhere warmer. Those already here, and yours above all, are left alone. Reindeer like it here. */

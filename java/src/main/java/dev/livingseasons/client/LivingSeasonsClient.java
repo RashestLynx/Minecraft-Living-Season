@@ -6,16 +6,13 @@ import dev.livingseasons.core.SeasonClock;
 import dev.livingseasons.core.Tornado;
 import dev.livingseasons.net.SeasonPayload;
 import dev.livingseasons.net.TornadoPayload;
-import dev.livingseasons.world.Spoilage;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.PauseScreen;
@@ -29,11 +26,8 @@ public class LivingSeasonsClient implements ClientModInitializer {
 		BlockRenderLayerMap.putBlock(ModBlocks.FLOODWATER, ChunkSectionLayer.CUTOUT);
 		BlockRenderLayerMap.putBlock(ModBlocks.WILDFIRE, ChunkSectionLayer.CUTOUT);
 		BlockRenderLayerMap.putBlock(ModBlocks.THIN_ICE, ChunkSectionLayer.TRANSLUCENT);
-		dev.livingseasons.age.Tin.ORES.forEach(b -> BlockRenderLayerMap.putBlock(b, ChunkSectionLayer.CUTOUT));
 		SeasonColors.register();
 		WarmthBar.register();
-		PhoneScreen.register();
-		WorkerRenderer.register();
 		FrostModel.register();
 
 		var particles = ParticleFactoryRegistry.getInstance();
@@ -57,14 +51,6 @@ public class LivingSeasonsClient implements ClientModInitializer {
 			// In singleplayer the server thread already keeps the shared clock up to date.
 			if (Minecraft.getInstance().hasSingleplayerServer()) return;
 			SeasonClock.current = payload.clock();
-			Spoilage.now = payload.food();
-		});
-		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
-			Long until = stack.get(Spoilage.SPOILS);
-			if (until == null) return;
-			double days = (until - Spoilage.now) / 24000.0;
-			var text = days < 1 ? Component.translatable("living_seasons.food.today") : Component.translatable("living_seasons.food.days", (int) Math.ceil(days));
-			lines.add(text.withStyle(days < 1 ? ChatFormatting.RED : days < 3 ? ChatFormatting.YELLOW : ChatFormatting.GRAY));
 		});
 		// A "Seasons" button under the pause menu. On someone else's server the settings are theirs, so it stays hidden.
 		ScreenEvents.AFTER_INIT.register((mc, screen, width, height) -> {
@@ -83,7 +69,6 @@ public class LivingSeasonsClient implements ClientModInitializer {
 			SeasonColors.refresh(mc, level);
 			Ambience.tick(mc, level);
 			Hearths.tick(mc, level);
-			PhoneScreen.tick(mc, level);
 			HotAir.tick(mc, level);
 			Funnel.show(mc, level);
 			WindSound.keepPlaying(mc, level);

@@ -69,15 +69,9 @@ public class LivingSeasons implements ModInitializer {
 	public void onInitialize() {
 		SeasonConfig.load();
 		ModBlocks.init();
-		dev.livingseasons.world.Timber.init();
-		dev.livingseasons.item.Phone.init();
-		dev.livingseasons.worker.Workers.init();
-		dev.livingseasons.age.Tin.init();
-		dev.livingseasons.age.StoneAge.init();
-		dev.livingseasons.age.BronzeAge.init();
-		dev.livingseasons.age.Ages.init();
 		dev.livingseasons.item.WarmArmor.init();
 		dev.livingseasons.item.Warmth.init();
+		WorldSettings.init();
 		Spoilage.init();
 		Winter.init();
 		dev.livingseasons.world.Breeding.init();
@@ -112,7 +106,7 @@ public class LivingSeasons implements ModInitializer {
 		ServerTickEvents.END_WORLD_TICK.register(level -> {
 			for (var player : level.players()) {
 				dev.livingseasons.block.HeldLightBlock.follow(level, player);
-				if (player.tickCount % 20 == 1) dev.livingseasons.age.Ages.tell(player);
+				if (player.tickCount % 20 == 1) WorldSettings.tell(player);
 			}
 			if (level.dimension() == ServerLevel.OVERWORLD) SeasonEngine.tick(level);
 		});
@@ -140,7 +134,7 @@ public class LivingSeasons implements ModInitializer {
 			// Nor does anything take root in frozen ground.
 			boolean sowing = held.getItem() instanceof BlockItem seed && seed.getBlock().defaultBlockState().is(BlockTags.CROPS) && level.getBlockState(pos).is(Blocks.FARMLAND);
 			if (!sowing && !held.is(FEEDS_PLANTS) || level.dimension() != ServerLevel.OVERWORLD
-				|| dev.livingseasons.age.Ages.winterFields(player) || !Seasonal.is(level.getBiome(pos).value()) || !SeasonClock.current.dormant(pos.getY())) return InteractionResult.PASS;
+				|| WorldSettings.winterFields(player) || !Seasonal.is(level.getBiome(pos).value()) || !SeasonClock.current.dormant(pos.getY())) return InteractionResult.PASS;
 			player.displayClientMessage(Component.translatable("living_seasons.winter.frozen"), true);
 			return InteractionResult.FAIL;
 		});

@@ -1,4 +1,4 @@
-// Plays a part of the add-on's scripts against a small pretend world: the pot, food, tin, the ages, and what other mods tell it.
+// Plays a part of the add-on's scripts against a small pretend world: settings, what older versions left behind, and what other mods tell it.
 // node bedrock/test/simulate.mjs
 // It checks our own logic. It cannot tell whether Minecraft itself agrees.
 import { cpSync, mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync } from "node:fs";
@@ -114,43 +114,42 @@ function place(id, p, facing = "north") {
   if (e.cancel) return false;
   block.setPermutation(perm); world.afterEvents.playerPlaceBlock.fire({ player, block }); return true;
 }
-const click = (p) => { const block = new Block(p); for (const [c, a] of parts(block.typeId)) c.onPlayerInteract?.({ block, dimension: dim, player }, a); };
-let inside;
-const touch = (e) => { inside = e; world.afterEvents.entityContainerOpened.fire({ entity: e, openSource: { entity: player } }); go(2); };
-const leave = () => { world.afterEvents.entityContainerClosed.fire({ entity: inside, closeSource: { entity: player } }); go(15); };
-const hit = (e) => world.afterEvents.entityHitEntity.fire({ damagingEntity: player, hitEntity: e });
-const state = (p, k) => new Block(p).permutation.getState("lf:" + k), type = (p) => new Block(p).typeId;
 const clear = () => { grid.clear(); live = []; dropped = []; };
-const got = () => Object.fromEntries(dropped.map(([s]) => [s.typeId, s.amount]));
 
 const load = (n) => import(pathToFileURL(join(dir, `scripts/${n}.js`)));
 await load("main");
 system.beforeEvents.startup.fire({ blockComponentRegistry: { registerCustomComponent: (n, c) => (components[n] = c) }, itemComponentRegistry: { registerCustomComponent() {} }, customCommandRegistry: { registerCommand() {}, registerEnum() {} } });
 for (const b of Object.values(blocks)) for (const k of Object.keys(b.components)) if (/^l[sf]:/.test(k) && !components[k]) ok(false, "every custom component exists", k);
-const W = await load("world"), Links = await load("links"), Pot = await load("pot"), Food = await load("food"), Tin = await load("tin"), Age = await load("stoneage"), { config } = await load("config"), { now } = await load("clock"), Stove = await load("workers/stove"), { MEALS } = await load("workers/meals");
+const W = await load("world"), Links = await load("links"), Left = await load("leftovers"), { config, understand, DEFAULTS, change } = await load("config"), { now } = await load("clock");
 W.initWorld();
-const bag = new Box(36), O = { x: 0, y: 0, z: 0 }, DAY = 24000, own = player.getComponent;
+const bag = new Box(36), O = { x: 0, y: 0, z: 0 }, own = player.getComponent;
 player.getComponent = function (n) { return n === "minecraft:inventory" ? { container: bag } : own.call(this, n); };
-let bar = ""; player.onScreenDisplay = { setActionBar: (t) => (bar = t), setTitle: () => {} };
-intervals.push(() => { now.food++; Food.tickFood(); Pot.tick(); Links.tick(); });
+player.onScreenDisplay = { setActionBar: () => {}, setTitle: () => {} };
+intervals.push(() => { now.food++; Left.tick(); Links.tick(); });
 now.food = 1000;
-const spoils = (s) => parseInt(s.getLore().find((l) => l.includes("Spoils")).match(/(?:\u00a7[0-9a-f])+$/)[0].replaceAll("\u00a7", ""), 16);
 const tell = (id, message) => system.afterEvents.scriptEventReceive.fire({ id, message });
 
-// ---------------------------------------------------------------- the pot
-place("ls:storage_pot", O); ok(live.length === 1 && live[0].typeId === "ls:pot_store", "a pot has room inside");
+// ---------------------------------------------------------------- what older versions left behind
 {
-  const e = live[0], open = () => new Block(O).permutation.getState("ls:open"); touch(e); ok(open(), "it opens"); e.box.setItem(0, new ItemStack("minecraft:bread", 5)); go(30); leave(); go(5); ok(!open(), "and shuts");
-  const was = spoils(e.box.getItem(0)); now.food += 6 * DAY; touch(e); const left = (spoils(e.box.getItem(0)) - was) / DAY; ok(Math.abs(left - 4) < 0.01, "six days in it count as two", left); leave();
-  hit(e); hit(e); hit(e); ok(!live.length && new Block(O).isAir && got()["ls:storage_pot"] === 1 && got()["minecraft:bread"] === 5, "three hits take it down, with everything in it", got());
+  const dated = (id, n) => { const s = new ItemStack(id, n); s.setLore(["mine", "\u00a7r\u00a77Spoils in 4 days\u00a71\u00a7f"]); return s; };
+  // Barrels hold things, as they do in the game.
+  const barrels = new Map(); Block.prototype.getComponent = function (n) { if (n !== "minecraft:inventory" || !/barrel$/.test(this.typeId)) return undefined; const k = key(this); if (!barrels.has(k)) barrels.set(k, new Box(27)); return { container: barrels.get(k) }; };
+  const pot = dim.spawnEntity("ls:pot_store", { x: 0.5, y: 0, z: 0.5 }); pot.box.setItem(0, dated("minecraft:bread", 5)); pot.box.setItem(26, new ItemStack("minecraft:coal", 9));
+  world.afterEvents.entityLoad.fire({ entity: pot }); go(3);
+  const b = new Block(O), box = b.getComponent("minecraft:inventory")?.container;
+  ok(b.typeId === "minecraft:barrel" && !live.length, "a storage pot becomes a barrel", b.typeId); ok(box?.getItem(0)?.amount === 5 && box.getItem(26)?.amount === 9, "with everything in it"); ok(box?.getItem(0).getLore().join() === "mine", "and no date on the bread, but any other line stays");
+  bag.setItem(3, dated("minecraft:apple", 2)); go(41); ok(bag.getItem(3).getLore().join() === "mine" && bag.getItem(3).amount === 2, "nor on food in a pocket");
 }
-// ---------------------------------------------------------------- places of other mods
+// ---------------------------------------------------------------- settings
 {
-  clear(); entities["ls:fridge_store"] = entities["ls:pot_store"]; const e = new Entity("ls:fridge_store", { x: 5.5, y: 0, z: 0.5 }), old = new Entity("ls:fridge_store", { x: 8.5, y: 0, z: 0.5 });
-  e.box.setItem(0, new ItemStack("minecraft:bread", 5)); touch(e); go(30); ok(Math.abs(spoils(e.box.getItem(0)) - now.food - 10 * DAY) < 60, "bread in a fridge of the furniture gets its date"); ok(e.getDynamicProperty("looked") === undefined, "and that mod cools it"); leave();
-  player.location = { x: 0.5, y: 0, z: -9 }; go(30); player.location = { x: 0.5, y: 0, z: -2 };
-  const s = new ItemStack("minecraft:bread", 5); s.setLore(e.box.getItem(0).getLore()); const was = spoils(s); old.box.setItem(0, s); old.setDynamicProperty("looked", now.food); now.food += 2.4 * DAY; touch(old); go(30);
-  const back = (spoils(old.box.getItem(0)) - was) / DAY; ok(Math.abs(back - 2.2) < 0.02, "one from before the split gets its cold days back once", back); leave(); touch(old); go(30); ok(Math.abs((spoils(old.box.getItem(0)) - was) / DAY - back) < 0.001, "and only once"); leave();
+  ok(JSON.stringify(understand({})) === JSON.stringify(DEFAULTS), "a new world has everything on");
+  const stone = understand({ ...DEFAULTS, mode: "stone", tornadoes: false, winterSurvival: 0, foodSpoils: false, daysPerYear: 60, view: 20 });
+  ok(stone.tornadoes && stone.winterSurvival === 2 && stone.daysPerYear === 60 && stone.view === 20 && !("mode" in stone) && !("foodSpoils" in stone), "a Stone Age world keeps everything on, and its year");
+  const normal = understand({ ...DEFAULTS, mode: "normal", tornadoes: false, winterSurvival: 3, treesFall: true }); ok(!normal.tornadoes && normal.winterSurvival === 3 && normal.dunes && !("treesFall" in normal), "a Normal world keeps what was chosen");
+  const calm = understand({ ...DEFAULTS, normal: true }); ok(!calm.tornadoes && calm.winterSurvival === 0 && calm.leavesFall && !calm.hotAir, "one from the first version stays calm");
+  ok(understand({ tornadoes: false }).tornadoes === false, "so does a choice from before all that");
+  change({ dunes: false, stoneAge: true }); ok(!config.dunes && JSON.parse(props.get("config")).dunes === false && !("stoneAge" in config), "a change is kept with the world"); change({ dunes: true });
+  ok(config.hotAir && config.smoke, "hot air and smoke are still here");
 }
 // ---------------------------------------------------------------- heaters of Living Furniture
 {
@@ -167,12 +166,5 @@ place("ls:storage_pot", O); ok(live.length === 1 && live[0].typeId === "ls:pot_s
   const sent = () => said.filter(([i]) => i === "ls:heaters").map(([, m]) => JSON.parse(m).length); ok(sent().join() === "40", "the old list goes out in pieces", sent());
   go(300); ok(JSON.parse(props.get("heaters")).length === 90, "and is kept until somebody takes it"); for (let i = 0; i < 3; i++) tell("ls:heaters_taken", ""); ok(sent().join() === "40,40,10" && !props.get("heaters"), "then it is gone", sent().join());
   ok(said.every(([, m]) => m.length < 2048), "every message is short enough for the game");
-}
-// ---------------------------------------------------------------- tin, ages and the stove
-{
-  clear(); const pick = Object.assign(new ItemStack("minecraft:stone_pickaxe"), { hasTag: (t) => /is_pickaxe|stone_tier/.test(t), getComponent: () => undefined }), hand = Object.assign(new ItemStack("minecraft:stick"), { hasTag: () => false, getComponent: () => undefined });
-  for (const id of ["ls:tin_ore", "ls:deepslate_tin_ore"]) { dropped = []; Tin.mined(player, new Block(O), new Perm(id, {}), hand); const none = dropped.length; Tin.mined(player, new Block(O), new Perm(id, {}), pick); ok(!none && got()["ls:raw_tin"] === 1, id + " needs a pickaxe", got()); }
-  player.getDynamicProperty = () => undefined; const all = Age.progress(player); ok(/Bronze Age/.test(all) && /Modern Age/.test(all) && !/Steel Age|Electric Age|Atomic Age/.test(all), "ages of Living Weapons are left out without it", all.split("\n").length);
-  const c = new Box(27); MEALS[0][1].forEach(([ids, n], i) => c.setItem(i, new ItemStack(ids[0], n))); ok(Stove.cooks(c) && Stove.shopping(c).size > 0 && Stove.fuelOf("minecraft:coal") === 8, "a cook knows what a stove makes");
 }
 ok(!warned, "no warnings"); console.log(failed ? `${failed} FAILED` : "all ok"); process.exit(failed ? 1 : 0);

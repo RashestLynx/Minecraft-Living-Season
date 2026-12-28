@@ -16,8 +16,6 @@
     "minecraft:farmland",
     "minecraft:dirt_path",
     "minecraft:magma_block",
-    "living_seasons:glacier",
-    "living_seasons:tin_ore",
-    "living_seasons:deepslate_tin_ore"
+    "living_seasons:glacier"
   ]
 }
