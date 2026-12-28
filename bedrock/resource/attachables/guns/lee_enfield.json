@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "ls:lee_enfield",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/guns/lee_enfield"
+      },
+      "geometry": {
+        "default": "geometry.ls.lee_enfield"
+      },
+      "animations": {
+        "first": "animation.ls.gun.first_long",
+        "third": "animation.ls.gun.third",
+        "parts": "animation.ls.gun.parts"
+      },
+      "scripts": {
+        "animate": [
+          "parts",
+          {
+            "first": "c.is_first_person"
+          },
+          {
+            "third": "!c.is_first_person"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ls_gun"
+      ]
+    }
+  }
+}

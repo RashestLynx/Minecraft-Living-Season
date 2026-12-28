@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "ls:scar_l",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/guns/scar_l"
+      },
+      "geometry": {
+        "default": "geometry.ls.scar_l"
+      },
+      "animations": {
+        "first": "animation.ls.gun.first_long",
+        "third": "animation.ls.gun.third",
+        "parts": "animation.ls.gun.parts"
+      },
+      "scripts": {
+        "animate": [
+          "parts",
+          {
+            "first": "c.is_first_person"
+          },
+          {
+            "third": "!c.is_first_person"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ls_gun"
+      ]
+    }
+  }
+}

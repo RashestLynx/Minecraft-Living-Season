@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "ls:colt_python",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/guns/colt_python"
+      },
+      "geometry": {
+        "default": "geometry.ls.colt_python"
+      },
+      "animations": {
+        "first": "animation.ls.gun.first_pistol",
+        "third": "animation.ls.gun.third",
+        "parts": "animation.ls.gun.parts"
+      },
+      "scripts": {
+        "animate": [
+          "parts",
+          {
+            "first": "c.is_first_person"
+          },
+          {
+            "third": "!c.is_first_person"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ls_gun"
+      ]
+    }
+  }
+}

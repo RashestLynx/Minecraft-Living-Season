@@ -19,6 +19,9 @@
   ],
   "client": [
     "client.AtmosphericFogMixin",
+    "client.PlayerScopeMixin",
+    "client.AbstractClientPlayerMixin",
+    "client.AvatarRendererMixin",
     "client.SkyRendererMixin",
     "client.SpecialModelRenderersAccessor"
   ],

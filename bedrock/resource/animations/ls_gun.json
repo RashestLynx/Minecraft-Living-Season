@@ -1,0 +1,111 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ls.gun.first_pistol": {
+      "loop": true,
+      "bones": {
+        "gun": {
+          "position": [
+            -1.77,
+            21.8,
+            -7.75
+          ],
+          "rotation": [
+            82.64,
+            61.26,
+            -51.57
+          ]
+        }
+      }
+    },
+    "animation.ls.gun.first_long": {
+      "loop": true,
+      "bones": {
+        "gun": {
+          "position": [
+            -4.42,
+            24.73,
+            -6.82
+          ],
+          "rotation": [
+            82.64,
+            61.26,
+            -51.57
+          ]
+        }
+      }
+    },
+    "animation.ls.gun.first_heavy": {
+      "loop": true,
+      "bones": {
+        "gun": {
+          "position": [
+            -3.29,
+            25.75,
+            -5.43
+          ],
+          "rotation": [
+            82.64,
+            61.26,
+            -51.57
+          ]
+        }
+      }
+    },
+    "animation.ls.gun.third": {
+      "loop": true,
+      "bones": {
+        "gun": {
+          "position": [
+            0.0,
+            22.0,
+            -1.0
+          ],
+          "rotation": [
+            90.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "animation.ls.gun.parts": {
+      "loop": true,
+      "bones": {
+        "red_dot_sight": {
+          "scale": "math.mod(math.floor((q.max_durability('slot.weapon.mainhand') - q.remaining_durability('slot.weapon.mainhand')) / 1), 4) == 1 ? 1.0 : 0.0"
+        },
+        "scope": {
+          "scale": "math.mod(math.floor((q.max_durability('slot.weapon.mainhand') - q.remaining_durability('slot.weapon.mainhand')) / 1), 4) == 2 ? 1.0 : 0.0"
+        },
+        "long_range_scope": {
+          "scale": "math.mod(math.floor((q.max_durability('slot.weapon.mainhand') - q.remaining_durability('slot.weapon.mainhand')) / 1), 4) == 3 ? 1.0 : 0.0"
+        },
+        "suppressor": {
+          "scale": "math.mod(math.floor((q.max_durability('slot.weapon.mainhand') - q.remaining_durability('slot.weapon.mainhand')) / 4), 4) == 1 ? 1.0 : 0.0"
+        },
+        "compensator": {
+          "scale": "math.mod(math.floor((q.max_durability('slot.weapon.mainhand') - q.remaining_durability('slot.weapon.mainhand')) / 4), 4) == 2 ? 1.0 : 0.0"
+        },
+        "bayonet": {
+          "scale": "math.mod(math.floor((q.max_durability('slot.weapon.mainhand') - q.remaining_durability('slot.weapon.mainhand')) / 4), 4) == 3 ? 1.0 : 0.0"
+        },
+        "extended_magazine": {
+          "scale": "math.mod(math.floor((q.max_durability('slot.weapon.mainhand') - q.remaining_durability('slot.weapon.mainhand')) / 16), 4) == 1 ? 1.0 : 0.0"
+        },
+        "drum_magazine": {
+          "scale": "math.mod(math.floor((q.max_durability('slot.weapon.mainhand') - q.remaining_durability('slot.weapon.mainhand')) / 16), 4) == 2 ? 1.0 : 0.0"
+        },
+        "foregrip": {
+          "scale": "math.mod(math.floor((q.max_durability('slot.weapon.mainhand') - q.remaining_durability('slot.weapon.mainhand')) / 64), 4) == 1 ? 1.0 : 0.0"
+        },
+        "bipod": {
+          "scale": "math.mod(math.floor((q.max_durability('slot.weapon.mainhand') - q.remaining_durability('slot.weapon.mainhand')) / 64), 4) == 2 ? 1.0 : 0.0"
+        },
+        "laser_sight": {
+          "scale": "math.mod(math.floor((q.max_durability('slot.weapon.mainhand') - q.remaining_durability('slot.weapon.mainhand')) / 64), 4) == 3 ? 1.0 : 0.0"
+        }
+      }
+    }
+  }
+}

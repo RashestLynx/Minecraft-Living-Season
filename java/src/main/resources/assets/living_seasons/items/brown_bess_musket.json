@@ -1,0 +1,29 @@
+{
+  "hand_animation_on_swap": false,
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "living_seasons:item/gun/brown_bess_musket"
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:component",
+        "component": "living_seasons:gun_muzzle",
+        "cases": [
+          {
+            "when": "bayonet",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/brown_bess_musket/bayonet"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      }
+    ]
+  }
+}

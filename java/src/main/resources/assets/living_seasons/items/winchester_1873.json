@@ -1,0 +1,43 @@
+{
+  "hand_animation_on_swap": false,
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "living_seasons:item/gun/winchester_1873"
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:component",
+        "component": "living_seasons:gun_sight",
+        "cases": [
+          {
+            "when": "red_dot_sight",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/winchester_1873/red_dot_sight"
+            }
+          },
+          {
+            "when": "scope",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/winchester_1873/scope"
+            }
+          },
+          {
+            "when": "long_range_scope",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/winchester_1873/long_range_scope"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      }
+    ]
+  }
+}
