@@ -4,7 +4,8 @@
     "description": {
       "identifier": "ls:luger_p08",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "flash": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/guns/luger_p08"
@@ -13,9 +14,9 @@
         "default": "geometry.ls.luger_p08"
       },
       "animations": {
-        "first": "animation.ls.gun.first_pistol",
+        "first": "animation.ls.gun.first_luger_p08",
         "third": "animation.ls.gun.third",
-        "parts": "animation.ls.gun.parts"
+        "parts": "animation.ls.gun.parts_luger_p08"
       },
       "scripts": {
         "animate": [

@@ -37,6 +37,9 @@ public class Gun extends Item {
 	/** How far monsters hear a shot, and with a suppressor. */
 	private static final double LOUD = 40, QUIET = 8;
 
+	/** Set by the game that draws: somebody here has just fired. */
+	public static Consumer<Player> fired = p -> {};
+
 	public final Guns.Kind kind;
 
 	public Gun(Properties props, Guns.Kind kind) {
@@ -73,11 +76,10 @@ public class Gun extends Item {
 
 	/** Degrees the view jumps up. */
 	public static float kick(ItemStack gun, LivingEntity e) {
-		Guns.Kind k = ((Gun) gun.getItem()).kind;
-		float d = k.auto() ? 0.2F + k.damage() * 0.06F : 0.6F + k.damage() * 0.2F;
+		float d = ((Gun) gun.getItem()).kind.kick();
 		if (has(gun, "compensator")) d *= 0.5F;
 		if (has(gun, "foregrip")) d *= 0.67F;
-		if (has(gun, "bipod") && e.isCrouching()) d *= 0.2F;
+		if (has(gun, "bipod") && e != null && e.isCrouching()) d *= 0.2F;
 		return d;
 	}
 
@@ -95,7 +97,7 @@ public class Gun extends Item {
 		}
 		if (kind.auto()) player.startUsingItem(hand);
 		else {
-			shoot(level, player, s);
+			shoot(level, player, s, true);
 			player.getCooldowns().addCooldown(s, pause());
 		}
 		return InteractionResult.CONSUME;
@@ -104,9 +106,11 @@ public class Gun extends Item {
 	@Override
 	public void onUseTick(Level level, LivingEntity e, ItemStack s, int left) {
 		int t = getUseDuration(s, e) - left;
-		if (!(e instanceof Player p) || (int) ((t + 1) * kind.rate() / 20) == (int) (t * kind.rate() / 20)) return;
-		if (s.getOrDefault(Guns.LOADED, 0) > 0) shoot(level, p, s);
-		else if (!level.isClientSide()) p.releaseUsingItem();
+		if (!(e instanceof Player p)) return;
+		// The fastest ones fire more than once in a tick.
+		int n = (int) ((t + 1) * kind.rate() / 20) - (int) (t * kind.rate() / 20), left0 = s.getOrDefault(Guns.LOADED, 0);
+		for (int i = 0; i < Math.min(n, left0); i++) shoot(level, p, s, i == 0);
+		if (n > 0 && left0 <= 0 && !level.isClientSide()) p.releaseUsingItem();
 	}
 
 	@Override
@@ -126,17 +130,21 @@ public class Gun extends Item {
 		return ItemUseAnimation.NONE;
 	}
 
-	private void shoot(Level level, Player player, ItemStack gun) {
+	private void shoot(Level level, Player player, ItemStack gun, boolean first) {
 		if (!(level instanceof ServerLevel l)) {
-			if (player.isLocalPlayer()) player.setXRot(Math.max(-90, player.getXRot() - kick(gun, player)));
+			if (player.isLocalPlayer()) {
+				player.setXRot(Math.max(-90, player.getXRot() - kick(gun, player)));
+				if (first) fired.accept(player);
+			}
 			return;
 		}
 		gun.set(Guns.LOADED, gun.getOrDefault(Guns.LOADED, 0) - 1);
 		Vec3 eye = player.getEyePosition(), look = player.getViewVector(1);
 		boolean quiet = has(gun, "suppressor");
-		l.playSound(null, eye.x, eye.y, eye.z, Guns.SOUNDS.get(quiet ? "suppressed" : kind.sound()), SoundSource.PLAYERS, quiet ? 0.6F : 3, kind.pitch() * (0.97F + l.random.nextFloat() * 0.06F));
+		if (first) ShotPayload.tell(player);
+		if (first) l.playSound(null, eye.x, eye.y, eye.z, Guns.SOUNDS.get(quiet ? "suppressed" : kind.sound()), SoundSource.PLAYERS, quiet ? 0.6F : 3, kind.pitch() * (0.97F + l.random.nextFloat() * 0.06F));
 		Vec3 end = eye.add(look.scale(1.3)).add(look.cross(new Vec3(0, 1, 0)).normalize().scale(0.25)).add(0, -0.2, 0);
-		if (!quiet) l.sendParticles(ParticleTypes.SMOKE, end.x, end.y, end.z, kind.ammo().equals("musket_ball") ? 14 : 2, 0.04, 0.04, 0.04, 0.01);
+		if (!quiet && first) l.sendParticles(ParticleTypes.SMOKE, end.x, end.y, end.z, kind.ammo().equals("musket_ball") ? 14 : 2, 0.04, 0.04, 0.04, 0.01);
 		Map<Entity, Float> hits = new HashMap<>();
 		double stray = Math.tan(Math.toRadians(spread(gun, player)));
 		for (int i = 0; i < kind.pellets(); i++) {
@@ -205,9 +213,13 @@ public class Gun extends Item {
 
 	@Override
 	public void appendHoverText(ItemStack s, TooltipContext context, TooltipDisplay display, Consumer<Component> lines, TooltipFlag flag) {
-		lines.accept(Component.translatable("living_seasons.gun.damage", (int) kind.damage(), (int) kind.rate()).withStyle(ChatFormatting.GRAY));
+		lines.accept(Component.translatable("living_seasons.gun.damage", (int) kind.damage(), Math.round(60 / (kind.shots() == 1 ? kind.reload() + 1 : 1 / kind.rate()))).withStyle(ChatFormatting.GRAY));
 		lines.accept(Component.translatable("living_seasons.gun.shots", s.getOrDefault(Guns.LOADED, 0), shots(s), ammo()).withStyle(ChatFormatting.GRAY));
 		Guns.ON.keySet().stream().map(place -> Guns.on(s, place)).filter(a -> !a.isEmpty()).forEach(a -> lines.accept(Component.literal("+ ").append(Component.translatable("item.living_seasons." + a)).withStyle(ChatFormatting.GREEN)));
-		if (!kind.fits().isEmpty()) lines.accept(Component.translatable("living_seasons.gun.fits", names(kind.fits().stream())).withStyle(ChatFormatting.DARK_GRAY));
+		// Three to a line, or the box gets wider than the screen.
+		for (int i = 0; i < kind.fits().size(); i += 3) {
+			Component three = names(kind.fits().stream().skip(i).limit(3));
+			lines.accept((i == 0 ? Component.translatable("living_seasons.gun.fits", three) : Component.literal("  ").append(three)).withStyle(ChatFormatting.DARK_GRAY));
+		}
 	}
 }

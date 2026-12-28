@@ -4,7 +4,8 @@
     "description": {
       "identifier": "ls:stg_44",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "flash": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/guns/stg_44"
@@ -13,9 +14,9 @@
         "default": "geometry.ls.stg_44"
       },
       "animations": {
-        "first": "animation.ls.gun.first_long",
+        "first": "animation.ls.gun.first_stg_44",
         "third": "animation.ls.gun.third",
-        "parts": "animation.ls.gun.parts"
+        "parts": "animation.ls.gun.parts_stg_44"
       },
       "scripts": {
         "animate": [

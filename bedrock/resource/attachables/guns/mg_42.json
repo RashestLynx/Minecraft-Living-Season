@@ -4,7 +4,8 @@
     "description": {
       "identifier": "ls:mg_42",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "flash": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/guns/mg_42"
@@ -13,9 +14,9 @@
         "default": "geometry.ls.mg_42"
       },
       "animations": {
-        "first": "animation.ls.gun.first_long",
+        "first": "animation.ls.gun.first_mg_42",
         "third": "animation.ls.gun.third",
-        "parts": "animation.ls.gun.parts"
+        "parts": "animation.ls.gun.parts_mg_42"
       },
       "scripts": {
         "animate": [

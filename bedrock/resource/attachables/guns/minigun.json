@@ -4,7 +4,8 @@
     "description": {
       "identifier": "ls:minigun",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "flash": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/guns/minigun"
@@ -13,9 +14,9 @@
         "default": "geometry.ls.minigun"
       },
       "animations": {
-        "first": "animation.ls.gun.first_heavy",
+        "first": "animation.ls.gun.first_minigun",
         "third": "animation.ls.gun.third",
-        "parts": "animation.ls.gun.parts"
+        "parts": "animation.ls.gun.parts_minigun"
       },
       "scripts": {
         "animate": [

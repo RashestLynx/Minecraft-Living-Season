@@ -4,7 +4,8 @@
     "description": {
       "identifier": "ls:barrett_m82",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "flash": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/guns/barrett_m82"
@@ -13,9 +14,9 @@
         "default": "geometry.ls.barrett_m82"
       },
       "animations": {
-        "first": "animation.ls.gun.first_long",
+        "first": "animation.ls.gun.first_barrett_m82",
         "third": "animation.ls.gun.third",
-        "parts": "animation.ls.gun.parts"
+        "parts": "animation.ls.gun.parts_barrett_m82"
       },
       "scripts": {
         "animate": [

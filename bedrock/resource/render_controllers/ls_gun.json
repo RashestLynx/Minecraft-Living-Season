@@ -6,6 +6,9 @@
       "materials": [
         {
           "*": "material.default"
+        },
+        {
+          "flash": "material.flash"
         }
       ],
       "textures": [

@@ -4,7 +4,8 @@
     "description": {
       "identifier": "ls:ak_47",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "flash": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/guns/ak_47"
@@ -13,9 +14,9 @@
         "default": "geometry.ls.ak_47"
       },
       "animations": {
-        "first": "animation.ls.gun.first_long",
+        "first": "animation.ls.gun.first_ak_47",
         "third": "animation.ls.gun.third",
-        "parts": "animation.ls.gun.parts"
+        "parts": "animation.ls.gun.parts_ak_47"
       },
       "scripts": {
         "animate": [

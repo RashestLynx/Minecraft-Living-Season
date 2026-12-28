@@ -4,7 +4,8 @@
     "description": {
       "identifier": "ls:m1_garand",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "flash": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/guns/m1_garand"
@@ -13,9 +14,9 @@
         "default": "geometry.ls.m1_garand"
       },
       "animations": {
-        "first": "animation.ls.gun.first_long",
+        "first": "animation.ls.gun.first_m1_garand",
         "third": "animation.ls.gun.third",
-        "parts": "animation.ls.gun.parts"
+        "parts": "animation.ls.gun.parts_m1_garand"
       },
       "scripts": {
         "animate": [

@@ -123,6 +123,46 @@
         "fallback": {
           "type": "minecraft:empty"
         }
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:display_context",
+        "cases": [
+          {
+            "when": [
+              "firstperson_righthand",
+              "firstperson_lefthand",
+              "thirdperson_righthand",
+              "thirdperson_lefthand"
+            ],
+            "model": {
+              "type": "minecraft:range_dispatch",
+              "property": "living_seasons:gun_fire",
+              "entries": [
+                {
+                  "threshold": 1,
+                  "model": {
+                    "type": "minecraft:special",
+                    "base": "living_seasons:item/gun/ak_47",
+                    "model": {
+                      "type": "living_seasons:gun_fire",
+                      "x": 13.0,
+                      "y": 7.8,
+                      "wide": 3.467,
+                      "length": 4.8
+                    }
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:empty"
+              }
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
       }
     ]
   }

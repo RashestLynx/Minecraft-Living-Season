@@ -4,7 +4,8 @@
     "description": {
       "identifier": "ls:dragunov_svd",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "flash": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/guns/dragunov_svd"
@@ -13,9 +14,9 @@
         "default": "geometry.ls.dragunov_svd"
       },
       "animations": {
-        "first": "animation.ls.gun.first_long",
+        "first": "animation.ls.gun.first_dragunov_svd",
         "third": "animation.ls.gun.third",
-        "parts": "animation.ls.gun.parts"
+        "parts": "animation.ls.gun.parts_dragunov_svd"
       },
       "scripts": {
         "animate": [

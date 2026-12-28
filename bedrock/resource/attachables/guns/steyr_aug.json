@@ -4,7 +4,8 @@
     "description": {
       "identifier": "ls:steyr_aug",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "flash": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/guns/steyr_aug"
@@ -13,9 +14,9 @@
         "default": "geometry.ls.steyr_aug"
       },
       "animations": {
-        "first": "animation.ls.gun.first_long",
+        "first": "animation.ls.gun.first_steyr_aug",
         "third": "animation.ls.gun.third",
-        "parts": "animation.ls.gun.parts"
+        "parts": "animation.ls.gun.parts_steyr_aug"
       },
       "scripts": {
         "animate": [

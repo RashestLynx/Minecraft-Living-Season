@@ -42,12 +42,11 @@ export function fill(id, n) {
   world.setDynamicProperty("ls:shots_" + id, n || undefined);
 }
 
-/** What the gun is called and what the held picture shows. That one can only see how worn a thing is, so it says it that way. */
+/** Writes down what is on a gun. */
 export function dress(gun, has) {
-  const kind = GUNS[gun.typeId], d = gun.getComponent("minecraft:durability");
+  const kind = GUNS[gun.typeId];
   gun.setDynamicProperty(ON, JSON.stringify(has));
-  if (d) d.damage = Object.values(has).reduce((n, a) => n + CODE[a], 0);
-  gun.setLore([`§r§7${kind.damage} damage, ${Math.round(kind.rate)} shots a second`, `§r§7Holds ${shots(kind, has)} ${NAMES[kind.ammo]}s`, ...Object.values(has).map((a) => `§r§a+ ${NAMES[a]}`)]);
+  gun.setLore([`§r§7${kind.damage} damage, ${kind.shots === 1 ? Math.round(60 / (kind.reload + 1)) : Math.round(kind.rate * 60)} shots a minute`, `§r§7Holds ${shots(kind, has)} ${NAMES[kind.ammo]}s`, ...Object.values(has).map((a) => `§r§a+ ${NAMES[a]}`)]);
   return gun;
 }
 
@@ -66,6 +65,29 @@ function look(p) {
   return Object.assign(h, { kind, has: on(gun), type: gun.typeId });
 }
 
+/** What is on a gun as one number, for its picture in the hand. */
+export const parts = (has) => Object.values(has).reduce((n, a) => n + CODE[a], 0);
+
+/**
+ * Holds the gun up, and shows everybody what is on it. A held picture sees nothing of its own item, only a few values of
+ * whoever holds it. The game forgets this animation when the camera changes, ignores it under a name it knows and keeps to
+ * the first thing it was told under a name. So it is said again and again under two names, new ones for every change, and
+ * only one of them holds the gun: the others end at once, unless that one is gone or older.
+ */
+function pose(p, h) {
+  const n = parts(h.has), now = system.currentTick;
+  if (h.shown !== n) Object.assign(h, { shown: n, since: now % 1000000, again: 0 });
+  if (now < h.again) return;
+  h.again = now + 8;
+  h.turn = !h.turn;
+  const side = h.turn ? 1 : 2, id = `${h.since}.${side === 1 ? "25" : "5"}`;
+  p.playAnimation(`animation.ls.gun.aim_${h.kind.two ? "two" : "one"}_${side}`, {
+    controller: `ls_gun_${h.since}_${side}`,
+    blendOutTime: 0,
+    stopExpression: `t.own = v.ls_own ?? 0; t.over = !q.is_item_name_any('slot.weapon.mainhand', '${h.type}') || !(t.own == ${id} || t.own < ${h.since}.0 || q.life_time - (v.ls_beat ?? 0) > 0.15); t.over = t.over ? 1 : 0; v.ls_beat = t.over ? (v.ls_beat ?? 0) : q.life_time; v.ls_own = t.over ? (t.own == ${id} ? 0 : t.own) : ${id}; v.ls_side = t.over ? (v.ls_side ?? 0) : ${side}; v.tp_melee_spear_use_attachable_rotation_z = t.over ? v.tp_melee_spear_use_attachable_rotation_z : ${n}; return t.over;`,
+  });
+}
+
 const count = (p, h) => say(p, `${NAMES[h.type]}  ${inside(h.id)} / ${shots(h.kind, h.has)}`);
 
 /** How many times bigger things look: 1 without a scope or while not sneaking. */
@@ -79,7 +101,7 @@ export function spread(p, h) {
   if (h.has.under === "laser_sight" && !low) d *= 0.5;
   if (low) d *= h.has.under === "bipod" ? 0.15 : zoom(p, h) > 1 ? 0.3 : 0.6;
   // Holding on pulls the gun around, which is what helps against it here.
-  if (h.kind.auto) d *= 1 + Math.min(1, (h.burst ?? 0) / 12) * (h.has.muzzle === "compensator" ? 0.5 : 1) * (h.has.under === "foregrip" ? 0.67 : 1);
+  if (h.kind.auto) d *= 1 + Math.min(1, (h.burst ?? 0) / 12) * (h.kind.kick / 0.6) * (h.has.muzzle === "compensator" ? 0.5 : 1) * (h.has.under === "foregrip" ? 0.67 : 1);
   return p.isSprinting ? d * 1.6 : d;
 }
 
@@ -105,12 +127,17 @@ function hurt(p, target, damage) {
 export function shoot(p, h) {
   const k = h.kind, eye = p.getHeadLocation(), look = p.getViewDirection(), dim = p.dimension, quiet = h.has.muzzle === "suppressor";
   fill(h.id, inside(h.id) - 1);
-  dim.playSound(`ls.gun.${quiet ? "suppressed" : k.sound}`, eye, { volume: quiet ? 0.6 : 3, pitch: k.pitch * (0.97 + Math.random() * 0.06) });
+  // The fastest ones fire more than once in a tick. That is one bang.
+  const first = h.last !== system.currentTick;
+  if (first) dim.playSound(`ls.gun.${quiet ? "suppressed" : k.sound}`, eye, { volume: quiet ? 0.6 : 3, pitch: k.pitch * (0.97 + Math.random() * 0.06) });
   const side = Math.hypot(look.x, look.z) || 1, end = add(add(eye, look, 1.3), { x: -look.z / side, y: -0.8, z: look.x / side }, 0.25), hits = new Map(), stray = Math.tan((spread(p, h) * Math.PI) / 180) / 2;
   h.burst = (h.burst ?? 0) + 1;
+  // Begun again every tick it would never get to be seen.
+  if (system.currentTick - (h.fired ?? 0) > 1) p.playAnimation("animation.ls.gun.fired_" + (k.kick < 0.9 ? "light" : k.kick < 1.6 ? "hard" : "heavy"), { controller: "ls.shot", blendOutTime: 0 });
+  if (system.currentTick - (h.fired ?? 0) > 1) h.fired = system.currentTick;
   h.last = system.currentTick;
   try {
-    if (!quiet) dim.spawnParticle("minecraft:basic_smoke_particle", end);
+    if (!quiet && k.kick > 1.45) dim.spawnParticle("minecraft:basic_smoke_particle", end);
   } catch (e) {
     /* outside the loaded world */
   }
@@ -123,7 +150,7 @@ export function shoot(p, h) {
     if (hit) hits.set(hit.entity, (hits.get(hit.entity) ?? 0) + k.damage / k.pellets);
     else if (stop) {
       try {
-        dim.spawnParticle("minecraft:basic_crit_particle", stop);
+        dim.spawnParticle("minecraft:basic_smoke_particle", stop);
       } catch (e) {
         /* outside the loaded world */
       }
@@ -240,9 +267,10 @@ export function tick() {
     }
     aim(p, h);
     if (!h) continue;
+    pose(p, h);
     if (h.ready && now >= h.ready) reloaded(p, h);
     if (!h.down) continue;
-    for (let i = 0; i < 2 && !h.ready && now >= h.next; i++) {
+    for (let i = 0; i < 4 && !h.ready && now >= h.next; i++) {
       if (inside(h.id) <= 0) {
         reload(p, h);
         break;

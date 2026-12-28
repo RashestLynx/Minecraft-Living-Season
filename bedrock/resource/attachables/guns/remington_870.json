@@ -4,7 +4,8 @@
     "description": {
       "identifier": "ls:remington_870",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "flash": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/guns/remington_870"
@@ -13,9 +14,9 @@
         "default": "geometry.ls.remington_870"
       },
       "animations": {
-        "first": "animation.ls.gun.first_long",
+        "first": "animation.ls.gun.first_remington_870",
         "third": "animation.ls.gun.third",
-        "parts": "animation.ls.gun.parts"
+        "parts": "animation.ls.gun.parts_remington_870"
       },
       "scripts": {
         "animate": [

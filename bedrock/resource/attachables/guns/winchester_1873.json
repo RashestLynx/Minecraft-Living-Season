@@ -4,7 +4,8 @@
     "description": {
       "identifier": "ls:winchester_1873",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "flash": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/guns/winchester_1873"
@@ -13,9 +14,9 @@
         "default": "geometry.ls.winchester_1873"
       },
       "animations": {
-        "first": "animation.ls.gun.first_long",
+        "first": "animation.ls.gun.first_winchester_1873",
         "third": "animation.ls.gun.third",
-        "parts": "animation.ls.gun.parts"
+        "parts": "animation.ls.gun.parts_winchester_1873"
       },
       "scripts": {
         "animate": [

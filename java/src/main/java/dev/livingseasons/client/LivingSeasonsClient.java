@@ -34,6 +34,7 @@ public class LivingSeasonsClient implements ClientModInitializer {
 		WarmthBar.register();
 		PhoneScreen.register();
 		GunHud.register();
+		GunFire.register();
 		ColdBoxDoors.register();
 		MushroomCloud.register();
 		WorkerRenderer.register();

@@ -4,7 +4,8 @@
     "description": {
       "identifier": "ls:lee_enfield",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "flash": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/guns/lee_enfield"
@@ -13,9 +14,9 @@
         "default": "geometry.ls.lee_enfield"
       },
       "animations": {
-        "first": "animation.ls.gun.first_long",
+        "first": "animation.ls.gun.first_lee_enfield",
         "third": "animation.ls.gun.third",
-        "parts": "animation.ls.gun.parts"
+        "parts": "animation.ls.gun.parts_lee_enfield"
       },
       "scripts": {
         "animate": [

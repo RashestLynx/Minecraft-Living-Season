@@ -188,7 +188,7 @@ public class GunsTest {
 				g.use(l, p, InteractionHand.MAIN_HAND);
 				// One second of holding on.
 				for (int t = 0; t < 20; t++) g.onUseTick(l, p, s, 72000 - t);
-				shots = Math.round(g.kind.rate());
+				shots = (int) g.kind.rate();
 				p.stopUsingItem();
 			} else {
 				g.use(l, p, InteractionHand.MAIN_HAND);

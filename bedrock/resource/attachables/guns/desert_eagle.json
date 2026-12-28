@@ -4,7 +4,8 @@
     "description": {
       "identifier": "ls:desert_eagle",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "flash": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/guns/desert_eagle"
@@ -13,9 +14,9 @@
         "default": "geometry.ls.desert_eagle"
       },
       "animations": {
-        "first": "animation.ls.gun.first_pistol",
+        "first": "animation.ls.gun.first_desert_eagle",
         "third": "animation.ls.gun.third",
-        "parts": "animation.ls.gun.parts"
+        "parts": "animation.ls.gun.parts_desert_eagle"
       },
       "scripts": {
         "animate": [

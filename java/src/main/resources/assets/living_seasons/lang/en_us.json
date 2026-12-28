@@ -791,7 +791,7 @@
   "death.attack.living_seasons.bullet": "%1$s was shot",
   "death.attack.living_seasons.bullet.player": "%1$s was shot by %2$s",
   "living_seasons.gun.needs": "Needs %s",
-  "living_seasons.gun.damage": "%s damage, %s shots a second",
+  "living_seasons.gun.damage": "%s damage, %s shots a minute",
   "living_seasons.gun.shots": "Loaded: %s of %s (%s)",
   "living_seasons.gun.fits": "Attach at a Gunsmith Table: %s",
   "living_seasons.gun.reloading": "Reloading...",

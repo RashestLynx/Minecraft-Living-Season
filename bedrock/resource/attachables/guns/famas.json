@@ -4,7 +4,8 @@
     "description": {
       "identifier": "ls:famas",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "flash": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/guns/famas"
@@ -13,9 +14,9 @@
         "default": "geometry.ls.famas"
       },
       "animations": {
-        "first": "animation.ls.gun.first_long",
+        "first": "animation.ls.gun.first_famas",
         "third": "animation.ls.gun.third",
-        "parts": "animation.ls.gun.parts"
+        "parts": "animation.ls.gun.parts_famas"
       },
       "scripts": {
         "animate": [

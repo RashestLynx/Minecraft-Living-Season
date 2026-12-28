@@ -66,6 +66,40 @@ public class GunsClientTest implements FabricClientGameTest {
 				context.takeScreenshot("gun_back_" + e.getKey());
 				context.runOnClient(mc -> mc.options.setCameraType(CameraType.FIRST_PERSON));
 			}
+			// The fire at the end of the barrel, from behind the gun and from the side, by day and by night.
+			boolean[] firing = {false};
+			net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+				if (!firing[0] || mc.player == null) return;
+				dev.livingseasons.gun.Gun.fired.accept(mc.player);
+				for (var x : mc.level.entitiesForRendering()) if (x.getType() == EntityType.MANNEQUIN) dev.livingseasons.client.GunFire.shot(x.getId());
+			});
+			w.getServer().runOnServer(server -> {
+				var stand = EntityType.MANNEQUIN.create(server.overworld(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+				stand.snapTo(o[0].getX() + 1.5, o[0].getY(), o[0].getZ() + 3.1, 90, 0);
+				stand.setYHeadRot(90);
+				stand.setYBodyRot(90);
+				stand.addTag("shooter");
+				server.overworld().addFreshEntity(stand);
+			});
+			for (var e : Map.of("ak", gun("ak_47"), "quiet", gun("ak_47", "suppressor"), "glock", gun("glock_17"), "musket", gun("brown_bess_musket"), "minigun", gun("minigun"), "shotgun", gun("remington_870")).entrySet()) {
+				hold(w, e.getValue());
+				w.getServer().runOnServer(server -> server.overworld().getEntitiesOfClass(net.minecraft.world.entity.decoration.Mannequin.class, server.overworld().players().getFirst().getBoundingBox().inflate(9)).forEach(x -> x.setItemInHand(InteractionHand.MAIN_HAND, e.getValue().copy())));
+				context.waitTicks(20);
+				context.takeScreenshot("gun_side_" + e.getKey());
+				firing[0] = true;
+				context.waitTicks(3);
+				context.takeScreenshot("gun_fire_" + e.getKey());
+				firing[0] = false;
+				context.waitTicks(6);
+			}
+			w.getServer().runOnServer(server -> server.overworld().setDayTime(18000));
+			hold(w, gun("ak_47"));
+			context.waitTicks(20);
+			firing[0] = true;
+			context.waitTicks(3);
+			context.takeScreenshot("gun_fire_night");
+			firing[0] = false;
+			w.getServer().runOnServer(server -> server.overworld().setDayTime(6000));
 			// Through the scope.
 			hold(w, gun("barrett_m82", "long_range_scope"));
 			context.getInput().holdKey(m -> m.keyShift);
@@ -83,7 +117,7 @@ public class GunsClientTest implements FabricClientGameTest {
 			float up = context.computeOnClient(mc -> mc.player.getXRot());
 			System.out.println("[guns] after a second the AK has " + left + " left, the view went up to " + up);
 			context.takeScreenshot("gun_fired");
-			if (left > 25 || left < 22 || up >= 0) throw new AssertionError("fired " + (30 - left) + ", kick " + up);
+			if (left > 21 || left < 18 || up >= 0) throw new AssertionError("fired " + (30 - left) + ", kick " + up);
 			// R reloads.
 			w.getServer().runOnServer(server -> server.overworld().players().getFirst().getInventory().add(new ItemStack(Guns.ITEMS.get("rifle_round"), 64)));
 			context.getInput().pressKey(m -> dev.livingseasons.client.GunHud.RELOAD);

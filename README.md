@@ -680,7 +680,7 @@ They are only in land nobody has explored yet.
 - Raw ore of the softer metals melts in any furnace. The **Arc Furnace** melts all of them, and rarer metals turn up now and then in what
   it melts: gallium in aluminum, palladium in nickel and platinum, and so on.
 - It also mixes **21 alloys**. Two iron ingots and a coal make steel. Tungsten and a few others take a hotter fire: a blaze rod or lava.
-- The **Gunsmith Table** makes gun parts from them. Guns come in a later version.
+- The **Gunsmith Table** makes gun parts from them. Guns come in a later version; the [test version](download/test/README.md) has them already.
 - The **flashlight** lights what you point it at. Use it to turn it on and off.
 - The **Metal Handbook**, a book and an iron ingot, tells where every metal comes from and what goes into every alloy.
 

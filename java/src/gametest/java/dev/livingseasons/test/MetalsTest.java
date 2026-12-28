@@ -119,7 +119,7 @@ public class MetalsTest {
 		}
 		Set<Item> seen = new HashSet<>();
 		for (Metals.Ore o : Metals.ORES) {
-			for (int n = 0; n < (o.ingot() == null ? 8 : 4); n++) {
+			for (int n = 0; n < (o.ingot() == null ? 8 : 12); n++) {
 				var out = melt(level, at, 64 * 5, new ItemStack(o.raw(), 64), new ItemStack(Items.BLAZE_ROD, 64));
 				if (o.ingot() != null && n == 0) check(out.getOrDefault(o.ingot(), 0) == 64 && !out.containsKey(o.raw()), "64 " + o.raw() + " make 64 ingots", out);
 				seen.addAll(out.keySet());
