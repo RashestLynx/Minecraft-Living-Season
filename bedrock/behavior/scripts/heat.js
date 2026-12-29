@@ -4,7 +4,7 @@ import { config } from "./config.js";
 import * as W from "./world.js";
 import { players } from "./engine.js";
 import { leftOf, underRoof, rowTaken } from "./warmth.js";
-import { thermometer } from "./almanac.js";
+import { danger, thermometer } from "./almanac.js";
 
 /**
  * The other side of warmth.js: in August, and in a heat wave, the sun wears people out by day. Shade, water, something to
@@ -17,7 +17,7 @@ const SHADE = 60, WATER = 4;
 /** It never takes the last three hearts. */
 const SPARES = 6;
 const WORN = [EquipmentSlot.Head, EquipmentSlot.Chest, EquipmentSlot.Legs, EquipmentSlot.Feet];
-const FULL = "\uE903", HALF = "\uE904", EMPTY = "\uE905", EVERY = 10;
+const FULL = "\uE903", HALF = "\uE904", EMPTY = "\uE905", EVERY = 10, SHOW = 4;
 /** What refreshes you, and how much. */
 const DRINKS = { "minecraft:potion": 1, "minecraft:honey_bottle": 1, "minecraft:milk_bucket": 1, "minecraft:melon_slice": 0.5 };
 const people = new Map();
@@ -59,6 +59,7 @@ export function burden(p) {
 export function tick() {
   const tick = system.currentTick, here = players();
   if (tick % EVERY === 0) for (const p of here) sun(p, person(p), tick);
+  if (tick % SHOW === 0) for (const p of here) show(p, person(p));
   if (tick % 200 === 0) for (const id of people.keys()) if (!here.some((p) => p.id === id)) people.delete(id);
 }
 
@@ -66,10 +67,11 @@ function sun(p, me, tick) {
   const mode = p.getGameMode();
   if (mode === GameMode.Creative || mode === GameMode.Spectator || !config.summerHeat) {
     me.left = 1;
-    return show(p, me);
+    me.out = false;
+    return;
   }
-  const out = inSun(p), was = me.left;
-  if (!out && was >= 1) return show(p, me);
+  const out = (me.out = inSun(p)), was = me.left;
+  if (!out && was >= 1) return;
   if (p.isInWater) me.left += EVERY / (WATER * 20);
   else if (out) me.left -= (EVERY / (LASTS[now.clock.heat()] * 20)) * burden(p) * (p.isSprinting ? 1.5 : 1);
   else me.left += EVERY / (SHADE * 20);
@@ -81,7 +83,6 @@ function sun(p, me, tick) {
     if (tired) tired.setCurrentValue(clamp(tired.currentValue + 0.1, tired.effectiveMin, tired.effectiveMax));
     if (now.clock.heat() === 2 && tick % 80 === 0 && (p.getComponent("minecraft:health")?.currentValue ?? 0) > SPARES) p.applyDamage(1);
   }
-  show(p, me);
 }
 
 /** Anything you drink refreshes you, and a slice of melon half as much. */
@@ -95,7 +96,7 @@ function show(p, me) {
   const on = me.left < 1 && leftOf(p) >= 1;
   if (on) {
     const up = rowTaken(p);
-    p.onScreenDisplay.setActionBar(bar(me.left) + (up ? " " : "") + thermometer(p, up ? 2 : 1));
+    p.onScreenDisplay.setActionBar(bar(me.left) + (up ? " " : "") + thermometer(p, up ? 2 : 1, danger(me.left, me.out), true));
     me.shown = true;
   } else if (me.shown) {
     if (leftOf(p) >= 1) p.onScreenDisplay.setActionBar(" ");

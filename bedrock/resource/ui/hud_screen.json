@@ -61,7 +61,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_0",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902')"
         }
       },
@@ -81,7 +81,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_0",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902 ')"
         }
       },
@@ -101,7 +101,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_1",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue901')"
         }
       },
@@ -121,7 +121,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_1",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue901 ')"
         }
       },
@@ -141,7 +141,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_2",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue900')"
         }
       },
@@ -161,7 +161,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_2",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue900 ')"
         }
       },
@@ -181,7 +181,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_3",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue901\ue900')"
         }
       },
@@ -201,7 +201,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_3",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue901\ue900 ')"
         }
       },
@@ -221,7 +221,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_4",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue900\ue900')"
         }
       },
@@ -241,7 +241,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_4",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue900\ue900 ')"
         }
       },
@@ -261,7 +261,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_5",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue901\ue900\ue900')"
         }
       },
@@ -281,7 +281,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_5",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue901\ue900\ue900 ')"
         }
       },
@@ -301,7 +301,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_6",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue900\ue900\ue900')"
         }
       },
@@ -321,7 +321,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_6",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue900\ue900\ue900 ')"
         }
       },
@@ -341,7 +341,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_7",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue901\ue900\ue900\ue900')"
         }
       },
@@ -361,7 +361,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_7",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue901\ue900\ue900\ue900 ')"
         }
       },
@@ -381,7 +381,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_8",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue900\ue900\ue900\ue900')"
         }
       },
@@ -401,7 +401,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_8",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue900\ue900\ue900\ue900 ')"
         }
       },
@@ -421,7 +421,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_9",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue901\ue900\ue900\ue900\ue900')"
         }
       },
@@ -441,7 +441,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_9",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue901\ue900\ue900\ue900\ue900 ')"
         }
       },
@@ -461,7 +461,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_10",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue900\ue900\ue900\ue900\ue900')"
         }
       },
@@ -481,7 +481,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_10",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue900\ue900\ue900\ue900\ue900 ')"
         }
       },
@@ -501,7 +501,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_11",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue901\ue900\ue900\ue900\ue900\ue900')"
         }
       },
@@ -521,7 +521,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_11",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue901\ue900\ue900\ue900\ue900\ue900 ')"
         }
       },
@@ -541,7 +541,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_12",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue900\ue900\ue900\ue900\ue900\ue900')"
         }
       },
@@ -561,7 +561,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_12",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue900\ue900\ue900\ue900\ue900\ue900 ')"
         }
       },
@@ -581,7 +581,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_13",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue901\ue900\ue900\ue900\ue900\ue900\ue900')"
         }
       },
@@ -601,7 +601,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_13",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue901\ue900\ue900\ue900\ue900\ue900\ue900 ')"
         }
       },
@@ -621,7 +621,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_14",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue900\ue900\ue900\ue900\ue900\ue900\ue900')"
         }
       },
@@ -641,7 +641,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_14",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue900\ue900\ue900\ue900\ue900\ue900\ue900 ')"
         }
       },
@@ -661,7 +661,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_15",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue901\ue900\ue900\ue900\ue900\ue900\ue900\ue900')"
         }
       },
@@ -681,7 +681,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_15",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue901\ue900\ue900\ue900\ue900\ue900\ue900\ue900 ')"
         }
       },
@@ -701,7 +701,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_16",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900')"
         }
       },
@@ -721,7 +721,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_16",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900 ')"
         }
       },
@@ -741,7 +741,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_17",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue901\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900')"
         }
       },
@@ -761,7 +761,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_17",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue901\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900 ')"
         }
       },
@@ -781,7 +781,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_18",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900')"
         }
       },
@@ -801,7 +801,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_18",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900 ')"
         }
       },
@@ -821,7 +821,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_19",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue901\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900')"
         }
       },
@@ -841,7 +841,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_19",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue901\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900 ')"
         }
       },
@@ -861,7 +861,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_20",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900')"
         }
       },
@@ -881,7 +881,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_20",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900 ')"
         }
       },
@@ -901,7 +901,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_0",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905')"
         }
       },
@@ -921,7 +921,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_0",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905 ')"
         }
       },
@@ -941,7 +941,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_1",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue904')"
         }
       },
@@ -961,7 +961,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_1",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue904 ')"
         }
       },
@@ -981,7 +981,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_2",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue903')"
         }
       },
@@ -1001,7 +1001,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_2",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue903 ')"
         }
       },
@@ -1021,7 +1021,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_3",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue904\ue903')"
         }
       },
@@ -1041,7 +1041,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_3",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue904\ue903 ')"
         }
       },
@@ -1061,7 +1061,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_4",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue903\ue903')"
         }
       },
@@ -1081,7 +1081,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_4",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue903\ue903 ')"
         }
       },
@@ -1101,7 +1101,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_5",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue904\ue903\ue903')"
         }
       },
@@ -1121,7 +1121,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_5",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue904\ue903\ue903 ')"
         }
       },
@@ -1141,7 +1141,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_6",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue903\ue903\ue903')"
         }
       },
@@ -1161,7 +1161,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_6",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue903\ue903\ue903 ')"
         }
       },
@@ -1181,7 +1181,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_7",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue904\ue903\ue903\ue903')"
         }
       },
@@ -1201,7 +1201,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_7",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue904\ue903\ue903\ue903 ')"
         }
       },
@@ -1221,7 +1221,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_8",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue903\ue903\ue903\ue903')"
         }
       },
@@ -1241,7 +1241,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_8",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue903\ue903\ue903\ue903 ')"
         }
       },
@@ -1261,7 +1261,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_9",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue904\ue903\ue903\ue903\ue903')"
         }
       },
@@ -1281,7 +1281,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_9",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue904\ue903\ue903\ue903\ue903 ')"
         }
       },
@@ -1301,7 +1301,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_10",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue903\ue903\ue903\ue903\ue903')"
         }
       },
@@ -1321,7 +1321,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_10",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue903\ue903\ue903\ue903\ue903 ')"
         }
       },
@@ -1341,7 +1341,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_11",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue904\ue903\ue903\ue903\ue903\ue903')"
         }
       },
@@ -1361,7 +1361,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_11",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue904\ue903\ue903\ue903\ue903\ue903 ')"
         }
       },
@@ -1381,7 +1381,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_12",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue903\ue903\ue903\ue903\ue903\ue903')"
         }
       },
@@ -1401,7 +1401,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_12",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue903\ue903\ue903\ue903\ue903\ue903 ')"
         }
       },
@@ -1421,7 +1421,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_13",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue904\ue903\ue903\ue903\ue903\ue903\ue903')"
         }
       },
@@ -1441,7 +1441,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_13",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue904\ue903\ue903\ue903\ue903\ue903\ue903 ')"
         }
       },
@@ -1461,7 +1461,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_14",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue903\ue903\ue903\ue903\ue903\ue903\ue903')"
         }
       },
@@ -1481,7 +1481,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_14",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue905\ue903\ue903\ue903\ue903\ue903\ue903\ue903 ')"
         }
       },
@@ -1501,7 +1501,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_15",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue904\ue903\ue903\ue903\ue903\ue903\ue903\ue903')"
         }
       },
@@ -1521,7 +1521,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_15",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue904\ue903\ue903\ue903\ue903\ue903\ue903\ue903 ')"
         }
       },
@@ -1541,7 +1541,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_16",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903')"
         }
       },
@@ -1561,7 +1561,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_16",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue905\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903 ')"
         }
       },
@@ -1581,7 +1581,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_17",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue904\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903')"
         }
       },
@@ -1601,7 +1601,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_17",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue904\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903 ')"
         }
       },
@@ -1621,7 +1621,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_18",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903')"
         }
       },
@@ -1641,7 +1641,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_18",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue905\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903 ')"
         }
       },
@@ -1661,7 +1661,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_19",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue904\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903')"
         }
       },
@@ -1681,7 +1681,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_19",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue904\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903 ')"
         }
       },
@@ -1701,7 +1701,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_20",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903')"
         }
       },
@@ -1721,7 +1721,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_cool_20",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue917' - '\ue918' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903 ')"
         }
       },
@@ -2143,6 +2143,126 @@
           "alpha": "@hud.anim_actionbar_text_alpha_out",
           "$ls_text": "$actionbar_text",
           "visible": "((not (($ls_text - '\ue916') = $ls_text)) and (not (($ls_text - '\ue90f') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_cold_0": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            85.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_cold",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue917') = $ls_text)) and (not (($ls_text - '\ue90d') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_cold_1": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            85.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_cold",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue917') = $ls_text)) and (not (($ls_text - '\ue90e') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_cold_2": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            85.5,
+            -62
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_cold",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue917') = $ls_text)) and (not (($ls_text - '\ue90f') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_hot_0": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            85.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_hot",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue918') = $ls_text)) and (not (($ls_text - '\ue90d') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_hot_1": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            85.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_hot",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue918') = $ls_text)) and (not (($ls_text - '\ue90e') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_hot_2": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            85.5,
+            -62
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_hot",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue918') = $ls_text)) and (not (($ls_text - '\ue90f') = $ls_text)))"
         }
       }
     ]

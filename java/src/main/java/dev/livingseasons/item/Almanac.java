@@ -45,7 +45,7 @@ import java.util.List;
 
 /** A book that knows the date, how long it is until winter, what the sky is up to, and what to sow and breed this month. */
 public class Almanac extends Item {
-	/** Which of seven pictures a thermometer in the hand shows, from bitter cold to scorching. Not there without one. */
+	/** What the thermometer above the hunger bar shows, see {@link #sign}. Not there when there is none. */
 	public static final AttachmentType<Integer> GAUGE = AttachmentRegistry.create(LivingSeasons.id("gauge"), b -> b.syncWith(ByteBufCodecs.VAR_INT, AttachmentSyncPredicate.targetOnly()));
 	public static final Item ALMANAC = Items.registerItem(ResourceKey.create(Registries.ITEM, LivingSeasons.id("almanac")), Almanac::new,
 		new Item.Properties().stacksTo(1).component(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT.withHidden(DataComponents.WRITTEN_BOOK_CONTENT, true)));
@@ -163,12 +163,31 @@ public class Almanac extends Item {
 		return t;
 	}
 
-	/** A thermometer in the hand shows how warm it is with a little picture above the hunger bar. See WarmthBar. */
+	/** Below this much warmth or freshness the thermometer starts to blink. */
+	private static final float LOW = 0.3F;
+
+	/**
+	 * A little thermometer above the hunger bar, see WarmthBar: while you hold one, and by itself as soon as the cold or the sun
+	 * wears you down. It blinks when little is left, and flashes and shakes while it hurts.
+	 */
 	public static void tick(ServerLevel level, ServerPlayer p) {
-		if (p.tickCount % 10 != 0) return;
-		boolean held = level.dimension() == Level.OVERWORLD && (p.getMainHandItem().is(THERMOMETER) || p.getOffhandItem().is(THERMOMETER));
-		Integer now = held ? (Integer) gauge(temperature(level, p)) : null;
+		if (p.tickCount % 5 != 0) return;
+		float warm = Warmth.left(p), fresh = Heat.left(p);
+		boolean held = p.getMainHandItem().is(THERMOMETER) || p.getOffhandItem().is(THERMOMETER);
+		Integer now = level.dimension() == Level.OVERWORLD && !p.isSpectator() && (held || warm < 1 || fresh < 1) ? (Integer) sign(gauge(temperature(level, p)), danger(level, p), warm >= 1) : null;
 		if (!java.util.Objects.equals(now, p.getAttached(GAUGE))) p.setAttached(GAUGE, now);
+	}
+
+	/** 0 = fine, 1 = little left, 2 = it hurts. */
+	public static int danger(ServerLevel level, ServerPlayer p) {
+		boolean cold = Warmth.left(p) < 1;
+		float left = cold ? Warmth.left(p) : Heat.left(p);
+		return left > LOW || !(cold ? Warmth.outInCold(level, p) : Heat.inSun(level, p)) ? 0 : left > 0 ? 1 : 2;
+	}
+
+	/** All of it in one number: the picture, 7 for every step of danger, and 21 more if it is the heat. */
+	public static int sign(int gauge, int danger, boolean hot) {
+		return gauge + 7 * danger + (hot ? 21 : 0);
 	}
 
 	private static final int[] FROM = {-8, 0, 10, 18, 26, 34};

@@ -276,6 +276,7 @@ public class ExtrasTest {
 			p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Almanac.ALMANAC));
 			Almanac.ALMANAC.use(level, p, InteractionHand.MAIN_HAND);
 			check(p.getMainHandItem().has(DataComponents.WRITTEN_BOOK_CONTENT) && p.getMainHandItem().getHoverName().getString().equals("Almanac"), "it opens as a book and keeps its name", p.getMainHandItem().getHoverName().getString());
+			check(Almanac.sign(4, 2, true) == 39 && Almanac.sign(6, 1, false) == 13, "the thermometer's sign holds all of it", Almanac.sign(4, 2, true));
 			check(Almanac.gauge(-20) == 0 && Almanac.gauge(24) == 4 && Almanac.gauge(40) == 6, "the thermometer has a picture for every temperature", Almanac.gauge(24));
 
 			var goals = level.getServer().getAdvancements();

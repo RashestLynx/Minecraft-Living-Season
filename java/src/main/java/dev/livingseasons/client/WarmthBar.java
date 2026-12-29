@@ -23,13 +23,16 @@ public class WarmthBar {
 		thermometer();
 	}
 
-	/** One little thermometer at the end of the row above those, while you hold one. */
+	/** One little thermometer at the end of the row above those. It blinks when you should do something, and flashes and shakes while it hurts. */
 	private static void thermometer() {
 		Identifier id = LivingSeasons.id("thermometer");
 		HudElementRegistry.attachElementAfter(LivingSeasons.id("warmth_bar"), id, (g, delta) -> {
 			Minecraft mc = Minecraft.getInstance();
 			Integer gauge = mc.player == null || mc.player.isSpectator() ? null : mc.player.getAttached(Almanac.GAUGE);
-			if (gauge != null) g.blitSprite(RenderPipelines.GUI_TEXTURED, LivingSeasons.id("hud/thermometer_" + gauge), g.guiWidth() / 2 + 82, g.guiHeight() - HudStatusBarHeightRegistry.getHeight(id), 9, 9);
+			if (gauge == null) return;
+			int danger = gauge / 7 % 3, t = mc.player.tickCount, shake = danger == 2 ? t / 2 % 2 : 0;
+			boolean flash = danger == 2 ? t / 3 % 2 == 0 : danger == 1 && t % 20 < 6;
+			g.blitSprite(RenderPipelines.GUI_TEXTURED, LivingSeasons.id("hud/thermometer_" + (flash ? gauge >= 21 ? "hot" : "cold" : gauge % 7)), g.guiWidth() / 2 + 82 - shake, g.guiHeight() - HudStatusBarHeightRegistry.getHeight(id), 9, 9);
 		});
 		HudStatusBarHeightRegistry.addRight(id, p -> p.getAttached(Almanac.GAUGE) != null && !p.isSpectator() ? 10 : 0);
 	}

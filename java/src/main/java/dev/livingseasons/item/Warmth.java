@@ -41,13 +41,18 @@ public class Warmth {
 		return p.getAttachedOrElse(LEFT, 1F);
 	}
 
+	/** The cold gets at somebody here. */
+	public static boolean outInCold(ServerLevel level, ServerPlayer p) {
+		return SeasonEngine.inBlizzard(p) || Winter.harsh() > 0 && Winter.cold(level, p.blockPosition()) && Winter.outside(level, p);
+	}
+
 	public static void tick(ServerLevel level, ServerPlayer p) {
 		if (p.isCreative() || p.isSpectator()) {
 			if (left(p) < 1) p.setAttached(LEFT, 1F);
 			return;
 		}
 		float was = left(p), now = was;
-		boolean storm = SeasonEngine.inBlizzard(p), winter = Winter.harsh() > 0 && Winter.cold(level, p.blockPosition()), out = storm || winter && Winter.outside(level, p);
+		boolean storm = SeasonEngine.inBlizzard(p), winter = Winter.harsh() > 0 && Winter.cold(level, p.blockPosition()), out = outInCold(level, p);
 		float cold = 1 - WarmArmor.protection(p);
 		if (!out && was >= 1) return;
 		if (p.tickCount % 10 == 0 || !out && !winter) {

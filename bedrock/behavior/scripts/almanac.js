@@ -52,11 +52,20 @@ function holdsThermometer(p) {
   return p.dimension.id === "minecraft:overworld" && !!worn && (worn.getEquipment(EquipmentSlot.Mainhand)?.typeId === THERMOMETER || worn.getEquipment(EquipmentSlot.Offhand)?.typeId === THERMOMETER);
 }
 
+/** Below this much warmth or freshness the thermometer starts to blink. */
+const LOW = 0.3;
+/** 0 = fine, 1 = little left, 2 = it hurts. exposed: out in it right now. */
+export const danger = (left, exposed) => (left > LOW || !exposed ? 0 : left > 0 ? 1 : 2);
+
 /**
- * A thermometer in the hand shows how warm it is with a little picture above the hunger bar. This is what the action bar has to
- * say for it, after the flames or drops if there are any: which picture, and how many rows up. Our ui/hud_screen.json draws it.
+ * A little thermometer above the hunger bar: while you hold one, and by itself as soon as the cold or the sun wears you down.
+ * It blinks when little is left, and flashes and shakes while it hurts. This is what the action bar has to say for it, after the
+ * flames or drops if there are any: which picture, and how many rows up. Our ui/hud_screen.json draws it.
  */
-export const thermometer = (p, rows) => (holdsThermometer(p) ? String.fromCharCode(0xe910 + gauge(temperature(p)), 0xe90d + rows) : "");
+export function thermometer(p, rows, risk = 0, hot = false) {
+  const t = system.currentTick, flash = risk === 2 ? (t >> 2) % 2 === 0 : risk === 1 && t % 24 < 8;
+  return String.fromCharCode(flash ? (hot ? 0xe918 : 0xe917) : 0xe910 + gauge(temperature(p)), 0xe90d + rows);
+}
 
 const showing = new Set();
 export function tick() {
@@ -66,7 +75,7 @@ export function tick() {
       showing.delete(p.id);
       continue;
     }
-    const icon = thermometer(p, rowTaken(p) ? 1 : 0);
+    const icon = holdsThermometer(p) ? thermometer(p, rowTaken(p) ? 1 : 0) : "";
     if (icon) p.onScreenDisplay.setActionBar(icon);
     else if (showing.has(p.id)) p.onScreenDisplay.setActionBar(" ");
     if (icon) showing.add(p.id);

@@ -433,7 +433,8 @@ Bone meal works at any time but winter. Deserts, savannas, jungles and badlands 
 ## Almanac and thermometer
 
 - **Almanac:** a book, an ink sac and wheat seeds. Open it for the date, the temperature, the days until the frost comes or ends, a guess at the weather, and what to sow and breed.
-- **Thermometer:** a glass pane, redstone and a copper ingot, from top to bottom. Hold it, and a little thermometer above the hunger bar shows how warm it is, from empty and blue to full and red. The almanac has the exact number.
+- **Thermometer:** a glass pane, redstone and a copper ingot, from top to bottom. Hold it, and a little thermometer above the hunger bar shows how warm it is, from empty and blue to full and red. It also
+  appears by itself when the cold or the sun starts to wear you down. It blinks when little is left, and flashes and shakes while you are losing hearts: icy blue in the cold, red in the heat. The almanac has the exact number.
 
 ## Goals
 

@@ -5,7 +5,7 @@ import { perm, AIR } from "./world.js";
 import { players } from "./engine.js";
 import * as Survive from "./survive.js";
 import * as Links from "./links.js";
-import { thermometer } from "./almanac.js";
+import { danger, thermometer } from "./almanac.js";
 
 /**
  * Works like breath under water: a blizzard uses it up, and once it is gone the cold starts to hurt.
@@ -140,7 +140,7 @@ function show(p, me) {
   const on = me.left < 1;
   if (on) {
     const up = rowTaken(p, me);
-    p.onScreenDisplay.setActionBar(bar(me) + (up ? " " : "") + thermometer(p, up ? 2 : 1));
+    p.onScreenDisplay.setActionBar(bar(me) + (up ? " " : "") + thermometer(p, up ? 2 : 1, danger(me.left, me.out)));
   } else if (me.shown) {
     p.onScreenDisplay.setActionBar(" ");
   }
