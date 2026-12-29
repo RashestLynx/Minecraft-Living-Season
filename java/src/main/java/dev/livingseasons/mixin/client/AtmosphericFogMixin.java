@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Fog in the morning, and blizzards that close in to a grey whiteout. Indoors both begin beyond the walls. */
+/** Fog in the morning, sandstorms, and blizzards that close in to a grey whiteout. Indoors both begin beyond the walls. */
 @Mixin(AtmosphericFogEnvironment.class)
 public class AtmosphericFogMixin {
 	@Inject(method = "setupFog", at = @At("TAIL"))
@@ -29,6 +29,14 @@ public class AtmosphericFogMixin {
 			fog.cloudEnd = Mth.lerp(f, fog.cloudEnd, far * 1.5F);
 		}
 		smoke(fog);
+		float s = Ambience.sand;
+		if (s > 0) {
+			float far = Math.max(34, Ambience.room + 20);
+			fog.environmentalStart = Mth.lerp(s, Math.min(fog.environmentalStart, 64), 2 + Ambience.room);
+			fog.environmentalEnd = Mth.lerp(s, Math.min(fog.environmentalEnd, 256), far);
+			fog.skyEnd = Mth.lerp(s, fog.skyEnd, far);
+			fog.cloudEnd = Mth.lerp(s, fog.cloudEnd, far);
+		}
 		if (b <= 0) return;
 		float end = Math.max(38, Ambience.room + 20);
 		fog.environmentalStart = Mth.lerp(b, Math.min(fog.environmentalStart, 64), 2 + Ambience.room);

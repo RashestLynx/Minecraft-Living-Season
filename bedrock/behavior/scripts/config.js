@@ -34,6 +34,16 @@ export const DEFAULTS = {
   winterSurvival: 2,
   /** Every animal has its own months for young. */
   breedingSeasons: true,
+  /** Every crop has its own months, and grows four times slower in the others. */
+  cropSeasons: true,
+  /** The sun wears people out in August and in heat waves. */
+  summerHeat: true,
+  /** Spring flowers, rainbows, fireflies, more fish, a richer harvest, mushrooms, northern lights. */
+  seasonGifts: true,
+  /** The wind fills deserts and badlands with sand now and then. */
+  sandstorms: true,
+  /** Three in ten thunderstorms from April to August. */
+  hail: true,
   /** Average number of dry-lightning strikes near each player during a summer drought. */
   droughtLightningPerSummer: 1.5,
   /** Fraction of melted layers that runs off as water instead of soaking into the ground. */
@@ -52,7 +62,7 @@ export const START_YEAR = 0.7;
 
 /** What counts right now. */
 export const config = { ...DEFAULTS };
-const RULES = ["noWinterFarming", "breedingSeasons", "roofsCollapse", "avalanches", "blizzards", "floods", "glaciers", "dunes", "wildfires", "severeStorms", "tornadoes", "hotAir", "smoke"];
+const RULES = ["noWinterFarming", "breedingSeasons", "roofsCollapse", "avalanches", "blizzards", "floods", "glaciers", "dunes", "wildfires", "severeStorms", "tornadoes", "hotAir", "smoke", "cropSeasons", "summerHeat", "sandstorms", "hail"];
 /** How a "Normal" world of the first version with a Stone Age was: nothing that hurts people, breaks things or changes a rule of the game. */
 const CALM = { winterSurvival: 0 };
 for (const k of RULES) CALM[k] = false;

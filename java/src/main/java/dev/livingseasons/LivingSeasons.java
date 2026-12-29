@@ -53,6 +53,11 @@ public class LivingSeasons implements ModInitializer {
 	public static final SimpleParticleType SNOW_POWDER = FabricParticleTypes.simple(true);
 	public static final SimpleParticleType HOT_AIR = FabricParticleTypes.simple(true);
 	public static final SimpleParticleType ROOM_SMOKE = FabricParticleTypes.simple(true);
+	public static final SimpleParticleType SAND_STREAK = FabricParticleTypes.simple(true);
+	public static final SimpleParticleType HAILSTONE = FabricParticleTypes.simple(true);
+	/** Drawn in the sky, and there for as long as it lasts. Which piece of it is passed where others have a speed. */
+	public static final SimpleParticleType RAINBOW = FabricParticleTypes.simple(true);
+	public static final SimpleParticleType AURORA = FabricParticleTypes.simple(true);
 
 	/** One ring of a tornado, and a scrap it has picked up. Their place in it is passed where others have a speed. */
 	public static final SimpleParticleType FUNNEL = FabricParticleTypes.simple(true);
@@ -71,6 +76,11 @@ public class LivingSeasons implements ModInitializer {
 		ModBlocks.init();
 		dev.livingseasons.item.WarmArmor.init();
 		dev.livingseasons.item.Warmth.init();
+		dev.livingseasons.item.Heat.init();
+		dev.livingseasons.item.Almanac.init();
+		CropSeasons.init();
+		Gifts.init();
+		Goals.init();
 		WorldSettings.init();
 		Spoilage.init();
 		Winter.init();
@@ -87,6 +97,10 @@ public class LivingSeasons implements ModInitializer {
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("snow_powder"), SNOW_POWDER);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("hot_air"), HOT_AIR);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("room_smoke"), ROOM_SMOKE);
+		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("sand_streak"), SAND_STREAK);
+		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("hailstone"), HAILSTONE);
+		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("rainbow"), RAINBOW);
+		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("aurora"), AURORA);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("funnel"), FUNNEL);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("debris"), DEBRIS);
 		PayloadTypeRegistry.playS2C().register(TornadoPayload.TYPE, TornadoPayload.CODEC);
@@ -123,6 +137,8 @@ public class LivingSeasons implements ModInitializer {
 		ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
 			if (entity instanceof LightningBolt && !entity.getTags().contains(SeasonEngine.HARMLESS) && level.dimension() == ServerLevel.OVERWORLD) {
 				BlockPos at = entity.blockPosition();
+				// A lightning rod takes it down into the ground.
+				if (Rods.caught(level, at)) return;
 				SeasonEngine.later(3, () -> Wildfire.ignite(level, at.getX(), at.getZ(), 2));
 			}
 		});

@@ -75,7 +75,7 @@ public class Warmth {
 			p.hurtServer(level, level.damageSources().freeze(), 1);
 	}
 
-	private static boolean byFire(ServerLevel level, ServerPlayer p) {
+	static boolean byFire(ServerLevel level, ServerPlayer p) {
 		if (Links.warms(level, p.getX(), p.getY(), p.getZ(), !level.canSeeSky(BlockPos.containing(p.getEyePosition())))) return true;
 		BlockPos at = p.blockPosition();
 		for (BlockPos q : BlockPos.betweenClosed(at.offset(-3, -1, -3), at.offset(3, 2, 3))) {

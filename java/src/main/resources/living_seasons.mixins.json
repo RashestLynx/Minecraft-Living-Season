@@ -11,6 +11,7 @@
     "SnowballMixin",
     "ServerExplosionMixin",
     "PlayerMixin",
+    "ConsumableMixin",
     "CampfireBlockEntityMixin",
     "PathfinderMobMixin",
     "BlockEntityMixin"

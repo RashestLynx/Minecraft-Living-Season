@@ -16,7 +16,7 @@ writeFileSync(join(dir, "node_modules/@minecraft/server/package.json"), '{"type"
 writeFileSync(join(dir, "node_modules/@minecraft/server/index.js"), "export const { world, system, ItemStack, BlockPermutation, BlockTypes, ItemTypes, BlockVolume, ButtonState, CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus, EquipmentSlot, GameMode, InputButton, MolangVariableMap, Player, PlayerPermissionLevel } = globalThis.mc;");
 mkdirSync(join(dir, "node_modules/@minecraft/server-ui"), { recursive: true });
 writeFileSync(join(dir, "node_modules/@minecraft/server-ui/package.json"), '{"type":"module","exports":"./index.js"}');
-writeFileSync(join(dir, "node_modules/@minecraft/server-ui/index.js"), "export class ActionFormData {}\nexport class ModalFormData {}");
+writeFileSync(join(dir, "node_modules/@minecraft/server-ui/index.js"), "export class ActionFormData { constructor() { globalThis.form = this; this.text = {}; } title(t) { this.text.title = t; return this; } body(t) { this.text.body = t; return this; } button() { return this; } show() { return Promise.resolve({ canceled: true }); } }\nexport class ModalFormData {}");
 
 // ---------------------------------------------------------------- the pretend world
 const list = (d) => readdirSync(join(pack, d), { recursive: true }).filter((f) => f.endsWith(".json"));
@@ -42,11 +42,16 @@ class Perm {
     return new Perm(this.type.id, { ...this.states, [k]: v });
   }
 }
+/** What the land is made of where nobody changed it, once there is any. */
+let land;
 const grid = new Map(), key = (p) => `${p.x},${p.y},${p.z}`, AIR = new Perm("minecraft:air", {});
 const parts = (id) => Object.entries(blocks[id]?.components ?? {}).filter(([k]) => components[k]).map(([k, v]) => [components[k], { params: v }]);
 class Block {
   constructor(p) { Object.assign(this, { x: Math.floor(p.x), y: Math.floor(p.y), z: Math.floor(p.z), dimension: dim }); }
-  get permutation() { return grid.get(key(this)) ?? AIR; }
+  get permutation() { return grid.get(key(this)) ?? land?.(this.x, this.y, this.z) ?? AIR; }
+  get isValid() { return true; }
+  get isLiquid() { return /water$|lava$/.test(this.typeId); }
+  get isWaterlogged() { return false; }
   get typeId() { return this.permutation.type.id; }
   get isAir() { return this.typeId === "minecraft:air"; }
   center() { return { x: this.x + 0.5, y: this.y + 0.5, z: this.z + 0.5 }; }
@@ -93,9 +98,10 @@ const world = { beforeEvents: signals(), afterEvents: signals(), getAllPlayers: 
 const said = [];
 const system = { currentTick: 0, beforeEvents: signals(), afterEvents: { scriptEventReceive: signal() }, sendScriptEvent: (id, text) => said.push([id, text]), runInterval: (f) => intervals.push(f), runTimeout: (f, t = 1) => timeouts.push([system.currentTick + Math.max(t, 1), f]) };
 const names = (o) => new Proxy(o, { get: (t, k) => t[k] ?? k }), items = new Set(list("items").map((f) => JSON.parse(readFileSync(join(pack, "items", f)))["minecraft:item"].description.identifier));
-class Plain {}
-globalThis.mc = { world, system, ItemStack, BlockPermutation: { resolve: (id, st) => new Perm(id, { ...st }) }, BlockTypes: { getAll: () => [...Object.keys(blocks), "minecraft:oak_leaves", "minecraft:oak_log", "minecraft:stone"].map((id) => ({ id })), get: (id) => ({ id }) },
-  ItemTypes: { get: (id) => (id.startsWith("minecraft:") || items.has(id) ? { id } : undefined) }, BlockVolume: Plain, MolangVariableMap: Plain, Player: Plain,
+class Plain { setFloat() {} }
+class Volume { constructor(from, to) { Object.assign(this, { from, to }); } }
+globalThis.mc = { world, system, ItemStack, BlockPermutation: { resolve: (id, st) => new Perm(id, { ...st }) }, BlockTypes: { getAll: () => [...Object.keys(blocks), "minecraft:oak_leaves", "minecraft:oak_log", "minecraft:stone", "minecraft:lightning_rod"].map((id) => ({ id })), get: (id) => ({ id }) },
+  ItemTypes: { get: (id) => (id.startsWith("minecraft:") || items.has(id) ? { id } : undefined) }, BlockVolume: Volume, MolangVariableMap: Plain, Player: Plain,
   ...Object.fromEntries(["ButtonState", "CommandPermissionLevel", "CustomCommandParamType", "CustomCommandStatus", "EquipmentSlot", "GameMode", "InputButton", "PlayerPermissionLevel"].map((n) => [n, names({})])) };
 let failed = 0, warned = 0;
 console.warn = (m) => { warned++; console.log("WARN " + m); };
@@ -166,5 +172,99 @@ const tell = (id, message) => system.afterEvents.scriptEventReceive.fire({ id, m
   const sent = () => said.filter(([i]) => i === "ls:heaters").map(([, m]) => JSON.parse(m).length); ok(sent().join() === "40", "the old list goes out in pieces", sent());
   go(300); ok(JSON.parse(props.get("heaters")).length === 90, "and is kept until somebody takes it"); for (let i = 0; i < 3; i++) tell("ls:heaters_taken", ""); ok(sent().join() === "40,40,10" && !props.get("heaters"), "then it is gone", sent().join());
   ok(said.every(([, m]) => m.length < 2048), "every message is short enough for the game");
+}
+// ---------------------------------------------------------------- a year on a meadow, with everything running
+{
+  const { Clock, MONTHS, stageStart } = await load("clock"), Weather = await load("weather"), Crops = await load("crops"), Almanac = await load("almanac"), Heat = await load("heat"), Hail = await load("hail"), Rods = await load("rods"), Goals = await load("goals"), Gifts = await load("gifts"), Engine = await load("engine"), Winter = await load("winter"), Sky = await load("skylights"), Tornado = await load("tornado");
+  const in_ = (month, extra) => { const c = new Clock(stageStart(month, 0.5), 1, 0, false, false, false, 0, extra); return c; };
+  // Crops
+  ok(Crops.all().every((c) => MONTHS.some((_, m) => Crops.inSeason(c, m)) && MONTHS.some((_, m) => !Crops.inSeason(c, m)) && ![9, 10, 11].some((m) => Crops.inSeason(c, m))), "every crop has its months, none of them in winter");
+  ok(Crops.when("minecraft:carrots") === "March to May, September to October", "and says which", Crops.when("minecraft:carrots"));
+  // Weather
+  const dice = (roll, n = 4000) => { let hit = 0; for (let i = 0; i < n; i++) if (roll()) hit++; return hit / n; }, about = (a, b) => Math.abs(a - b) < 0.04;
+  const thunder = { wet: true, thunder: true, length: 9000 }, dry = { wet: false, thunder: false, length: 9000 };
+  ok(about(dice(() => Weather.hail(in_(4), thunder)), 0.3) && !dice(() => Weather.hail(in_(7), thunder)) && !dice(() => Weather.hail(in_(4), dry)), "three in ten summer thunderstorms bring hail, and none in fall");
+  ok(about(dice(() => Weather.heatWave(in_(5), dry)), 0.3) && !dice(() => Weather.heatWave(in_(1), dry)), "three in ten dry spells in August are a heat wave, none in April");
+  ok(about(dice(() => Weather.sandstorm(dry)), 0.2), "one spell in five stirs up the desert");
+  const nights = Array.from({ length: 2000 }, (_, i) => Weather.aurora(in_(10), i * 24000 + 18000)).filter(Boolean).length / 2000; ok(about(nights, 0.4) && !Weather.aurora(in_(4), 18000), "northern lights on four winter nights in ten", nights);
+  // Thermometer
+  const hot = Almanac.outside(in_(5), 64, false, 8000, false), wave = Almanac.outside(in_(5, { heatWave: true }), 64, false, 8000, false), cold = Almanac.outside(in_(10), 64, false, 20000, false);
+  ok(hot > 20 && Math.round(wave - hot) === 8 && cold < -5 && Almanac.fahrenheit(100) === 212, "it is warm in August, warmer in a heat wave, and freezes in January", [hot, wave, cold].map(Math.round));
+  ok(/^The frost comes in \d+ days\.$/.test(Almanac.coming(in_(5), 64)) && /^The frost ends in/.test(Almanac.coming(in_(10), 64)), "the almanac counts the days to winter", Almanac.coming(in_(5), 64));
+  // The drops: every bar the script can send has its picture.
+  const hud = readFileSync(join(pack, "../resource/ui/hud_screen.json"), "utf8"), pictures = new Set(JSON.parse(hud).hud_actionbar_text.controls.map((c) => /^\(\$ls_text = '(.*)'\)$/.exec(Object.values(c)[0].visible)?.[1]));
+  ok(Array.from({ length: 21 }, (_, i) => Heat.bar(i / 20)).every((b) => pictures.has(b) && pictures.has(b + " ")), "every bar of drops has its picture in the game's screen");
+
+  // A meadow with a desert to the east.
+  clear(); const grass = new Perm("minecraft:grass_block", {}), stone = new Perm("minecraft:stone", {}), sandy = new Perm("minecraft:sand", {}), TOP = 63;
+  land = (x, y) => (y < -64 || y > TOP ? undefined : y === TOP ? (x > 200 ? sandy : grass) : stone);
+  const cells = (v) => { const out = [], { from: f, to: t } = v; if ((t.x - f.x + 1) * (t.y - f.y + 1) * (t.z - f.z + 1) < grid.size) { for (let x = f.x; x <= t.x; x++) for (let y = f.y; y <= t.y; y++) for (let z = f.z; z <= t.z; z++) if (grid.has(`${x},${y},${z}`)) out.push({ x, y, z }); return out; } for (const k of grid.keys()) { const [x, y, z] = k.split(",").map(Number); if (x >= v.from.x && x <= v.to.x && y >= v.from.y && y <= v.to.y && z >= v.from.z && z <= v.to.z) out.push({ x, y, z }); } return out; };
+  const some = (v, { includeTypes }) => cells(v).filter((p) => includeTypes.includes(new Block(p).typeId));
+  const below = ({ x, y, z }, o = {}) => { for (let i = Math.min(Math.floor(y) - 1, TOP + 40); i >= -64; i--) { const b = new Block({ x, y: i, z }); if (!b.isAir && !o.excludeTypes?.includes(b.typeId) && (!o.includeTypes || o.includeTypes.includes(b.typeId))) return b; if (o.maxDistance && Math.floor(y) - i >= o.maxDistance) return undefined; } };
+  let time = 6000; const skies = [], effects = [], hurt = [], bars = [], shown = new Set(), chat = [];
+  Object.assign(dim, { setBlockPermutation: (p, to) => new Block(p).setPermutation(to), getBlocks: (v, f) => ({ getBlockLocationIterator: () => some(v, f)[Symbol.iterator]() }), containsBlock: (v, f) => some(v, f).length > 0, getTopmostBlock: ({ x, z }) => below({ x, y: 320, z }), getBlockBelow: below, getBiome: ({ x }) => ({ id: x > 200 ? "minecraft:desert" : "minecraft:plains" }), isChunkLoaded: ({ x, z }) => Math.abs(x) < 400 && Math.abs(z) < 60, setWeather: (w) => skies.push(w), spawnParticle: (id) => shown.add(id), runCommand() {}, getEntitiesAtBlockLocation: () => [] });
+  const near = dim.getEntities; dim.getEntities = (o) => near({ type: undefined, ...o }).filter(() => o.type);
+  Object.assign(world, { getDynamicPropertyIds: () => [...props.keys()], tickingAreaManager: { getAllTickingAreas: () => [], hasCapacity: () => false, removeTickingArea() {}, createTickingArea: async () => {} }, gameRules: { doWeatherCycle: false, doFireTick: true }, getTimeOfDay: () => time % 24000, getAbsoluteTime: () => time, sendMessage: (m) => chat.push(m) });
+  const kept = {}, health = { currentValue: 20 }, tired = { currentValue: 0, effectiveMin: 0, effectiveMax: 4, setCurrentValue(v) { this.currentValue = v; } }, worn = {}, had = player.getComponent;
+  Object.assign(player, { name: "Somebody", location: { x: 0.5, y: TOP + 1, z: 0.5 }, isInWater: false, isOnGround: true, isSprinting: false, isGliding: false, clientSystemInfo: { memoryTier: 4, maxRenderDistance: 16 }, getHeadLocation() { return { ...this.location, y: this.location.y + 1.6 }; }, getVelocity: () => ({ x: 0, y: 0, z: 0 }), getDynamicProperty: (k) => kept[k], setDynamicProperty: (k, v) => (v === undefined ? delete kept[k] : (kept[k] = v)), playSound() {}, spawnParticle: (id) => shown.add(id), runCommand: (c) => shown.add(c), addEffect: (e) => effects.push(e), applyDamage: (n) => { hurt.push(n); health.currentValue -= n; }, sendMessage: (m) => chat.push(m), onScreenDisplay: { setActionBar: (t) => bars.push(t), setTitle() {} },
+    getComponent(n) { return n === "minecraft:health" ? health : n === "minecraft:player.exhaustion" ? tired : n === "minecraft:equippable" ? { getEquipment: (s) => worn[s] } : had.call(this, n); } });
+  change({ view: 0, radius: 1, msPerTick: 2 });
+  world.afterEvents.worldLoad.fire({}); intervals.push(() => { time++; });
+  const goals = () => JSON.parse(kept["ls:goals"] ?? "[]");
+  const sets = (month) => { Engine.setYear(stageStart(month, 0.4)); go(2); };
+  Engine.setSpeed(0); go(40); ok(Engine.keeping() > 0, "the seasons run", Engine.status(player));
+
+  // Heat
+  sets(5); time = 5000; ok(Engine.setHeatWave() && Heat.inSun(player), "a heat wave is felt in the sun"); go(1200); const after = Heat.freshness(player); ok(after < 0.8 && after > 0.7, "a minute of it costs a quarter of the drops", after); ok(pictures.has(bars.at(-1)), "which are shown");
+  worn.Chest = { typeId: "minecraft:iron_chestplate" }; ok(Heat.burden(player) === 1.25, "metal is heavy"); worn.Chest = { typeId: "minecraft:leather_chestplate" }; ok(Heat.burden(player) === 1.05, "leather is light"); worn.Chest = undefined;
+  go(4000); time = 5000; health.currentValue = 20; hurt.length = 0; go(4000); ok(effects.includes("weakness") && health.currentValue === 6, "worn out it hurts, but never takes the last three hearts", health.currentValue);
+  world.afterEvents.itemCompleteUse.fire({ source: player, itemStack: { typeId: "minecraft:potion" } }); ok(Heat.freshness(player) === 1, "a drink refreshes");
+  grid.set(`0,${TOP + 6},0`, stone); ok(!Heat.inSun(player), "there is no sun under a roof"); grid.delete(`0,${TOP + 6},0`);
+  // Thermometer and almanac
+  const plain = (t) => t.replace(/[\uE910-\uE916\uE90D-\uE90F]/g, ""); time = 14000; worn.Mainhand = { typeId: "ls:thermometer" }; go(21); ok(/^[\uE910-\uE916]\uE90D$/.test(bars.at(-1)), "a thermometer in the hand is one little picture, no words", escape(bars.at(-1))); time = 5000; go(200); ok(/[\uE910-\uE916]\uE90E$/.test(bars.at(-1)) && pictures.has(plain(bars.at(-1))), "one row up when the drops are there", escape(bars.at(-1))); ok(Almanac.gauge(-20) === 0 && Almanac.gauge(24) === 4 && Almanac.gauge(40) === 6, "seven of them, from bitter cold to scorching");
+  Heat.swallowed(player, "minecraft:potion"); time = 14000; worn.Mainhand = undefined; go(20); ok(bars.at(-1) === " ", "and it goes when you put it away"); time = 5000;
+  world.afterEvents.itemUse.fire({ source: player, itemStack: { typeId: "ls:almanac" } }); const page = globalThis.form.text.body; ok(/August/.test(page) && /heat wave/.test(page) && /Wheat: May to August/.test(page) && /Sheep: March to May/.test(page) && !/undefined|NaN/.test(page), "the almanac opens", page.split("\n").filter(Boolean).slice(0, 5));
+  // Hail
+  sets(4); time = 5000; health.currentValue = 20; worn.Head = undefined; ok(Engine.setHail(), "it can hail in July"); go(200); ok(health.currentValue < 20 && health.currentValue > 13, "it hurts without a helmet", health.currentValue); const bare = health.currentValue; worn.Head = { typeId: "minecraft:iron_helmet" }; go(200); ok(health.currentValue === bare, "but not with one"); ok(shown.has("ls:hail"), "and is seen");
+  const crop = (n, x = 3, z = 3, id = "minecraft:wheat") => { grid.set(`${x},${TOP},${z}`, new Perm("minecraft:farmland", {})); grid.set(`${x},${TOP + 1},${z}`, new Perm(id, { growth: n })); W.forget(x, z); }, stage = (x = 3, z = 3) => new Block({ x, y: TOP + 1, z }).permutation.getState("growth");
+  crop(5); Hail.beat(3, 3); ok(stage() === 4, "it beats down crops", stage()); grid.set(`3,${TOP + 5},3`, stone); W.forget(3, 3); Hail.beat(3, 3); ok(stage() === 4, "but not under a roof"); grid.delete(`3,${TOP + 5},3`);
+  // The rain is over
+  shown.clear(); Engine.setStorm(true, false); go(3); Engine.setStorm(false, false); time = 5000; go(400); ok(shown.has("ls:rainbow"), "a rainbow follows the rain"); ok(Sky.bowAt(50) === 0 && Sky.bowAt(1000) === 1 && Sky.bowAt(3000) === 0, "and goes again");
+  shown.clear(); time = 15000; go(400); ok(shown.has("ls:firefly"), "fireflies come out at night");
+  // Crops out of their months
+  let grew = 0; sets(1); go(400); for (let i = 0; i < 400; i++) { crop(2); Winter.hold(0, TOP, 0); crop(3); Winter.hold(0, TOP, 0); if (stage() === 3) grew++; crop(0); Winter.hold(0, TOP, 0); } ok(grew > 60 && grew < 140, "in April a quarter of what wheat grows is kept", grew / 400);
+  crop(2); Winter.hold(0, TOP, 0); crop(3); world.afterEvents.playerInteractWithBlock.fire({ block: new Block({ x: 3, y: TOP + 1, z: 3 }), beforeItemStack: { typeId: "minecraft:bone_meal" } }); Winter.hold(0, TOP, 0); ok(stage() === 3, "all of it with bone meal");
+  sets(4); grew = 0; for (let i = 0; i < 50; i++) { crop(0); Winter.hold(0, TOP, 0); crop(1); Winter.hold(0, TOP, 0); if (stage() === 1) grew++; } ok(grew === 50, "all of it in July");
+  const field = new Block({ x: 3, y: TOP, z: 3 }); ok(Crops.advice(field, "minecraft:wheat_seeds") === undefined && /September to November/.test(Crops.advice(field, "minecraft:pumpkin_seeds")), "whoever sows out of season is told", Crops.advice(field, "minecraft:pumpkin_seeds"));
+  // Gifts
+  sets(7); dropped = []; for (let i = 0; i < 200; i++) Gifts.harvest(player, field, new Perm("minecraft:wheat", { growth: 7 })); ok(dropped.length > 60 && dropped.length < 140 && goals().includes("harvest"), "half the fall harvest is richer", dropped.length);
+  grid.clear(); W.forgetNear(0, 0, 20); ok(Gifts.plant(5, TOP + 1, 5, true) && !Gifts.plant(7, TOP + 1, 7, true) && Gifts.plant(12, TOP + 1, 12, true), "flowers keep their distance");
+  const fish = (hook, at) => { const h = { id: "h" + ++serial, typeId: "minecraft:fishing_hook", isValid: true, location: at, dimension: dim }; world.afterEvents.entitySpawn.fire({ entity: h, cause: "Spawned" }); go(2); if (hook) h.isValid = false; world.afterEvents.entitySpawn.fire({ entity: { id: "i" + serial, typeId: "minecraft:item", isValid: true, location: at, dimension: dim, getComponent: () => ({ itemStack: { typeId: "minecraft:cod" } }) }, cause: "Spawned" }); go(3); h.isValid = false; go(12); };
+  sets(4); dropped = []; for (let i = 0; i < 60; i++) fish(true, { x: 4, y: 64, z: 4 }); ok(dropped.length > 15 && dropped.length < 45, "half the catches in July are two fish", dropped.length); dropped = []; for (let i = 0; i < 20; i++) fish(false, { x: 4, y: 64, z: 4 }); ok(!dropped.length, "a fish that is not on the hook is just a fish");
+  sets(10); Engine.setStorm(false, false); time = 5000; grid.set(`5,${TOP},4`, new Perm("minecraft:ice", {})); for (let i = 0; i < 3; i++) fish(true, { x: 4, y: 64, z: 4 }); ok(goals().includes("ice_fishing"), "a fish through the ice is a goal");
+  // Winter sky and winter days
+  let night = 0; while (!Weather.aurora(now.clock, night * 24000)) night++; time = night * 24000 + 18000; shown.clear(); go(60); ok(shown.has("ls:aurora") && goals().includes("northern_lights"), "northern lights are seen, and a goal"); ok(kept["ls:wintered"] > 0 && !goals().includes("winter"), "the days of winter are counted", kept["ls:wintered"]);
+  kept["ls:wintered"] = 3 * 24000 - 20; go(40); ok(goals().includes("winter") && !goals().includes("hard_winter"), "three of them are a goal"); Goals.died(player); ok(!kept["ls:wintered"], "dying starts it over");
+  Goals.avalanche(player, false); go(260); ok(goals().includes("avalanche"), "an avalanche that missed is a goal");
+  Engine.setSnow(); go(40); ok(goals().includes("first_snow"), "so is the first snow");
+  // Rods
+  sets(5); Engine.setStorm(false, false); time = 5000; grid.set(`20,${TOP + 1},20`, new Perm("minecraft:lightning_rod", {})); W.forgetNear(20, 20, 2); const rod = Rods.near(0, 0); ok(rod?.x === 20 && rod.z === 20 && !Rods.near(100, 0), "a rod draws lightning within 64 blocks", rod); grid.set(`20,${TOP + 9},20`, stone); W.forget(20, 20); ok(!Rods.near(0, 0), "not from under a roof"); grid.delete(`20,${TOP + 9},20`); W.forget(20, 20);
+  const bolt = (x, y, z) => { world.afterEvents.entitySpawn.fire({ entity: { typeId: "minecraft:lightning_bolt", isValid: true, location: { x, y, z }, dimension: dim }, cause: "Spawned" }); go(4); return [...grid.values()].filter((p) => p.type.id === "ls:wildfire").length; };
+  ok(bolt(20.5, TOP + 2, 20.5) === 0 && goals().includes("lightning_rod"), "what it catches starts no fire"); ok(bolt(8.5, TOP + 1, 8.5) > 0, "anything else does");
+  // Left to itself: a whole year at speed, then one July after another.
+  const seen = new Set(), watch = () => { go(1); const c = now.clock; if (c.hail) seen.add("hail"); if (c.heatWave) seen.add("heat"); if (c.sandstorm) seen.add("sand"); };
+  grid.clear(); W.forgetNear(0, 0, 40); world.gameRules.doWeatherCycle = true; dim.spawnEntity = () => {}; Engine.setSpeed(1460); for (let i = 0; i < 6000; i++) { watch(); if (i % 200 === 0 && /undefined|NaN/.test(Almanac.pages(player) + Engine.status(player))) ok(false, "the almanac always makes sense", Almanac.pages(player)); }
+  Engine.setSpeed(100); for (let i = 0; i < 40; i++) { sets(4); for (let n = 0; n < 250; n++) watch(); }
+  ok(["hail", "heat", "sand"].every((k) => seen.has(k)), "hail, heat waves and sandstorms come by themselves", [...seen]); Engine.setSpeed(0); world.gameRules.doWeatherCycle = false; sets(5); Engine.setStorm(false, false);
+  // Firebreaks
+  const Fire = await load("fire"), alight = () => [...grid].some(([k, p]) => p.type.id === "ls:wildfire" && +k.split(",")[0] > 12);
+  const burnUp = (gap, block) => { grid.clear(); for (let x = 10; x < 10 + gap; x++) for (let z = -70; z < 70; z++) grid.set(`${x},${TOP},${z}`, new Perm(block, {})); W.forgetNear(8, 0, 80); now.clock.windX = 1; now.clock.windZ = 0; grid.set(`8,${TOP + 1},0`, new Perm("ls:wildfire", { "ls:age": 0 })); for (let i = 0; i < 40 && !alight(); i++) for (const [k, p] of [...grid]) if (p.type.id === "ls:wildfire") { const [x, y, z] = k.split(",").map(Number); if (x > 12 || Math.abs(z) > 60) continue; Fire.burn(new Block({ x, y, z })); } return alight(); };
+  intervals.length = 0; now.clock = in_(5); now.storm = false; now.clock.windX = 1;
+  ok(burnUp(1, "minecraft:gravel"), "embers fly over a gap of one block"); ok(![1, 2, 3].some(() => burnUp(1, "minecraft:grass_path")), "but a path one block wide stops a fire");
+  // Sandstorm
+  now.clock = in_(5, { sandstorm: true }); player.location = { x: 260.5, y: TOP + 1, z: 0.5 }; shown.clear(); const Ambience = await load("ambience"); for (let i = 0; i < 40; i++) { system.currentTick++; Ambience.tickAmbience(); Goals.tick(); } ok(shown.has("ls:sandstorm") && shown.has("fog @s push ls:sandstorm ls_weather") && goals().includes("sandstorm"), "a sandstorm fills the desert"); player.location = { x: 0.5, y: TOP + 1, z: 0.5 }; for (let i = 0; i < 50; i++) { if (i === 10) shown.clear(); system.currentTick++; Ambience.tickAmbience(); } ok(!shown.has("ls:sandstorm"), "and only the desert");
+  // Every particle and fog the scripts name is there.
+  const names_ = new Set([...readdirSync(join(pack, "../resource/particles")).map((f) => JSON.parse(readFileSync(join(pack, "../resource/particles", f))).particle_effect.description.identifier), ...readdirSync(join(pack, "../resource/fogs")).map((f) => JSON.parse(readFileSync(join(pack, "../resource/fogs", f)))["minecraft:fog_settings"].description.identifier)]);
+  ok(["rainbow", "aurora", "firefly", "hail", "sandstorm", "dust_sky", "sandstorm_room_5", "sandstorm_room_10", "sandstorm_room_16", "sandstorm_room_24"].every((n) => names_.has("ls:" + n)), "every new particle and fog is in the pack");
 }
 ok(!warned, "no warnings"); console.log(failed ? `${failed} FAILED` : "all ok"); process.exit(failed ? 1 : 0);

@@ -76,6 +76,12 @@
     },
     "ls_hand_torch": {
       "textures": "textures/items/ls_hand_torch"
+    },
+    "ls_almanac": {
+      "textures": "textures/items/ls_almanac"
+    },
+    "ls_thermometer": {
+      "textures": "textures/items/ls_thermometer"
     }
   }
 }

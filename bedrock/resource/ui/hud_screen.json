@@ -26,7 +26,7 @@
           "texture": "textures/ui/hud_tip_text_background",
           "alpha": "@hud.anim_actionbar_text_background_alpha_out",
           "$ls_text": "$actionbar_text",
-          "visible": "((($ls_text - '\ue900' - '\ue901' - '\ue902') = $ls_text) and (not ($ls_text = ' ')))",
+          "visible": "((($ls_text - '\ue900' - '\ue901' - '\ue902' - '\ue903' - '\ue904' - '\ue905' - '\ue90d' - '\ue90e' - '\ue90f') = $ls_text) and (not ($ls_text = ' ')))",
           "controls": [
             {
               "actionbar_message": {
@@ -61,7 +61,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_0",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902')"
         }
       },
@@ -81,7 +81,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_0",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902 ')"
         }
       },
@@ -101,7 +101,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_1",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue901')"
         }
       },
@@ -121,7 +121,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_1",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue901 ')"
         }
       },
@@ -141,7 +141,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_2",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue900')"
         }
       },
@@ -161,7 +161,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_2",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue900 ')"
         }
       },
@@ -181,7 +181,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_3",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue901\ue900')"
         }
       },
@@ -201,7 +201,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_3",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue901\ue900 ')"
         }
       },
@@ -221,7 +221,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_4",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue900\ue900')"
         }
       },
@@ -241,7 +241,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_4",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue900\ue900 ')"
         }
       },
@@ -261,7 +261,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_5",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue901\ue900\ue900')"
         }
       },
@@ -281,7 +281,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_5",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue901\ue900\ue900 ')"
         }
       },
@@ -301,7 +301,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_6",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue900\ue900\ue900')"
         }
       },
@@ -321,7 +321,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_6",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue902\ue900\ue900\ue900 ')"
         }
       },
@@ -341,7 +341,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_7",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue901\ue900\ue900\ue900')"
         }
       },
@@ -361,7 +361,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_7",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue901\ue900\ue900\ue900 ')"
         }
       },
@@ -381,7 +381,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_8",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue900\ue900\ue900\ue900')"
         }
       },
@@ -401,7 +401,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_8",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue902\ue900\ue900\ue900\ue900 ')"
         }
       },
@@ -421,7 +421,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_9",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue901\ue900\ue900\ue900\ue900')"
         }
       },
@@ -441,7 +441,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_9",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue901\ue900\ue900\ue900\ue900 ')"
         }
       },
@@ -461,7 +461,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_10",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue900\ue900\ue900\ue900\ue900')"
         }
       },
@@ -481,7 +481,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_10",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue902\ue900\ue900\ue900\ue900\ue900 ')"
         }
       },
@@ -501,7 +501,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_11",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue901\ue900\ue900\ue900\ue900\ue900')"
         }
       },
@@ -521,7 +521,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_11",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue901\ue900\ue900\ue900\ue900\ue900 ')"
         }
       },
@@ -541,7 +541,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_12",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue900\ue900\ue900\ue900\ue900\ue900')"
         }
       },
@@ -561,7 +561,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_12",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue902\ue900\ue900\ue900\ue900\ue900\ue900 ')"
         }
       },
@@ -581,7 +581,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_13",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue901\ue900\ue900\ue900\ue900\ue900\ue900')"
         }
       },
@@ -601,7 +601,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_13",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue901\ue900\ue900\ue900\ue900\ue900\ue900 ')"
         }
       },
@@ -621,7 +621,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_14",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue900\ue900\ue900\ue900\ue900\ue900\ue900')"
         }
       },
@@ -641,7 +641,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_14",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue902\ue900\ue900\ue900\ue900\ue900\ue900\ue900 ')"
         }
       },
@@ -661,7 +661,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_15",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue901\ue900\ue900\ue900\ue900\ue900\ue900\ue900')"
         }
       },
@@ -681,7 +681,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_15",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue901\ue900\ue900\ue900\ue900\ue900\ue900\ue900 ')"
         }
       },
@@ -701,7 +701,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_16",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900')"
         }
       },
@@ -721,7 +721,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_16",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue902\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900 ')"
         }
       },
@@ -741,7 +741,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_17",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue901\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900')"
         }
       },
@@ -761,7 +761,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_17",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue901\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900 ')"
         }
       },
@@ -781,7 +781,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_18",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900')"
         }
       },
@@ -801,7 +801,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_18",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue902\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900 ')"
         }
       },
@@ -821,7 +821,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_19",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue901\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900')"
         }
       },
@@ -841,7 +841,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_19",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue901\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900 ')"
         }
       },
@@ -861,7 +861,7 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_20",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900')"
         }
       },
@@ -881,8 +881,1268 @@
           "layer": 2,
           "texture": "textures/ui/ls_warmth_20",
           "alpha": "@hud.anim_actionbar_text_alpha_out",
-          "$ls_text": "$actionbar_text",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
           "visible": "($ls_text = '\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900 ')"
+        }
+      },
+      {
+        "ls_cool_0_0": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_0",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905')"
+        }
+      },
+      {
+        "ls_cool_0_1": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_0",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905 ')"
+        }
+      },
+      {
+        "ls_cool_1_0": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_1",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue904')"
+        }
+      },
+      {
+        "ls_cool_1_1": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_1",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue904 ')"
+        }
+      },
+      {
+        "ls_cool_2_0": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_2",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue903')"
+        }
+      },
+      {
+        "ls_cool_2_1": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_2",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue903 ')"
+        }
+      },
+      {
+        "ls_cool_3_0": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_3",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue904\ue903')"
+        }
+      },
+      {
+        "ls_cool_3_1": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_3",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue904\ue903 ')"
+        }
+      },
+      {
+        "ls_cool_4_0": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_4",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue903\ue903')"
+        }
+      },
+      {
+        "ls_cool_4_1": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_4",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue903\ue903 ')"
+        }
+      },
+      {
+        "ls_cool_5_0": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_5",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue904\ue903\ue903')"
+        }
+      },
+      {
+        "ls_cool_5_1": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_5",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue904\ue903\ue903 ')"
+        }
+      },
+      {
+        "ls_cool_6_0": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_6",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue903\ue903\ue903')"
+        }
+      },
+      {
+        "ls_cool_6_1": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_6",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue905\ue903\ue903\ue903 ')"
+        }
+      },
+      {
+        "ls_cool_7_0": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_7",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue904\ue903\ue903\ue903')"
+        }
+      },
+      {
+        "ls_cool_7_1": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_7",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue904\ue903\ue903\ue903 ')"
+        }
+      },
+      {
+        "ls_cool_8_0": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_8",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue903\ue903\ue903\ue903')"
+        }
+      },
+      {
+        "ls_cool_8_1": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_8",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue905\ue903\ue903\ue903\ue903 ')"
+        }
+      },
+      {
+        "ls_cool_9_0": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_9",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue904\ue903\ue903\ue903\ue903')"
+        }
+      },
+      {
+        "ls_cool_9_1": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_9",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue904\ue903\ue903\ue903\ue903 ')"
+        }
+      },
+      {
+        "ls_cool_10_0": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_10",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue903\ue903\ue903\ue903\ue903')"
+        }
+      },
+      {
+        "ls_cool_10_1": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_10",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue905\ue903\ue903\ue903\ue903\ue903 ')"
+        }
+      },
+      {
+        "ls_cool_11_0": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_11",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue904\ue903\ue903\ue903\ue903\ue903')"
+        }
+      },
+      {
+        "ls_cool_11_1": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_11",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue904\ue903\ue903\ue903\ue903\ue903 ')"
+        }
+      },
+      {
+        "ls_cool_12_0": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_12",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue903\ue903\ue903\ue903\ue903\ue903')"
+        }
+      },
+      {
+        "ls_cool_12_1": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_12",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue905\ue903\ue903\ue903\ue903\ue903\ue903 ')"
+        }
+      },
+      {
+        "ls_cool_13_0": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_13",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue904\ue903\ue903\ue903\ue903\ue903\ue903')"
+        }
+      },
+      {
+        "ls_cool_13_1": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_13",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue904\ue903\ue903\ue903\ue903\ue903\ue903 ')"
+        }
+      },
+      {
+        "ls_cool_14_0": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_14",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue903\ue903\ue903\ue903\ue903\ue903\ue903')"
+        }
+      },
+      {
+        "ls_cool_14_1": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_14",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue905\ue903\ue903\ue903\ue903\ue903\ue903\ue903 ')"
+        }
+      },
+      {
+        "ls_cool_15_0": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_15",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue904\ue903\ue903\ue903\ue903\ue903\ue903\ue903')"
+        }
+      },
+      {
+        "ls_cool_15_1": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_15",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue904\ue903\ue903\ue903\ue903\ue903\ue903\ue903 ')"
+        }
+      },
+      {
+        "ls_cool_16_0": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_16",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903')"
+        }
+      },
+      {
+        "ls_cool_16_1": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_16",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue905\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903 ')"
+        }
+      },
+      {
+        "ls_cool_17_0": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_17",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue904\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903')"
+        }
+      },
+      {
+        "ls_cool_17_1": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_17",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue904\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903 ')"
+        }
+      },
+      {
+        "ls_cool_18_0": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_18",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903')"
+        }
+      },
+      {
+        "ls_cool_18_1": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_18",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue905\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903 ')"
+        }
+      },
+      {
+        "ls_cool_19_0": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_19",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue904\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903')"
+        }
+      },
+      {
+        "ls_cool_19_1": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_19",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue904\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903 ')"
+        }
+      },
+      {
+        "ls_cool_20_0": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_20",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903')"
+        }
+      },
+      {
+        "ls_cool_20_1": {
+          "type": "image",
+          "size": [
+            81,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_cool_20",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "($actionbar_text - '\ue910' - '\ue911' - '\ue912' - '\ue913' - '\ue914' - '\ue915' - '\ue916' - '\ue90d' - '\ue90e' - '\ue90f')",
+          "visible": "($ls_text = '\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903\ue903 ')"
+        }
+      },
+      {
+        "ls_thermometer_0_0": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            86.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_0",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue910') = $ls_text)) and (not (($ls_text - '\ue90d') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_0_1": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            86.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_0",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue910') = $ls_text)) and (not (($ls_text - '\ue90e') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_0_2": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            86.5,
+            -62
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_0",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue910') = $ls_text)) and (not (($ls_text - '\ue90f') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_1_0": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            86.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_1",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue911') = $ls_text)) and (not (($ls_text - '\ue90d') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_1_1": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            86.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_1",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue911') = $ls_text)) and (not (($ls_text - '\ue90e') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_1_2": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            86.5,
+            -62
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_1",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue911') = $ls_text)) and (not (($ls_text - '\ue90f') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_2_0": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            86.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_2",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue912') = $ls_text)) and (not (($ls_text - '\ue90d') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_2_1": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            86.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_2",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue912') = $ls_text)) and (not (($ls_text - '\ue90e') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_2_2": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            86.5,
+            -62
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_2",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue912') = $ls_text)) and (not (($ls_text - '\ue90f') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_3_0": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            86.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_3",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue913') = $ls_text)) and (not (($ls_text - '\ue90d') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_3_1": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            86.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_3",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue913') = $ls_text)) and (not (($ls_text - '\ue90e') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_3_2": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            86.5,
+            -62
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_3",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue913') = $ls_text)) and (not (($ls_text - '\ue90f') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_4_0": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            86.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_4",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue914') = $ls_text)) and (not (($ls_text - '\ue90d') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_4_1": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            86.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_4",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue914') = $ls_text)) and (not (($ls_text - '\ue90e') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_4_2": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            86.5,
+            -62
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_4",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue914') = $ls_text)) and (not (($ls_text - '\ue90f') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_5_0": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            86.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_5",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue915') = $ls_text)) and (not (($ls_text - '\ue90d') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_5_1": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            86.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_5",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue915') = $ls_text)) and (not (($ls_text - '\ue90e') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_5_2": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            86.5,
+            -62
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_5",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue915') = $ls_text)) and (not (($ls_text - '\ue90f') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_6_0": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            86.5,
+            -42
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_6",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue916') = $ls_text)) and (not (($ls_text - '\ue90d') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_6_1": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            86.5,
+            -52
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_6",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue916') = $ls_text)) and (not (($ls_text - '\ue90e') = $ls_text)))"
+        }
+      },
+      {
+        "ls_thermometer_6_2": {
+          "type": "image",
+          "size": [
+            9,
+            9
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            86.5,
+            -62
+          ],
+          "layer": 2,
+          "texture": "textures/ui/ls_thermometer_6",
+          "alpha": "@hud.anim_actionbar_text_alpha_out",
+          "$ls_text": "$actionbar_text",
+          "visible": "((not (($ls_text - '\ue916') = $ls_text)) and (not (($ls_text - '\ue90f') = $ls_text)))"
         }
       }
     ]

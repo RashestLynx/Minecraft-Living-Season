@@ -36,5 +36,7 @@ item.ls:warm_netherite_chestplate=Warm Netherite Chestplate
 item.ls:warm_netherite_leggings=Warm Netherite Leggings
 item.ls:warm_netherite_boots=Warm Netherite Boots
 item.ls:hand_torch=Hand Torch
+item.ls:almanac=Almanac
+item.ls:thermometer=Thermometer
 pack.name=Living Seasons
 pack.description=Seasons that change the world.

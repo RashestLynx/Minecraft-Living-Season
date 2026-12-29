@@ -7,7 +7,7 @@ winter is a fight, and storms bring tornadoes. Seasons and weather, and nothing 
 Want the Stone Age, hired villagers, spoiling food, weapons, furniture and deer as well? The **[Stone Age Mod](https://github.com/RashestLynx/Stone-Age-Mod)** has all of it in one.
 
 **[Download](#download)** · [Install on Java](#install-java) · [Install on Bedrock](#install-bedrock) · [What is new](#what-is-new) · [Everything in it](#everything-in-it) ·
-[The year](#what-happens-in-a-year) · [Weather](#weather-and-wind) · [Storms](#severe-storms-and-tornadoes) · [Winter](#winter) · [Staying warm](#staying-warm) ·
+[The year](#what-happens-in-a-year) · [Weather](#weather-and-wind) · [Storms](#severe-storms-and-tornadoes) · [Winter](#winter) · [Staying warm](#staying-warm) · [Summer heat](#summer-heat) · [Crops](#crop-seasons) ·
 [Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
 
 ![A year in the mod: summer, fall, snowstorms, a blizzard, an avalanche, spring floods, wildfire](docs/year.jpg)
@@ -25,9 +25,9 @@ These links always give you the newest version.
 
 | | For | Direct download |
 |---|---|---|
-| **Living Seasons, Java** (3.0.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
+| **Living Seasons, Java** (3.1.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Living Seasons, Bedrock** (3.0.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
+| **Living Seasons, Bedrock** (3.1.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
 
 Living Seasons Tornado is now part of Living Seasons. If you had it, or an older Living Seasons, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -62,7 +62,8 @@ These are looked after:
 
 | Java | Bedrock | |
 |---|---|---|
-| **3.0.0** | **3.0.0** | Only seasons and weather. Deer and reindeer moved to the [Deer Mod](https://github.com/RashestLynx/Minecraft-Deer-Mod). The ages, hired villagers, the phone, falling trees, spoiling food and storage pots are in the [Stone Age Mod](https://github.com/RashestLynx/Stone-Age-Mod). Every setting can be changed in every world. See [coming from an older version](#coming-from-an-older-version) |
+| **3.1.0** | **3.1.0** | [Crop seasons](#crop-seasons), an [almanac and a thermometer](#almanac-and-thermometer), [summer heat](#summer-heat), [something good in every season](#something-good-in-every-season), [goals](#goals), [hail, heat waves and sandstorms](#hail-heat-waves-and-sandstorms), and [lightning rods and firebreaks](#stopping-a-fire) against wildfires |
+| 3.0.0 | 3.0.0 | Only seasons and weather. Deer and reindeer moved to the [Deer Mod](https://github.com/RashestLynx/Minecraft-Deer-Mod). The ages, hired villagers, the phone, falling trees, spoiling food and storage pots are in the [Stone Age Mod](https://github.com/RashestLynx/Stone-Age-Mod). Every setting can be changed in every world. See [coming from an older version](#coming-from-an-older-version) |
 | 2.0.0 | 2.0.0 | Guns, spears, metals and the laboratory moved to [Living Weapons](https://github.com/RashestLynx/Minecraft-Living-Weapons). Heaters, fridges, furniture and cooking moved to [Living Furniture](https://github.com/RashestLynx/Minecraft-Furniture-mod). See [mods that go with it](#mods-that-go-with-it) |
 | | 1.22.1 | When you look at a tall machine, the outline goes around all of it, not only the lower half: Gunsmith Table, Arc Furnace, Chemistry Lab, Air Separator, Centrifuge, Gas Well and Nuclear Reactor |
 | 1.19.0 | 1.22.0 | [30 guns](https://github.com/RashestLynx/Minecraft-Living-Weapons#guns) with 11 attachments that fire and kick like the real ones. [Trees fall](https://github.com/RashestLynx/Stone-Age-Mod/blob/main/stone-age-mod/README.md#falling-trees) when you cut through the bottom |
@@ -95,9 +96,14 @@ These are looked after:
 | **[Land](#grass)** | [Grass](#grass) dies in fall and returns in spring, [frost](#frost) in winter, [glaciers](#glaciers) in the mountains, burned forests that grow back |
 | **[Dunes](#dunes)** | Sand that the wind heaps up in the desert and moves along, over houses too |
 | **[Danger](#avalanches)** | [Avalanches](#avalanches), breaking [roofs](#how-to-keep-your-roof), thin ice, blizzards, wildfires |
-| **[Weather](#weather-and-wind)** | Weather that suits each month, wind you can see, [foggy mornings](#foggy-mornings), [severe storms, tornadoes and waterspouts](#severe-storms-and-tornadoes) |
+| **[Weather](#weather-and-wind)** | Weather that suits each month, wind you can see, [foggy mornings](#foggy-mornings), [severe storms, tornadoes and waterspouts](#severe-storms-and-tornadoes), [hail, heat waves and sandstorms](#hail-heat-waves-and-sandstorms) |
 | **[Winter](#winter)** | No farming, snow that kills crops, and a [harsh winter](#harsh-winter) with cold, firewood and scarce animals |
 | **[Staying warm](#staying-warm)** | A warmth bar, 24 pieces of [warm armor](#warm-armor), torches that light your way in your hand |
+| **[Summer heat](#summer-heat)** | August wears you out in the sun. Shade, water, drinks and light clothes help |
+| **[Crop seasons](#crop-seasons)** | Potatoes in spring, wheat in summer, pumpkins in fall |
+| **[Good things](#something-good-in-every-season)** | Flowers, rainbows, fireflies, a rich harvest, northern lights, ice fishing |
+| **[Almanac and thermometer](#almanac-and-thermometer)** | The date, the days to winter, the temperature and a forecast |
+| **[Goals](#goals)** | Eleven things to do in a year |
 | **[Breeding seasons](#breeding-seasons)** | Lambs in spring, chicks until September: each farm animal has its own months |
 | **[Hot air](#hot-air)** | Lava and fire lift you when you fly over them with an elytra |
 | **[Smoke](#smoke)** | A campfire fills a room with smoke unless it has a chimney |
@@ -204,6 +210,19 @@ a single campfire, 64 above a pool of lava. While you wear an elytra you can see
 
 Dry lightning can start one from early July to the middle of September. The chance is small in July, when storms keep the grass
 damp in between, highest in August, and fades out in September.
+
+#### Stopping a fire
+
+- **Lightning rods** draw dry lightning within 64 blocks, and what a rod catches starts no fire. The rod has to stand under the open sky.
+- **Firebreaks:** fire needs grass to run through. A dirt path, dug with a shovel, stops it even when it is one block wide. Over any other gap the wind
+  can carry embers if it is only one block wide, so make it two.
+
+### Hail, heat waves and sandstorms
+
+- **Hail** comes with three in ten thunderstorms from April to August. It beats down crops, and it hurts anybody outside without a helmet, but
+  never takes the last two hearts. Any roof keeps it off, glass too.
+- **Heat waves** are three in ten of the dry spells in July and August. It is 8 °C hotter, the [sun](#summer-heat) wears you out twice as fast, and dry lightning strikes twice as often.
+- **Sandstorms** rise now and then in deserts and badlands, for about four minutes. You see no further than a few blocks, and the [dunes](#dunes) grow ten times faster.
 
 ### Light frost
 
@@ -378,6 +397,62 @@ X W X    X X X        X W X      X . X
 . . .    X X X        X W X      X . X
 ```
 
+## Summer heat
+
+In August, and in any heat wave, the sun wears you out by day. A row of drops above the hunger bar shows how fresh you still are. It lasts about eight minutes
+in August and four in a heat wave.
+
+- Metal armor and warm armor make it go faster, leather hardly does. So does sprinting.
+- Shade brings you back in a minute, and water in a few seconds. Any drink helps at once, and a slice of melon half as much.
+- When the drops are gone you are weak and hungry. In a heat wave it hurts too, but it never takes the last three hearts.
+- Cold land stays cool. Deserts and jungles get hot too.
+
+## Crop seasons
+
+Every crop has its own months. In the others it still grows, only four times slower. Winter is for [nothing at all](#winter).
+
+| Crop | Months |
+|---|---|
+| Potatoes | March to June |
+| Carrots | March to May, September and October |
+| Wheat, torchflowers, pitcher plants (Java) | May to August |
+| Melons | June to August |
+| Sweet berries | July to October |
+| Beetroots | August to November |
+| Pumpkins | September to November |
+
+Bone meal works at any time but winter. Deserts, savannas, jungles and badlands have no seasons, so everything grows there all year.
+
+## Something good in every season
+
+- **Spring:** flowers come up in April and May. A rainbow stands opposite the sun when the rain is over.
+- **Summer:** fireflies at night, and every other catch is two fish.
+- **Fall:** every other ripe crop you pick gives one more, and mushrooms come up under the trees.
+- **Winter:** northern lights on four nights in ten. Fish through a hole in the ice, and every other catch is two fish there as well.
+
+## Almanac and thermometer
+
+- **Almanac:** a book, an ink sac and wheat seeds. Open it for the date, the temperature, the days until the frost comes or ends, a guess at the weather, and what to sow and breed.
+- **Thermometer:** a glass pane, redstone and a copper ingot, from top to bottom. Hold it, and a little thermometer above the hunger bar shows how warm it is, from empty and blue to full and red. The almanac has the exact number.
+
+## Goals
+
+On Java these are advancements. On Bedrock, type `/goals`, or open them from the almanac or the `/seasons` menu.
+
+| Goal | What to do |
+|---|---|
+| First Snow | Stand out in the falling snow |
+| Harvest Time | Get more than you sowed, in fall |
+| Struck Down | Watch a lightning rod catch a bolt within 64 blocks |
+| Hot Air | Ride the air above a fire on an elytra |
+| Sand in Your Boots | Stand in a sandstorm |
+| Category 5 | See the strongest kind of tornado and live |
+| Ice Fishing | Catch a fish through a hole in the ice |
+| Northern Lights | See the winter sky light up |
+| Outrun an Avalanche | Have one pass right by without it getting you |
+| Wintered | Spend three days in the cold of a normal or hard winter without dying |
+| Dead of Winter | Spend ten days in the cold of a hard winter without dying |
+
 ## Breeding seasons
 
 Farm animals, and deer from the [Deer Mod](https://github.com/RashestLynx/Minecraft-Deer-Mod), only have young in their own months. Feed one at another time and the food stays in your hand, and the game tells
@@ -448,6 +523,11 @@ Every world keeps its own settings, and a new one starts with everything on.
 | Hot air | On | [Lava and fire](#hot-air) lift an elytra. On a Java server each player's own setting counts |
 | Smoky rooms | On | Campfires fill rooms without a chimney with [smoke](#smoke). On a Java server each player's own setting counts |
 | Footprints | On | [Tracks](#footprints) in the snow |
+| Crop seasons | On | Every crop has [its own months](#crop-seasons) |
+| Summer heat | On | The [sun](#summer-heat) wears you out in August and in heat waves. Off, there are no heat waves either |
+| Seasonal gifts | On | [Something good in every season](#something-good-in-every-season) |
+| Sandstorms | On | [Sand in the air](#hail-heat-waves-and-sandstorms) in deserts and badlands |
+| Hail | On | Three in ten [thunderstorms](#hail-heat-waves-and-sandstorms) from April to August |
 
 **How far the seasons reach (Java):** as far as you can see. Land in the distance gets its snow, ice and bare trees a piece at
 a time, starting with what is ahead of you, so give it a moment in a new place. The slider goes from 4 to 32 chunks. To see that far, set
@@ -487,7 +567,7 @@ Everything except `/seasons` needs cheats or operator rights. The percent is how
 | `/seasons skip <days>` | Move ahead this many Minecraft days |
 | `/seasons yearlength <days>` | Minecraft days in a year |
 | `/seasons speed <number>` | Speed everything up, weather included. 0 pauses the seasons |
-| `/seasons weather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow>` | Change the weather. Snow falls in winter, March and November |
+| `/seasons weather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow\|hail\|heatwave\|sandstorm>` | Change the weather. Snow falls in winter, March and November, and heat waves come in July and August |
 | `/seasons weather tornado <1 to 5>` | A tornado of that category |
 | `/seasons winter <off\|easy\|normal\|hard>` | How harsh winter is |
 | `/seasons wind <east\|south\|west\|north>` | Where the wind blows. A number of degrees works too |
@@ -504,6 +584,7 @@ weather. The rest are shortcuts for operators.
 | Command | What it does |
 |---|---|
 | `/seasons` | Date, wind, snow depth and all settings |
+| `/goals` | What there is to do in a year, and what you have done |
 | `/setseason <spring\|summer\|fall\|winter> [percent]` | Jump ahead to a season |
 | `/setseason <stage> [percent]` | Jump ahead to a stage: `early_spring`, `mid_spring`, `late_spring`, `early_summer`, `midsummer`, `late_summer`, `early_fall`, `mid_fall`, `late_fall`, `early_winter`, `midwinter`, `late_winter` |
 | `/skipdays <days>` | Move ahead this many Minecraft days |
@@ -512,7 +593,7 @@ weather. The rest are shortcuts for operators.
 | `/harshwinter <off\|easy\|normal\|hard>` | How harsh winter is |
 | `/seasonview <chunks>` | How far away the land looks like the season, up to 64 |
 | `/seasondistance <chunks>` | How far snowfall, wind and melting reach around each player, up to 12 |
-| `/seasonweather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow>` | Change the weather. Snow falls in winter, March and November |
+| `/seasonweather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow\|hail\|heatwave\|sandstorm>` | Change the weather. Snow falls in winter, March and November, and heat waves come in July and August |
 | `/seasonweather tornado <1 to 5>` | A tornado of that category |
 | `/seasonwind <east\|south\|west\|north>` | Where the wind blows |
 | `/avalanche` | Set off the slope you stand on |

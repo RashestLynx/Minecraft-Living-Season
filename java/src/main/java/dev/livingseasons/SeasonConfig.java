@@ -44,6 +44,16 @@ public class SeasonConfig {
 	public boolean smoke = true;
 	/** Everybody who walks through snow leaves a trail. */
 	public boolean footprints = true;
+	/** Every crop has its own months. Outside them it grows at a quarter of the pace. */
+	public boolean cropSeasons = true;
+	/** The sun of late summer wears you out. */
+	public boolean summerHeat = true;
+	/** Something good in every season: flowers, rainbows, fireflies, more fish, richer harvests, mushrooms and northern lights. */
+	public boolean seasonGifts = true;
+	/** Now and then the wind fills the desert with sand. */
+	public boolean sandstorms = true;
+	/** Some thunderstorms bring hail. */
+	public boolean hail = true;
 	/** How many chunks away the land has seasons. Only land the game shows (its render distance) can have them. */
 	public int seasonDistance = 32;
 	/** Average number of dry-lightning strikes near each player during a summer drought. 0 disables them. */
@@ -102,7 +112,7 @@ public class SeasonConfig {
 	public static String calm() {
 		SeasonConfig c = file.copy();
 		c.winterSurvival = 0;
-		c.noWinterFarming = c.breedingSeasons = c.roofsCollapse = c.avalanches = c.blizzards = c.floods = c.glaciers = c.dunes = c.wildfires = c.severeStorms = c.tornadoes = c.hotAir = c.smoke = false;
+		c.cropSeasons = c.summerHeat = c.sandstorms = c.hail = c.noWinterFarming = c.breedingSeasons = c.roofsCollapse = c.avalanches = c.blizzards = c.floods = c.glaciers = c.dunes = c.wildfires = c.severeStorms = c.tornadoes = c.hotAir = c.smoke = false;
 		return GSON.toJson(c);
 	}
 

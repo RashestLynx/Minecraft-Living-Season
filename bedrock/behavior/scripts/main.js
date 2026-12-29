@@ -11,7 +11,15 @@ import { registerCommands } from "./menu.js";
 import { later } from "./later.js";
 import * as Frost from "./frost.js";
 import * as Links from "./links.js";
-import { tickWinter, tooCold, lookAgain } from "./winter.js";
+import { tickWinter, tooCold, lookAgain, fed } from "./winter.js";
+import * as Crops from "./crops.js";
+import * as Heat from "./heat.js";
+import * as Hail from "./hail.js";
+import * as Rods from "./rods.js";
+import * as Gifts from "./gifts.js";
+import * as Goals from "./goals.js";
+import * as Almanac from "./almanac.js";
+import * as SkyLights from "./skylights.js";
 import * as Survive from "./survive.js";
 import * as HotAir from "./hotair.js";
 import * as Smoke from "./smoke.js";
@@ -44,6 +52,12 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(Links.tick);
   every(tickWinter);
   every(HotAir.tick);
+  every(Heat.tick);
+  every(Hail.tick);
+  every(Gifts.tick);
+  every(Goals.tick);
+  every(Almanac.tick);
+  every(SkyLights.tick);
   every(() => Smoke.tick(daylight));
   Leftovers.start();
   every(Leftovers.tick);
@@ -72,12 +86,18 @@ world.afterEvents.explosion.subscribe((e) => {
 });
 world.afterEvents.entitySpawn.subscribe(({ entity, cause }) => {
   if (entity.isValid) Survive.spawned(entity, cause);
+  if (entity.isValid && overworld(entity.dimension)) {
+    Gifts.cast(entity);
+    Gifts.landed(entity);
+  }
   if (!entity.isValid || entity.typeId !== "minecraft:lightning_bolt" || !overworld(entity.dimension)) return;
-  const { x, z } = entity.location;
-  later(3, () => Fire.ignite(Math.floor(x), Math.floor(z), 2));
+  const at = { ...entity.location };
+  // What a lightning rod catches starts no fire.
+  later(3, () => Rods.caught(at) || Fire.ignite(Math.floor(at.x), Math.floor(at.z), 2));
 });
 
-world.afterEvents.playerInteractWithBlock.subscribe(({ block }) => {
+world.afterEvents.playerInteractWithBlock.subscribe(({ block, beforeItemStack }) => {
+  if (/bone_meal$|fertilizer$/.test(beforeItemStack?.typeId ?? "") && overworld(block.dimension)) fed(block);
   if (/chest$|barrel$|shulker_box$|:(hopper|dispenser|dropper)$/.test(block.typeId)) Leftovers.opened(block);
   // A hoe or a shovel just changed the ground here. Going by what it was would undo that.
   if (overworld(block.dimension)) W.forget(block.x, block.z);
@@ -92,7 +112,12 @@ world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Leftove
 world.beforeEvents.playerInteractWithBlock.subscribe((e) => {
   const { player, block, itemStack } = e;
   if (Survive.tendFire(e)) return void (e.cancel = true);
-  if (!itemStack || !tooCold(block, itemStack.typeId)) return;
+  if (!itemStack) return;
+  if (!tooCold(block, itemStack.typeId)) {
+    const word = e.isFirstEvent === false ? undefined : Crops.advice(block, itemStack.typeId);
+    if (word) later(0, () => player.isValid && player.onScreenDisplay.setActionBar(word));
+    return;
+  }
   e.cancel = true;
   later(0, () => player.isValid && player.onScreenDisplay.setActionBar("The ground is frozen. Nothing grows until spring."));
 });
@@ -118,8 +143,9 @@ world.afterEvents.playerPlaceBlock.subscribe(({ block }) => {
   }
   W.forgetNear(block.x, block.z, 2);
 });
-world.afterEvents.playerBreakBlock.subscribe(({ block, brokenBlockPermutation }) => {
+world.afterEvents.playerBreakBlock.subscribe(({ block, player, brokenBlockPermutation }) => {
   if (!overworld(block.dimension)) return;
+  Gifts.harvest(player, block, brokenBlockPermutation);
   if (brokenBlockPermutation.type.id === Survive.CAMPFIRE) Survive.forgetFire(block);
   W.forgetNear(block.x, block.z, 2);
   if (brokenBlockPermutation.type.id === W.THIN) W.put(block.x, block.y, block.z, W.perm("minecraft:water", { liquid_depth: 0 }));
@@ -139,6 +165,11 @@ world.beforeEvents.playerBreakBlock.subscribe((e) => {
     W.forgetNear(x, z, 2);
   });
 });
+
+world.afterEvents.itemUse.subscribe(({ source, itemStack }) => Almanac.used(source, itemStack.typeId));
+world.afterEvents.itemCompleteUse.subscribe(({ source, itemStack }) => Heat.swallowed(source, itemStack.typeId));
+world.afterEvents.entityDie.subscribe(({ deadEntity }) => deadEntity.typeId === "minecraft:player" && Goals.died(deadEntity), { entityTypes: ["minecraft:player"] });
+world.afterEvents.playerLeave.subscribe(({ playerId }) => Goals.left(playerId));
 
 world.beforeEvents.entityHurt.subscribe((e) => {
   if (e.damageSource.cause === "fall" && overworld(e.hurtEntity.dimension) && Leaves.cushions(e.hurtEntity)) e.cancel = true;

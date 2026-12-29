@@ -1,6 +1,8 @@
 package dev.livingseasons.client;
 
 import dev.livingseasons.LivingSeasons;
+import dev.livingseasons.item.Almanac;
+import dev.livingseasons.item.Heat;
 import dev.livingseasons.item.Warmth;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudStatusBarHeightRegistry;
@@ -11,27 +13,44 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 
-/** Ten little flames above the hunger bar, shown only while you are cold. */
-public class WarmthBar {
-	private static final Identifier ID = LivingSeasons.id("warmth_bar");
-	private static final Identifier FULL = LivingSeasons.id("hud/warmth_full"), HALF = LivingSeasons.id("hud/warmth_half"), EMPTY = LivingSeasons.id("hud/warmth_empty");
+import java.util.function.ToDoubleFunction;
 
-	private static boolean shown(Player p) {
-		return p != null && !p.isCreative() && !p.isSpectator() && Warmth.left(p) < 1;
+/** Ten little flames above the hunger bar, shown only while you are cold, and ten drops of water while the sun wears you out. */
+public class WarmthBar {
+	public static void register() {
+		bar("warmth", Warmth::left);
+		bar("cool", Heat::left);
+		thermometer();
 	}
 
-	public static void register() {
-		HudElementRegistry.attachElementAfter(VanillaHudElements.AIR_BAR, ID, (g, delta) -> {
+	/** One little thermometer at the end of the row above those, while you hold one. */
+	private static void thermometer() {
+		Identifier id = LivingSeasons.id("thermometer");
+		HudElementRegistry.attachElementAfter(LivingSeasons.id("warmth_bar"), id, (g, delta) -> {
+			Minecraft mc = Minecraft.getInstance();
+			Integer gauge = mc.player == null || mc.player.isSpectator() ? null : mc.player.getAttached(Almanac.GAUGE);
+			if (gauge != null) g.blitSprite(RenderPipelines.GUI_TEXTURED, LivingSeasons.id("hud/thermometer_" + gauge), g.guiWidth() / 2 + 82, g.guiHeight() - HudStatusBarHeightRegistry.getHeight(id), 9, 9);
+		});
+		HudStatusBarHeightRegistry.addRight(id, p -> p.getAttached(Almanac.GAUGE) != null && !p.isSpectator() ? 10 : 0);
+	}
+
+	private static boolean shown(Player p, ToDoubleFunction<Player> left) {
+		return p != null && !p.isCreative() && !p.isSpectator() && left.applyAsDouble(p) < 1;
+	}
+
+	private static void bar(String name, ToDoubleFunction<Player> left) {
+		Identifier id = LivingSeasons.id(name + "_bar"), full = LivingSeasons.id("hud/" + name + "_full"), half = LivingSeasons.id("hud/" + name + "_half"), empty = LivingSeasons.id("hud/" + name + "_empty");
+		HudElementRegistry.attachElementAfter(VanillaHudElements.AIR_BAR, id, (g, delta) -> {
 			Minecraft mc = Minecraft.getInstance();
 			Player p = mc.player;
-			if (!shown(p)) return;
-			int halves = Mth.ceil(Warmth.left(p) * 20), right = g.guiWidth() / 2 + 91, y = g.guiHeight() - HudStatusBarHeightRegistry.getHeight(ID);
+			if (!shown(p, left)) return;
+			int halves = Mth.ceil(left.applyAsDouble(p) * 20), right = g.guiWidth() / 2 + 91, y = g.guiHeight() - HudStatusBarHeightRegistry.getHeight(id);
 			for (int i = 0; i < 10; i++) {
-				// The last flames flicker.
+				// The last ones flicker.
 				int jump = halves <= 6 && (p.tickCount + i * 3) % 8 == 0 ? 1 : 0;
-				g.blitSprite(RenderPipelines.GUI_TEXTURED, i * 2 + 1 < halves ? FULL : i * 2 + 1 == halves ? HALF : EMPTY, right - i * 8 - 9, y - jump, 9, 9);
+				g.blitSprite(RenderPipelines.GUI_TEXTURED, i * 2 + 1 < halves ? full : i * 2 + 1 == halves ? half : empty, right - i * 8 - 9, y - jump, 9, 9);
 			}
 		});
-		HudStatusBarHeightRegistry.addRight(ID, p -> shown(p) ? 10 : 0);
+		HudStatusBarHeightRegistry.addRight(id, p -> shown(p, left) ? 10 : 0);
 	}
 }

@@ -5,6 +5,7 @@ import { clamp, SEASONS, STAGES, stageStart } from "./clock.js";
 import * as Engine from "./engine.js";
 import * as Avalanche from "./avalanche.js";
 import { LEVELS } from "./survive.js";
+import * as Goals from "./goals.js";
 
 /** Settings and controls, all inside the game: type /seasons. Works without cheats for whoever runs the world. */
 const YEARS = [12, 28, 60, 120, 180, 270, 365, 540, 864, 2016, 4032, 8760, 26280];
@@ -30,6 +31,11 @@ const SWITCHES = [
   ["footprints", "Footprints in the snow"],
   ["hotAir", "Hot air over lava and fire lifts an elytra"],
   ["smoke", "Campfires fill rooms without a chimney with smoke (it only blocks the view)"],
+  ["cropSeasons", "Crop seasons: every crop has its own months, and grows four times slower in the others"],
+  ["summerHeat", "Summer heat: the sun wears you out in August and in heat waves"],
+  ["seasonGifts", "Seasonal gifts: flowers, rainbows, fireflies, northern lights, more fish, a richer fall harvest"],
+  ["sandstorms", "Sandstorms in deserts and badlands"],
+  ["hail", "Hail (beats down crops, and hurts without a helmet)"],
 ];
 
 function real(minutes) {
@@ -47,9 +53,9 @@ const inCharge = (p) => p.playerPermissionLevel === PlayerPermissionLevel.Operat
 export async function open(player) {
   if (!inCharge(player)) return player.sendMessage(Engine.status(player));
   const form = new ActionFormData().title("Living Seasons").body(Engine.status(player))
-    .button("Settings").button("Change the season").button("Change the weather").button("Change the speed").button("Set off an avalanche here").button("Close");
+    .button("Settings").button("Change the season").button("Change the weather").button("Change the speed").button("Set off an avalanche here").button("Goals of the year").button("Close");
   const { canceled, selection } = await form.show(player);
-  if (!canceled) await [settings, season, weather, speed, avalanche][selection]?.(player);
+  if (!canceled) await [settings, season, weather, speed, avalanche, Goals.open][selection]?.(player);
 }
 
 /** Which choice is the closest to what is set now. */
@@ -86,7 +92,7 @@ async function season(player) {
   Engine.setYear(stageStart(formValues[0], formValues[1] / 100));
 }
 
-const SKIES = [["Clear", false, false], ["Rain, or snow in winter", true, false], ["Snow shower (March and November)", "snow"], ["Blizzard (only in winter)", true, true], ["Fog", "fog"], ["Severe thunderstorm (4 in 10 bring a tornado)", "severe"], ["Severe thunderstorm with a tornado", "tornado"]];
+const SKIES = [["Clear", false, false], ["Rain, or snow in winter", true, false], ["Snow shower (March and November)", "snow"], ["Blizzard (only in winter)", true, true], ["Fog", "fog"], ["Severe thunderstorm (4 in 10 bring a tornado)", "severe"], ["Severe thunderstorm with a tornado", "tornado"], ["Hail (not in winter)", "hail"], ["Heat wave (July and August)", "heatwave"], ["Sandstorm in the deserts", "sandstorm"]];
 function fog() {
   Engine.setFog();
   return "Fog gathers in the low land";
@@ -94,6 +100,18 @@ function fog() {
 function snow() {
   return Engine.setSnow() ? "Snow starts to fall" : "It is too warm for snow";
 }
+function hail() {
+  return Engine.setHail() ? "Thunder, and hail with it" : "It is too cold for hail in winter";
+}
+function heatwave() {
+  return Engine.setHeatWave() ? "A heat wave settles over the land" : "Heat waves come only in July and August";
+}
+function sandstorm() {
+  Engine.setSandstorm();
+  return "A sandstorm rises in the deserts";
+}
+/** Those that have a word to say about it. */
+const TOLD = { fog, snow, hail, heatwave, sandstorm };
 function severe(sky, category) {
   if (!Engine.setSevere(sky === "tornado", category >= 1 ? Math.min(5, Math.floor(category)) : undefined)) return "It is too cold for a thunderstorm in winter";
   return sky === "tornado" ? "A severe thunderstorm rolls in, and a tornado will form far away in a few seconds" : "A severe thunderstorm rolls in. Four in ten bring a tornado";
@@ -104,8 +122,7 @@ async function weather(player) {
   if (canceled) return;
   if (formValues[1] > 0) Engine.setWind((formValues[1] - 1) * 90);
   const [, wet, blizzard] = SKIES[formValues[0]];
-  if (wet === "fog") player.sendMessage(fog());
-  else if (wet === "snow") player.sendMessage(snow());
+  if (TOLD[wet]) player.sendMessage(TOLD[wet]());
   else if (typeof wet === "string") player.sendMessage(severe(wet));
   else Engine.setStorm(wet, blizzard);
 }
@@ -126,7 +143,7 @@ const word = (s) => s.toLowerCase().replace(/\W/g, "_");
 export function registerCommands(registry) {
   const { Any, GameDirectors } = CommandPermissionLevel, { Enum, Float } = CustomCommandParamType;
   registry.registerEnum("ls:season", [...SEASONS, ...STAGES].map(word));
-  registry.registerEnum("ls:sky", ["clear", "storm", "blizzard", "severe", "tornado", "fog", "snow"]);
+  registry.registerEnum("ls:sky", ["clear", "storm", "blizzard", "severe", "tornado", "fog", "snow", "hail", "heatwave", "sandstorm"]);
   registry.registerEnum("ls:direction", COMPASS);
   registry.registerEnum("ls:toughness", LEVELS.map((l) => l.toLowerCase()));
   const add = (name, description, permissionLevel, mandatoryParameters, optionalParameters, run) =>
@@ -143,6 +160,10 @@ export function registerCommands(registry) {
   add("seasons", "The date and weather. For operators, all settings too.", Any, [], [], (p) => {
     if (!p) return Engine.today();
     open(p).catch((e) => console.warn(`Living Seasons: ${e}`));
+  });
+  add("goals", "What there is to do in a year, and what you have done", Any, [], [], (p) => {
+    if (!p) return "Only for players";
+    Goals.open(p).catch((e) => console.warn(`Living Seasons: ${e}`));
   });
   add("setseason", "Jump ahead to a season or a part of one", GameDirectors, [{ name: "ls:season", type: Enum }], [{ name: "percent", type: Float }], (p, name, percent = 0) => {
     const share = clamp(percent, 0, 99.9) / 100, i = SEASONS.findIndex((s) => word(s) === name);
@@ -173,8 +194,7 @@ export function registerCommands(registry) {
   });
   add("seasonweather", "Change the weather", GameDirectors, [{ name: "ls:sky", type: Enum }], [{ name: "category", type: Float }], (p, sky, category) => {
     if (sky === "severe" || sky === "tornado") return severe(sky, category);
-    if (sky === "fog") return fog();
-    if (sky === "snow") return snow();
+    if (TOLD[sky]) return TOLD[sky]();
     Engine.setStorm(sky !== "clear", sky === "blizzard");
     return sky === "clear" ? "Skies clear" : sky === "storm" ? "A storm rolls in" : "A blizzard hits (it only bites where it is cold enough to snow)";
   });

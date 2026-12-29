@@ -5,6 +5,7 @@ import { perm, AIR } from "./world.js";
 import { players } from "./engine.js";
 import * as Survive from "./survive.js";
 import * as Links from "./links.js";
+import { thermometer } from "./almanac.js";
 
 /**
  * Works like breath under water: a blizzard uses it up, and once it is gone the cold starts to hurt.
@@ -74,7 +75,7 @@ function outside(p) {
   }
 }
 
-function byFire(p) {
+export function byFire(p) {
   const { x, y, z } = p.location, a = Math.floor(x), b = Math.floor(y), c = Math.floor(z);
   return Links.warms(p.location, () => underRoof(p)) || W.hearth(a - 3, b - 1, c - 3, a + 3, b + 2, c + 3);
 }
@@ -138,11 +139,12 @@ function cold(p, me, tick) {
 function show(p, me) {
   const on = me.left < 1;
   if (on) {
-    p.onScreenDisplay.setActionBar(rowTaken(p, me) ? bar(me) + " " : bar(me));
+    const up = rowTaken(p, me);
+    p.onScreenDisplay.setActionBar(bar(me) + (up ? " " : "") + thermometer(p, up ? 2 : 1));
   } else if (me.shown) {
     p.onScreenDisplay.setActionBar(" ");
-    p.setDynamicProperty("ls:warmth", undefined);
   }
+  if (!on && p.getDynamicProperty("ls:warmth") !== undefined) p.setDynamicProperty("ls:warmth", undefined);
   me.shown = on;
 }
 
@@ -154,7 +156,7 @@ function bar(me) {
 }
 
 /** The game counts air left and air in all in different units, so full is the most we have seen. */
-function rowTaken(p, me) {
+export function rowTaken(p, me = person(p)) {
   if (p.getComponent("minecraft:riding")) return true;
   const { x, y, z } = eyeOf(p), air = p.getComponent("minecraft:breathable")?.airSupply ?? 0;
   me.air = Math.max(me.air ?? 0, air);
