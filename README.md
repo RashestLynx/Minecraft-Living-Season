@@ -399,12 +399,12 @@ X W X    X X X        X W X      X . X
 
 ## Summer heat
 
-In August, and in any heat wave, the sun wears you out by day. A row of drops above the hunger bar shows how fresh you still are. It lasts about eight minutes
+In August, and in any heat wave, the sun wears you out by day. A row of sweat drops above the hunger bar shows how much more you can take, like the flames do in the cold. It lasts about eight minutes
 in August and four in a heat wave.
 
 - Metal armor and warm armor make it go faster, leather hardly does. So does sprinting.
 - Shade brings you back in a minute, and water in a few seconds. Any drink helps at once, and a slice of melon half as much.
-- When the drops are gone you are weak and hungry. In a heat wave it hurts too, but it never takes the last three hearts.
+- When the sweat drops are gone you are weak and hungry, and you lose half a heart every four seconds, or every two in a heat wave. It never takes the last three hearts.
 - Cold land stays cool. Deserts and jungles get hot too.
 
 ## Crop seasons

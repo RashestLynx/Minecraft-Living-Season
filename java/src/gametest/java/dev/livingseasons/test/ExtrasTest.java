@@ -192,6 +192,14 @@ public class ExtrasTest {
 				Heat.tick(level, p);
 			}
 			check(p.getHealth() >= 5 && p.getHealth() <= 6 && p.isAlive(), "a heat wave hurts, but never kills", p.getHealth());
+			SeasonClock.current = in(5);
+			p.setHealth(20);
+			for (int i = 1; i <= 40; i++) {
+				p.tickCount = i * 10;
+				p.invulnerableTime = 0;
+				Heat.tick(level, p);
+			}
+			check(p.getHealth() < 20 && p.getHealth() >= 15, "worn out in an ordinary August it costs hearts too, half a one at a time", p.getHealth());
 			SeasonClock.current = in(2);
 			check(!Heat.inSun(level, p), "none of it in May", "");
 

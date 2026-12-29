@@ -15,11 +15,11 @@ import net.minecraft.world.entity.player.Player;
 
 import java.util.function.ToDoubleFunction;
 
-/** Ten little flames above the hunger bar, shown only while you are cold, and ten drops of water while the sun wears you out. */
+/** Ten little flames above the hunger bar, shown only while you are cold, and ten splashes of sweat while the sun wears you out. */
 public class WarmthBar {
 	public static void register() {
-		bar("warmth", Warmth::left);
-		bar("cool", Heat::left);
+		bar("warmth", 9, Warmth::left);
+		bar("cool", 7, Heat::left);
 		thermometer();
 	}
 
@@ -41,7 +41,8 @@ public class WarmthBar {
 		return p != null && !p.isCreative() && !p.isSpectator() && left.applyAsDouble(p) < 1;
 	}
 
-	private static void bar(String name, ToDoubleFunction<Player> left) {
+	/** wide: how much of the 9 pixels a picture fills, from the left. Narrow ones are spread out, so the row is always as long as the food. */
+	private static void bar(String name, int wide, ToDoubleFunction<Player> left) {
 		Identifier id = LivingSeasons.id(name + "_bar"), full = LivingSeasons.id("hud/" + name + "_full"), half = LivingSeasons.id("hud/" + name + "_half"), empty = LivingSeasons.id("hud/" + name + "_empty");
 		HudElementRegistry.attachElementAfter(VanillaHudElements.AIR_BAR, id, (g, delta) -> {
 			Minecraft mc = Minecraft.getInstance();
@@ -51,7 +52,10 @@ public class WarmthBar {
 			for (int i = 0; i < 10; i++) {
 				// The last ones flicker.
 				int jump = halves <= 6 && (p.tickCount + i * 3) % 8 == 0 ? 1 : 0;
-				g.blitSprite(RenderPipelines.GUI_TEXTURED, i * 2 + 1 < halves ? full : i * 2 + 1 == halves ? half : empty, right - i * 8 - 9, y - jump, 9, 9);
+				g.pose().pushMatrix();
+				g.pose().translate(right - 81 + Math.round((9 - i) * (81 - wide) * 2 / 9F) / 2F, y - jump);
+				g.blitSprite(RenderPipelines.GUI_TEXTURED, i * 2 + 1 < halves ? full : i * 2 + 1 == halves ? half : empty, 0, 0, 9, 9);
+				g.pose().popMatrix();
 			}
 		});
 		HudStatusBarHeightRegistry.addRight(id, p -> shown(p, left) ? 10 : 0);

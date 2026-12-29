@@ -60,7 +60,7 @@ export const danger = (left, exposed) => (left > LOW || !exposed ? 0 : left > 0 
 /**
  * A little thermometer above the hunger bar: while you hold one, and by itself as soon as the cold or the sun wears you down.
  * It blinks when little is left, and flashes and shakes while it hurts. This is what the action bar has to say for it, after the
- * flames or drops if there are any: which picture, and how many rows up. Our ui/hud_screen.json draws it.
+ * flames or sweat if there are any: which picture, and how many rows up. Our ui/hud_screen.json draws it.
  */
 export function thermometer(p, rows, risk = 0, hot = false) {
   const t = system.currentTick, flash = risk === 2 ? (t >> 2) % 2 === 0 : risk === 1 && t % 24 < 8;

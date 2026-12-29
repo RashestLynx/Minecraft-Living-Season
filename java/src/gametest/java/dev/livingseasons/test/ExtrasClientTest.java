@@ -19,7 +19,7 @@ import net.minecraft.world.level.GameType;
 
 import java.util.function.Consumer;
 
-/** Photographs what is only seen: rainbow, northern lights, fireflies, hail, a sandstorm, the water drops, and the almanac. */
+/** Photographs what is only seen: rainbow, northern lights, fireflies, hail, a sandstorm, the sweat, and the almanac. */
 public class ExtrasClientTest implements FabricClientGameTest {
 	private ClientGameTestContext context;
 	private TestSingleplayerContext world;

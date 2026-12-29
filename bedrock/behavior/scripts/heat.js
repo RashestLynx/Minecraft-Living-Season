@@ -8,12 +8,14 @@ import { danger, thermometer } from "./almanac.js";
 
 /**
  * The other side of warmth.js: in August, and in a heat wave, the sun wears people out by day. Shade, water, something to
- * drink and light clothes help. Worn out, you are weak and hungry, and in a heat wave it hurts too, but it never kills.
+ * drink and light clothes help. Worn out, you are weak and hungry, and it hurts, but it never kills.
  */
 /** Seconds in the sun with nothing on, in August and in a heat wave. */
 const LASTS = [0, 480, 240];
 /** Seconds until you are fresh again in the shade, and in water. */
 const SHADE = 60, WATER = 4;
+/** Ticks between half hearts once nothing is left, in August and in a heat wave. */
+const HURTS = [80, 80, 40];
 /** It never takes the last three hearts. */
 const SPARES = 6;
 const WORN = [EquipmentSlot.Head, EquipmentSlot.Chest, EquipmentSlot.Legs, EquipmentSlot.Feet];
@@ -81,7 +83,7 @@ function sun(p, me, tick) {
     p.addEffect("weakness", 60, { amplifier: 0, showParticles: false });
     const tired = p.getComponent("minecraft:player.exhaustion");
     if (tired) tired.setCurrentValue(clamp(tired.currentValue + 0.1, tired.effectiveMin, tired.effectiveMax));
-    if (now.clock.heat() === 2 && tick % 80 === 0 && (p.getComponent("minecraft:health")?.currentValue ?? 0) > SPARES) p.applyDamage(1);
+    if (tick % HURTS[now.clock.heat()] === 0 && (p.getComponent("minecraft:health")?.currentValue ?? 0) > SPARES) p.applyDamage(1);
   }
 }
 
@@ -91,7 +93,7 @@ export function swallowed(p, item) {
   if (by && me.left < 1) me.left = Math.min(1, me.left + by);
 }
 
-/** Ten drops where the flames of warmth.js are in winter, and drawn the same way. Whoever is cold sees those instead. */
+/** Ten splashes of sweat where the flames of warmth.js are in winter, and drawn the same way. Whoever is cold sees those instead. */
 function show(p, me) {
   const on = me.left < 1 && leftOf(p) >= 1;
   if (on) {

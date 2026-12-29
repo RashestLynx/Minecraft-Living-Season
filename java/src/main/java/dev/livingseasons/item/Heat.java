@@ -24,13 +24,15 @@ import net.minecraft.world.level.Level;
 
 /**
  * The other side of {@link Warmth}: in August, and in a heat wave, the sun wears people out by day. Shade, water, something
- * to drink and light clothes help. Worn out, you are weak and hungry, and in a heat wave it hurts too, but it never kills.
+ * to drink and light clothes help. Worn out, you are weak and hungry, and it hurts, but it never kills.
  */
 public class Heat {
 	/** Seconds in the sun with nothing on, in August and in a heat wave. */
 	private static final float[] LASTS = {0, 480, 240};
 	/** Seconds until you are fresh again in the shade, and in water. */
 	private static final float SHADE = 60, WATER = 4;
+	/** Ticks between half hearts once nothing is left, in August and in a heat wave. */
+	private static final int[] HURTS = {80, 80, 40};
 	/** It never takes the last three hearts. */
 	private static final float SPARES = 6;
 	private static final EquipmentSlot[] WORN = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
@@ -88,7 +90,7 @@ public class Heat {
 		if (!sun || now > 0) return;
 		p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0, false, false, true));
 		p.causeFoodExhaustion(0.1F);
-		if (SeasonClock.current.heat() == 2 && p.tickCount % 80 == 0 && p.getHealth() > SPARES) p.hurtServer(level, level.damageSources().dryOut(), 1);
+		if (p.tickCount % HURTS[SeasonClock.current.heat()] == 0 && p.getHealth() > SPARES) p.hurtServer(level, level.damageSources().dryOut(), 1);
 	}
 
 	/** Anything you drink refreshes you, and a slice of melon half as much. */
