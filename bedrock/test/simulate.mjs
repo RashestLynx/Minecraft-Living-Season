@@ -192,7 +192,7 @@ const tell = (id, message) => system.afterEvents.scriptEventReceive.fire({ id, m
   ok(hot > 20 && Math.round(wave - hot) === 8 && cold < -5 && Almanac.fahrenheit(100) === 212, "it is warm in August, warmer in a heat wave, and freezes in January", [hot, wave, cold].map(Math.round));
   ok(/^The frost comes in \d+ days\.$/.test(Almanac.coming(in_(5), 64)) && /^The frost ends in/.test(Almanac.coming(in_(10), 64)), "the almanac counts the days to winter", Almanac.coming(in_(5), 64));
   // The drops: every bar the script can send has its picture.
-  const hud = readFileSync(join(pack, "../resource/ui/hud_screen.json"), "utf8"), pictures = new Set(JSON.parse(hud).hud_actionbar_text.controls.map((c) => /^\(\$ls_text = '(.*)'\)$/.exec(Object.values(c)[0].visible)?.[1]));
+  const hud = readFileSync(join(pack, "../resource/ui/hud_screen.json"), "utf8"), pictures = new Set(JSON.parse(hud).hud_actionbar_text.controls.map((c) => /not \(\(\$ls_text - '([\uE900-\uE905]{10} ?)'/.exec(Object.values(c)[0].visible)?.[1]));
   ok(Array.from({ length: 21 }, (_, i) => Heat.bar(i / 20)).every((b) => pictures.has(b) && pictures.has(b + " ")), "every bar of sweat drops has its picture in the game's screen");
 
   // A meadow with a desert to the east.
@@ -258,6 +258,13 @@ const tell = (id, message) => system.afterEvents.scriptEventReceive.fire({ id, m
   grid.clear(); W.forgetNear(0, 0, 40); world.gameRules.doWeatherCycle = true; dim.spawnEntity = () => {}; Engine.setSpeed(1460); for (let i = 0; i < 6000; i++) { watch(); if (i % 200 === 0 && /undefined|NaN/.test(Almanac.pages(player) + Engine.status(player))) ok(false, "the almanac always makes sense", Almanac.pages(player)); }
   Engine.setSpeed(100); for (let i = 0; i < 40; i++) { sets(4); for (let n = 0; n < 250; n++) watch(); }
   ok(["hail", "heat", "sand"].every((k) => seen.has(k)), "hail, heat waves and sandstorms come by themselves", [...seen]); Engine.setSpeed(0); world.gameRules.doWeatherCycle = false; sets(5); Engine.setStorm(false, false);
+  // A storm somebody asked for comes the way storms do.
+  {
+    world.gameRules.doWeatherCycle = true; Engine.setStorm(false, false); ok(Engine.callStorm() && !now.storm && now.clock.cover < 0.05, "a storm asked for does not start at once");
+    go(300); const half = now.clock.cover; go(290); ok(!now.storm && half > 0.3 && half < 0.7 && now.clock.cover > 0.95, "first the clouds gather", [half, now.clock.cover]); go(20); const first = now.clock.rain; go(2500); const worst = now.clock.rain; go(3300); const last = now.clock.rain;
+    ok(first > 0 && first < 0.3 && worst > 0.95 && last > 0 && last < 0.35, "it drizzles, pours and lets up again", [first, worst, last]); go(300); ok(!now.storm, "and then it is over"); ok(Engine.callStorm() && (Engine.setStorm(false, false), go(700), !now.storm), "clear skies call it off");
+    Engine.setStorm(true, false); ok(!Engine.callStorm() && now.clock.rain === 1, "while it rains it goes on"); world.gameRules.doWeatherCycle = false; Engine.setStorm(false, false); ok(!Engine.callStorm() && now.storm, "with the weather standing still it is there at once"); Engine.setStorm(false, false);
+  }
   // Firebreaks
   const Fire = await load("fire"), alight = () => [...grid].some(([k, p]) => p.type.id === "ls:wildfire" && +k.split(",")[0] > 12);
   const burnUp = (gap, block) => { grid.clear(); for (let x = 10; x < 10 + gap; x++) for (let z = -70; z < 70; z++) grid.set(`${x},${TOP},${z}`, new Perm(block, {})); W.forgetNear(8, 0, 80); now.clock.windX = 1; now.clock.windZ = 0; grid.set(`8,${TOP + 1},0`, new Perm("ls:wildfire", { "ls:age": 0 })); for (let i = 0; i < 40 && !alight(); i++) for (const [k, p] of [...grid]) if (p.type.id === "ls:wildfire") { const [x, y, z] = k.split(",").map(Number); if (x > 12 || Math.abs(z) > 60) continue; Fire.burn(new Block({ x, y, z })); } return alight(); };

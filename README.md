@@ -26,9 +26,9 @@ These links always give you the newest version.
 
 | | For | Direct download |
 |---|---|---|
-| **Living Seasons, Java** (3.2.1) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
+| **Living Seasons, Java** (3.2.2) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Living Seasons, Bedrock** (3.2.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
+| **Living Seasons, Bedrock** (3.2.2) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
 
 Living Seasons Tornado is now part of Living Seasons. If you had it, or an older Living Seasons, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -63,8 +63,9 @@ These are looked after:
 
 | Java | Bedrock | |
 |---|---|---|
-| **3.2.1** | | The [almanac](#almanac-and-thermometer) shows all of its text again: how much it rains this month and the signs of the year have a page of their own |
-| 3.2.0 | **3.2.0** | [Weather that changes the way real weather does](#storms-that-build-up). Storms gather, start as a drizzle, pour and fade. Cloudy days, cold snaps and warm spells. Harsh and mild winters, dry and rainy summers. [Tornadoes](#severe-storms-and-tornadoes) that curve, hurry and slow down |
+| **3.2.2** | **3.2.2** | Fixed on Bedrock: the drops of [summer heat](#summer-heat) and the flames of [harsh winter](#harsh-winter) show above the hunger bar again. The storm command brings one that [builds up and fades](#storms-that-build-up), like those that come by themselves |
+| 3.2.1 | | The [almanac](#almanac-and-thermometer) shows all of its text again: how much it rains this month and the signs of the year have a page of their own |
+| 3.2.0 | 3.2.0 | [Weather that changes the way real weather does](#storms-that-build-up). Storms gather, start as a drizzle, pour and fade. Cloudy days, cold snaps and warm spells. Harsh and mild winters, dry and rainy summers. [Tornadoes](#severe-storms-and-tornadoes) that curve, hurry and slow down |
 | 3.1.0 | 3.1.0 | [Crop seasons](#crop-seasons), an [almanac and a thermometer](#almanac-and-thermometer), [summer heat](#summer-heat), [something good in every season](#something-good-in-every-season), [goals](#goals), [hail, heat waves and sandstorms](#hail-heat-waves-and-sandstorms), and [lightning rods and firebreaks](#stopping-a-fire) against wildfires |
 | 3.0.0 | 3.0.0 | Only seasons and weather. Deer and reindeer moved to the [Deer Mod](https://github.com/RashestLynx/Minecraft-Deer-Mod). The ages, hired villagers, the phone, falling trees, spoiling food and storage pots are in the [Stone Age Mod](https://github.com/RashestLynx/Stone-Age-Mod). Every setting can be changed in every world. See [coming from an older version](#coming-from-an-older-version) |
 | 2.0.0 | 2.0.0 | Guns, spears, metals and the laboratory moved to [Living Weapons](https://github.com/RashestLynx/Minecraft-Living-Weapons). Heaters, fridges, furniture and cooking moved to [Living Furniture](https://github.com/RashestLynx/Minecraft-Furniture-mod). See [mods that go with it](#mods-that-go-with-it) |
@@ -206,6 +207,7 @@ Wind blows all year, in gusts, and changes direction with the weather. It carrie
 
 - **Before a storm** the clouds gather for up to three minutes, the wind turns and picks up. That is your sign to get inside.
 - **It starts as a drizzle**, gets harder, and lets up again before it stops. Some storms never get past light rain, others pour. Thunder, and the whiteout of a blizzard, come only with the worst of it.
+- **See one now:** `/seasons weather storm`, on Bedrock `/seasonweather storm`. The clouds gather for half a minute, and the storm lasts five.
 - **Cloudy days** stay dry. They are most common in November and rare in August.
 - **Cold snaps and warm spells** last a day or more, about one day in ten each. The [thermometer and the almanac](#almanac-and-thermometer) show them. A cold snap in spring or fall brings [frost](#light-frost) at night, and in a [harsh winter](#harsh-winter) you freeze faster. On warm days you stay warm longer.
 
