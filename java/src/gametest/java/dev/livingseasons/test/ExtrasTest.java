@@ -355,4 +355,47 @@ public class ExtrasTest {
 		level.setBlockAndUpdate(at.below(), was);
 		done(h);
 	}
+
+	/** The game's own bolt leaves a flame around a rod, so the README asks for a rod on stone with nothing that burns within three blocks. Then wood further off is safe. */
+	@GameTest(maxTicks = 1100)
+	public void rodsOnStoneBurnNothing(GameTestHelper h) {
+		ServerLevel level = h.getLevel();
+		BlockPos roof = open(h), rod = roof.above();
+		// The game lets fire spread only near a player.
+		ServerPlayer p = survivor(level);
+		p.setGameMode(GameType.CREATIVE);
+		p.teleportTo(roof.getX() + 0.5, roof.getY() + 8, roof.getZ() + 0.5);
+		List<BlockPos> wood = new ArrayList<>();
+		// By now the other test has taken its own rod away.
+		h.runAfterDelay(5, () -> {
+			for (BlockPos b : BlockPos.betweenClosed(roof.offset(-4, 0, -4), roof.offset(4, 0, 4))) {
+				boolean edge = Math.max(Math.abs(b.getX() - roof.getX()), Math.abs(b.getZ() - roof.getZ())) == 4;
+				level.setBlockAndUpdate(b, (edge ? Blocks.SPRUCE_PLANKS : Blocks.STONE).defaultBlockState());
+				if (edge) wood.add(b.immutable());
+			}
+			level.setBlockAndUpdate(rod, Blocks.LIGHTNING_ROD.defaultBlockState());
+			// One bolt leaves a flame about three times in four, so a dozen make sure.
+			for (int i = 0; i < 12; i++) SeasonEngine.strike(level, rod.getX() + 2, rod.getZ() + 2);
+		});
+		int[] seen = new int[3];
+		for (int t = 6; t <= 1000; t++) h.runAfterDelay(t, () -> {
+			for (BlockPos b : BlockPos.betweenClosed(rod.offset(-5, -1, -5), rod.offset(5, 5, 5))) {
+				if (!level.getBlockState(b).is(net.minecraft.tags.BlockTags.FIRE)) continue;
+				if (Math.max(Math.abs(b.getX() - rod.getX()), Math.abs(b.getZ() - rod.getZ())) <= 1) seen[0]++;
+				else seen[1]++;
+			}
+			if (level.getBlockState(rod).getValue(LightningRodBlock.POWERED)) seen[2]++;
+		});
+		h.runAfterDelay(1001, () -> {
+			long left = wood.stream().filter(b -> level.getBlockState(b).is(Blocks.SPRUCE_PLANKS)).count();
+			check(seen[0] > 0, "the game's own bolt leaves a flame beside the rod", seen[0]);
+			check(seen[1] == 0, "on stone it goes no further", seen[1]);
+			check(left == wood.size(), "wood four blocks away does not burn", left + " of " + wood.size());
+			check(seen[2] > 0, "the rod gives its signal", seen[2]);
+			check(has(p, "lightning_rod"), "and the goal is reached", "");
+			for (BlockPos b : BlockPos.betweenClosed(roof.offset(-5, 0, -5), roof.offset(5, 6, 5))) level.setBlockAndUpdate(b, Blocks.AIR.defaultBlockState());
+			level.getServer().getPlayerList().remove(p);
+			done(h);
+		});
+	}
 }

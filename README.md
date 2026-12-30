@@ -226,7 +226,9 @@ damp in between, highest in August, and fades out in September.
 
 #### Stopping a fire
 
-- **Lightning rods** draw dry lightning within 64 blocks, and what a rod catches starts no fire. The rod has to stand under the open sky.
+- **Lightning rods** draw dry lightning within 64 blocks, and what a rod catches starts no wildfire. The rod has to stand under the open sky.
+  Minecraft's own lightning still leaves a few flames around the rod, in both editions. So put it on stone or something else that does not burn, with
+  nothing that burns within three blocks: a rod right on a wooden roof can set the roof on fire.
 - **Firebreaks:** fire needs grass to run through. A dirt path, dug with a shovel, stops it even when it is one block wide. Over any other gap the wind
   can carry embers if it is only one block wide, so make it two.
 
