@@ -7,6 +7,7 @@ world before you go back to one.
 
 | Version | Download |
 |---|---|
+| 3.1.0 | [living-seasons-java.jar](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/4ff04c353d58c331f86ed4b7f7d235a34323ea49/download/living-seasons-java.jar) |
 | 3.0.0 | [living-seasons-java.jar](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/0fbab12587f15607a0ddb7222398c6836c3aee76/download/living-seasons-java.jar) |
 | 2.0.0, the last one with the ages, deer, villagers and spoiling food in it | [living-seasons-java.jar](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/0623451c2cbad3fcbb8b1bfec08268f3e692b795/download/living-seasons-java.jar) |
 | 1.19.0, the last one with weapons and furniture in it | [living-seasons-java.jar](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/4934034e3e5663126ffb20cb895baf0c5d8635b2/download/living-seasons-java.jar) |
@@ -34,6 +35,7 @@ world before you go back to one.
 
 | Version | Download |
 |---|---|
+| 3.1.0 | [living-seasons-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/4ff04c353d58c331f86ed4b7f7d235a34323ea49/download/living-seasons-bedrock.mcaddon) |
 | 3.0.0 | [living-seasons-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/0fbab12587f15607a0ddb7222398c6836c3aee76/download/living-seasons-bedrock.mcaddon) |
 | 2.0.0, the last one with the ages, deer, villagers and spoiling food in it | [living-seasons-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/0623451c2cbad3fcbb8b1bfec08268f3e692b795/download/living-seasons-bedrock.mcaddon) |
 | 1.22.1, the last one with weapons and furniture in it | [living-seasons-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/4934034e3e5663126ffb20cb895baf0c5d8635b2/download/living-seasons-bedrock.mcaddon) |

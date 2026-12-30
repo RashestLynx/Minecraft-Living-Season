@@ -24,21 +24,21 @@ const midday = (time) => Math.cos(((time - 8000) / 24000) * 2 * Math.PI);
 export function outside(clock, y, snowy, time, rain) {
   const at = clock.local(y) * 2, i = Math.min(7, Math.floor(at));
   // Warmest early in the afternoon, coldest before dawn.
-  const t = YEAR[i] + (YEAR[i + 1] - YEAR[i]) * (at - i) + 4 * midday(time) - (rain ? 3 : 0) + (clock.heatWave ? 8 : 0);
-  if (clock.freezing(y)) return Math.min(-1, t) - (clock.blizzard && rain ? 8 : 0);
+  const t = YEAR[i] + (YEAR[i + 1] - YEAR[i]) * (at - i) + 4 * midday(time) - 3 * rain + clock.chill + (clock.heatWave ? 8 : 0);
+  if (clock.freezing(y)) return Math.min(-1, t) - (clock.blizzard ? 8 * rain : 0);
   if (snowy) return Math.min(-2, t - 14);
   return clock.rime > 0.2 ? Math.min(0, t) : Math.max(1, t);
 }
 
 /** Where there are no seasons: deserts burn by day and are cold at night, jungles hardly change. */
-export const seasonless = (clock, dry, time) => (dry ? 28 + 12 * midday(time) : 27 + 3 * midday(time)) + (clock.heatWave ? 5 : 0);
+export const seasonless = (clock, dry, time) => (dry ? 28 + 12 * midday(time) : 27 + 3 * midday(time)) + 0.5 * clock.chill + (clock.heatWave ? 5 : 0);
 
 export const fahrenheit = (c) => Math.round(c * 1.8 + 32);
 
 /** In °C, where somebody stands. Walls keep out some of the cold and some of the heat, and a fire warms. */
 export function temperature(p) {
   const head = p.getHeadLocation(), x = Math.floor(head.x), y = Math.floor(head.y), z = Math.floor(head.z), climate = W.climate(x, y, z), time = world.getTimeOfDay();
-  let t = climate & 3 ? outside(now.clock, y, (climate & 2) > 0, time, now.storm) : seasonless(now.clock, (climate & W.SANDY) > 0, time);
+  let t = climate & 3 ? outside(now.clock, y, (climate & 2) > 0, time, now.clock.rain) : seasonless(now.clock, (climate & W.SANDY) > 0, time);
   if (underRoof(p)) t += (12 - t) * 0.25;
   return byFire(p) ? t + 14 : t;
 }

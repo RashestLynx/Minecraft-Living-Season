@@ -1,4 +1,4 @@
-import { now, MONTHS } from "./clock.js";
+import { now, MONTHS, clamp } from "./clock.js";
 import { config } from "./config.js";
 import * as W from "./world.js";
 import { later } from "./later.js";
@@ -49,6 +49,8 @@ export function drain(p) {
   if (p.isInWater) by *= 5;
   if (!now.day) by *= 1.5;
   if (now.storm) by *= 1.3;
+  // A cold snap bites, a mild day is kind.
+  by *= clamp(1 - 0.05 * now.clock.chill, 0.7, 1.6);
   return by;
 }
 export const hunger = () => HUNGRY[harsh()];

@@ -25,9 +25,9 @@ These links always give you the newest version.
 
 | | For | Direct download |
 |---|---|---|
-| **Living Seasons, Java** (3.1.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
+| **Living Seasons, Java** (3.2.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Living Seasons, Bedrock** (3.1.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
+| **Living Seasons, Bedrock** (3.2.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
 
 Living Seasons Tornado is now part of Living Seasons. If you had it, or an older Living Seasons, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -62,7 +62,8 @@ These are looked after:
 
 | Java | Bedrock | |
 |---|---|---|
-| **3.1.0** | **3.1.0** | [Crop seasons](#crop-seasons), an [almanac and a thermometer](#almanac-and-thermometer), [summer heat](#summer-heat), [something good in every season](#something-good-in-every-season), [goals](#goals), [hail, heat waves and sandstorms](#hail-heat-waves-and-sandstorms), and [lightning rods and firebreaks](#stopping-a-fire) against wildfires |
+| **3.2.0** | **3.2.0** | [Weather that changes the way real weather does](#storms-that-build-up). Storms gather, start as a drizzle, pour and fade. Cloudy days, cold snaps and warm spells. Harsh and mild winters, dry and rainy summers. [Tornadoes](#severe-storms-and-tornadoes) that curve, hurry and slow down |
+| 3.1.0 | 3.1.0 | [Crop seasons](#crop-seasons), an [almanac and a thermometer](#almanac-and-thermometer), [summer heat](#summer-heat), [something good in every season](#something-good-in-every-season), [goals](#goals), [hail, heat waves and sandstorms](#hail-heat-waves-and-sandstorms), and [lightning rods and firebreaks](#stopping-a-fire) against wildfires |
 | 3.0.0 | 3.0.0 | Only seasons and weather. Deer and reindeer moved to the [Deer Mod](https://github.com/RashestLynx/Minecraft-Deer-Mod). The ages, hired villagers, the phone, falling trees, spoiling food and storage pots are in the [Stone Age Mod](https://github.com/RashestLynx/Stone-Age-Mod). Every setting can be changed in every world. See [coming from an older version](#coming-from-an-older-version) |
 | 2.0.0 | 2.0.0 | Guns, spears, metals and the laboratory moved to [Living Weapons](https://github.com/RashestLynx/Minecraft-Living-Weapons). Heaters, fridges, furniture and cooking moved to [Living Furniture](https://github.com/RashestLynx/Minecraft-Furniture-mod). See [mods that go with it](#mods-that-go-with-it) |
 | | 1.22.1 | When you look at a tall machine, the outline goes around all of it, not only the lower half: Gunsmith Table, Arc Furnace, Chemistry Lab, Air Separator, Centrifuge, Gas Well and Nuclear Reactor |
@@ -96,7 +97,7 @@ These are looked after:
 | **[Land](#grass)** | [Grass](#grass) dies in fall and returns in spring, [frost](#frost) in winter, [glaciers](#glaciers) in the mountains, burned forests that grow back |
 | **[Dunes](#dunes)** | Sand that the wind heaps up in the desert and moves along, over houses too |
 | **[Danger](#avalanches)** | [Avalanches](#avalanches), breaking [roofs](#how-to-keep-your-roof), thin ice, blizzards, wildfires |
-| **[Weather](#weather-and-wind)** | Weather that suits each month, wind you can see, [foggy mornings](#foggy-mornings), [severe storms, tornadoes and waterspouts](#severe-storms-and-tornadoes), [hail, heat waves and sandstorms](#hail-heat-waves-and-sandstorms) |
+| **[Weather](#weather-and-wind)** | Weather that suits each month, [storms that build up](#storms-that-build-up), cold snaps, years that differ, wind you can see, [foggy mornings](#foggy-mornings), [severe storms, tornadoes and waterspouts](#severe-storms-and-tornadoes), [hail, heat waves and sandstorms](#hail-heat-waves-and-sandstorms) |
 | **[Winter](#winter)** | No farming, snow that kills crops, and a [harsh winter](#harsh-winter) with cold, firewood and scarce animals |
 | **[Staying warm](#staying-warm)** | A warmth bar, 24 pieces of [warm armor](#warm-armor), torches that light your way in your hand |
 | **[Summer heat](#summer-heat)** | August wears you out in the sun. Shade, water, drinks and light clothes help |
@@ -178,7 +179,7 @@ down, takes more with it, and buries what is at the bottom. Trees hold the snow 
 
 ## Weather and wind
 
-The year has twelve stages, one for each month, and each has its own weather. Every spell of it is random, rolled from what suits the month.
+The year has twelve stages, one for each month, and each has its own weather. Every spell of it is random, rolled from what suits the month. The last column is how much of an ordinary month is wet.
 
 | Stage | Month | Weather | Wet |
 |---|---|---|---|
@@ -196,6 +197,18 @@ The year has twelve stages, one for each month, and each has its own weather. Ev
 | **Late Winter** | February | Fewer storms, but a late blizzard is possible | 20% |
 
 Wind blows all year, in gusts, and changes direction with the weather. It carries leaves, snow and fire.
+
+### Storms that build up
+
+![Clouds gather, it drizzles, and then it pours](docs/storm.jpg)
+
+- **Before a storm** the clouds gather for up to three minutes, the wind turns and picks up. That is your sign to get inside.
+- **It starts as a drizzle**, gets harder, and lets up again before it stops. Some storms never get past light rain, others pour. Thunder, and the whiteout of a blizzard, come only with the worst of it.
+- **Cloudy days** stay dry. They are most common in November and rare in August.
+- **Cold snaps and warm spells** last a day or more, about one day in ten each. The [thermometer and the almanac](#almanac-and-thermometer) show them. A cold snap in spring or fall brings [frost](#light-frost) at night, and in a [harsh winter](#harsh-winter) you freeze faster. On warm days you stay warm longer.
+
+**No two years are alike.** One winter in four is harsh: colder, with more snow and more blizzards. One in four is mild. One summer in four is hot and
+dry, and one is cool with twice the rain in June and July. August stays dry every year. The [almanac](#almanac-and-thermometer) tells you the signs a season ahead.
 
 The fog of a blizzard stays outside: the air in a room is clear, and the whiteout starts beyond the walls.
 
@@ -221,7 +234,7 @@ damp in between, highest in August, and fades out in September.
 
 - **Hail** comes with three in ten thunderstorms from April to August. It beats down crops, and it hurts anybody outside without a helmet, but
   never takes the last two hearts. Any roof keeps it off, glass too.
-- **Heat waves** are three in ten of the dry spells in July and August. It is 8 °C hotter, the [sun](#summer-heat) wears you out twice as fast, and dry lightning strikes twice as often.
+- **Heat waves** are three in ten of the dry spells in July and August, more in a dry summer and fewer in a rainy one. It is 8 °C hotter, the [sun](#summer-heat) wears you out twice as fast, and dry lightning strikes twice as often.
 - **Sandstorms** rise now and then in deserts and badlands, for about four minutes. You see no further than a few blocks, and the [dunes](#dunes) grow ten times faster.
 
 ### Light frost
@@ -262,7 +275,7 @@ snows. Turn them off with **Footprints** in the settings.
 Half of all thunderstorms are **severe**: strong wind and lightning all around. In winter it is too cold for them.
 
 Four in ten severe storms bring a **tornado**.
-It forms far away, at least 140 blocks from everybody, and drifts past at a distance, so look for it on the horizon. Go up
+It forms far away, at least 140 blocks from everybody, and winds past at a distance, now faster and now slower, so you never quite know where it goes next. Look for it on the horizon. Go up
 to it and it throws you, along with animals, monsters and items out in the open, and tears leaves off the trees. A roof is
 shelter, and it never breaks buildings.
 
