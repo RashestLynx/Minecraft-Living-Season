@@ -26,9 +26,9 @@ These links always give you the newest version.
 
 | | For | Direct download |
 |---|---|---|
-| **Living Seasons, Java** (3.2.2) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
+| **Living Seasons, Java** (3.3.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Living Seasons, Bedrock** (3.2.2) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
+| **Living Seasons, Bedrock** (3.3.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
 
 Living Seasons Tornado is now part of Living Seasons. If you had it, or an older Living Seasons, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -63,7 +63,8 @@ These are looked after:
 
 | Java | Bedrock | |
 |---|---|---|
-| **3.2.2** | **3.2.2** | Fixed on Bedrock: the drops of [summer heat](#summer-heat) and the flames of [harsh winter](#harsh-winter) show above the hunger bar again. The storm command brings one that [builds up and fades](#storms-that-build-up), like those that come by themselves |
+| **3.3.0** | **3.3.0** | [Dust devils and tumbleweeds](#dust-devils-and-tumbleweeds) in dry country: little whirlwinds over sun-baked ground, and dry bushes that roll with the wind and pile up at your fence |
+| 3.2.2 | 3.2.2 | Fixed on Bedrock: the drops of [summer heat](#summer-heat) and the flames of [harsh winter](#harsh-winter) show above the hunger bar again. The storm command brings one that [builds up and fades](#storms-that-build-up), like those that come by themselves |
 | 3.2.1 | | The [almanac](#almanac-and-thermometer) shows all of its text again: how much it rains this month and the signs of the year have a page of their own |
 | 3.2.0 | 3.2.0 | [Weather that changes the way real weather does](#storms-that-build-up). Storms gather, start as a drizzle, pour and fade. Cloudy days, cold snaps and warm spells. Harsh and mild winters, dry and rainy summers. [Tornadoes](#severe-storms-and-tornadoes) that curve, hurry and slow down |
 | 3.1.0 | 3.1.0 | [Crop seasons](#crop-seasons), an [almanac and a thermometer](#almanac-and-thermometer), [summer heat](#summer-heat), [something good in every season](#something-good-in-every-season), [goals](#goals), [hail, heat waves and sandstorms](#hail-heat-waves-and-sandstorms), and [lightning rods and firebreaks](#stopping-a-fire) against wildfires |
@@ -99,6 +100,7 @@ These are looked after:
 | **[Seasons](#what-happens-in-a-year)** | A 12-month calendar. Leaves turn, fall, pile up and grow back. Snow stacks, drifts and slides. Lakes freeze. Meltwater floods, ponds dry up |
 | **[Land](#grass)** | [Grass](#grass) dies in fall and returns in spring, [frost](#frost) in winter, [glaciers](#glaciers) in the mountains, burned forests that grow back |
 | **[Dunes](#dunes)** | Sand that the wind heaps up in the desert and moves along, over houses too |
+| **[Dust devils and tumbleweeds](#dust-devils-and-tumbleweeds)** | Little whirlwinds on hot days, and dry bushes that roll with the wind |
 | **[Danger](#avalanches)** | [Avalanches](#avalanches), breaking [roofs](#how-to-keep-your-roof), thin ice, blizzards, wildfires |
 | **[Weather](#weather-and-wind)** | Weather that suits each month, [storms that build up](#storms-that-build-up), cold snaps, years that differ, wind you can see, [foggy mornings](#foggy-mornings), [severe storms, tornadoes and waterspouts](#severe-storms-and-tornadoes), [hail, heat waves and sandstorms](#hail-heat-waves-and-sandstorms) |
 | **[Winter](#winter)** | No farming, snow that kills crops, and a [harsh winter](#harsh-winter) with cold, firewood and scarce animals |
@@ -244,6 +246,25 @@ damp in between, highest in August, and fades out in September.
   never takes the last two hearts. Any roof keeps it off, glass too.
 - **Heat waves** are three in ten of the dry spells in July and August, more in a dry summer and fewer in a rainy one. It is 8 °C hotter, the [sun](#summer-heat) wears you out twice as fast, and dry lightning strikes twice as often.
 - **Sandstorms** rise now and then in deserts and badlands, for about four minutes. You see no further than a few blocks, and the [dunes](#dunes) grow ten times faster.
+
+### Dust devils and tumbleweeds
+
+![A dust devil that has picked up a tumbleweed, and tumbleweeds at a fence](docs/dust-devils.jpg)
+
+**Dust devils** are little whirlwinds, 8 to 30 blocks high. They hang from no cloud and harm nothing.
+
+- They need the sun to bake the ground, so they come on clear days from the middle of the morning until late afternoon, most of them early in the
+  afternoon and in summer. In winter there are hardly any. The tallest come in heat waves.
+- They form over bare, flat ground: sand, badlands clay, dirt and dry fields, now and then in savannas and the dry grass of August.
+- Each lasts up to a minute or so and wanders along with the wind. Strong wind, clouds, rain, a sandstorm, water or a wall ends it.
+- They whirl up dropped items and tumbleweeds, in the color of the ground they stand on. With an elytra you can circle up in one.
+
+**Tumbleweeds** are dry bushes that broke off their roots.
+
+- They roll through deserts, badlands and savannas, and over the plains from August to December. Most are loose in fall, hardly any in late spring, when the bushes are green.
+- Only the wind moves them: they hop, climb a step, and lie still when it calms down or rains. In a sandstorm they race.
+- A fence or a wall stops them, and there they pile up. Hit one and it falls apart, sometimes into a stick or two.
+- They burn like straw, and in a [drought](#stopping-a-fire) a burning one can set dry grass on fire.
 
 ### Light frost
 
@@ -558,6 +579,8 @@ Every world keeps its own settings, and a new one starts with everything on.
 | Seasonal gifts | On | [Something good in every season](#something-good-in-every-season) |
 | Sandstorms | On | [Sand in the air](#hail-heat-waves-and-sandstorms) in deserts and badlands |
 | Hail | On | Three in ten [thunderstorms](#hail-heat-waves-and-sandstorms) from April to August |
+| Dust devils | On | [Little whirlwinds](#dust-devils-and-tumbleweeds) over bare ground on hot days |
+| Tumbleweeds | On | [Dry bushes](#dust-devils-and-tumbleweeds) that roll with the wind |
 
 **How far the seasons reach (Java):** as far as you can see. Land in the distance gets its snow, ice and bare trees a piece at
 a time, starting with what is ahead of you, so give it a moment in a new place. The slider goes from 4 to 32 chunks. To see that far, set
@@ -597,7 +620,7 @@ Everything except `/seasons` needs cheats or operator rights. The percent is how
 | `/seasons skip <days>` | Move ahead this many Minecraft days |
 | `/seasons yearlength <days>` | Minecraft days in a year |
 | `/seasons speed <number>` | Speed everything up, weather included. 0 pauses the seasons |
-| `/seasons weather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow\|hail\|heatwave\|sandstorm>` | Change the weather. Snow falls in winter, March and November, and heat waves come in July and August |
+| `/seasons weather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow\|hail\|heatwave\|sandstorm\|dustdevil\|tumbleweeds>` | Change the weather. Snow falls in winter, March and November, and heat waves come in July and August |
 | `/seasons weather tornado <1 to 5>` | A tornado of that category |
 | `/seasons winter <off\|easy\|normal\|hard>` | How harsh winter is |
 | `/seasons wind <east\|south\|west\|north>` | Where the wind blows. A number of degrees works too |
@@ -623,7 +646,7 @@ weather. The rest are shortcuts for operators.
 | `/harshwinter <off\|easy\|normal\|hard>` | How harsh winter is |
 | `/seasonview <chunks>` | How far away the land looks like the season, up to 64 |
 | `/seasondistance <chunks>` | How far snowfall, wind and melting reach around each player, up to 12 |
-| `/seasonweather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow\|hail\|heatwave\|sandstorm>` | Change the weather. Snow falls in winter, March and November, and heat waves come in July and August |
+| `/seasonweather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow\|hail\|heatwave\|sandstorm\|dustdevil\|tumbleweeds>` | Change the weather. Snow falls in winter, March and November, and heat waves come in July and August |
 | `/seasonweather tornado <1 to 5>` | A tornado of that category |
 | `/seasonwind <east\|south\|west\|north>` | Where the wind blows |
 | `/avalanche` | Set off the slope you stand on |

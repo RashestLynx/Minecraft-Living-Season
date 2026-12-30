@@ -260,7 +260,10 @@ const tell = (id, message) => system.afterEvents.scriptEventReceive.fire({ id, m
   ok(["hail", "heat", "sand"].every((k) => seen.has(k)), "hail, heat waves and sandstorms come by themselves", [...seen]); Engine.setSpeed(0); world.gameRules.doWeatherCycle = false; sets(5); Engine.setStorm(false, false);
   // A storm somebody asked for comes the way storms do.
   {
-    world.gameRules.doWeatherCycle = true; Engine.setStorm(false, false); ok(Engine.callStorm() && !now.storm && now.clock.cover < 0.05, "a storm asked for does not start at once");
+    world.gameRules.doWeatherCycle = true; 
+    // Some days are cloudy anyway. This needs one that is not.
+    for (let i = 0; i < 50; i++) { Engine.setStorm(false, false); Engine.callStorm(); if (now.clock.cover < 0.05) break; time += 24000; }
+    Engine.setStorm(false, false); ok(Engine.callStorm() && !now.storm && now.clock.cover < 0.05, "a storm asked for does not start at once");
     go(300); const half = now.clock.cover; go(290); ok(!now.storm && half > 0.3 && half < 0.7 && now.clock.cover > 0.95, "first the clouds gather", [half, now.clock.cover]); go(20); const first = now.clock.rain; go(2500); const worst = now.clock.rain; go(3300); const last = now.clock.rain;
     ok(first > 0 && first < 0.3 && worst > 0.95 && last > 0 && last < 0.35, "it drizzles, pours and lets up again", [first, worst, last]); go(300); ok(!now.storm, "and then it is over"); ok(Engine.callStorm() && (Engine.setStorm(false, false), go(700), !now.storm), "clear skies call it off");
     Engine.setStorm(true, false); ok(!Engine.callStorm() && now.clock.rain === 1, "while it rains it goes on"); world.gameRules.doWeatherCycle = false; Engine.setStorm(false, false); ok(!Engine.callStorm() && now.storm, "with the weather standing still it is there at once"); Engine.setStorm(false, false);
@@ -272,8 +275,31 @@ const tell = (id, message) => system.afterEvents.scriptEventReceive.fire({ id, m
   ok(burnUp(1, "minecraft:gravel"), "embers fly over a gap of one block"); ok(![1, 2, 3].some(() => burnUp(1, "minecraft:grass_path")), "but a path one block wide stops a fire");
   // Sandstorm
   now.clock = in_(5, { sandstorm: true }); player.location = { x: 260.5, y: TOP + 1, z: 0.5 }; shown.clear(); const Ambience = await load("ambience"); for (let i = 0; i < 40; i++) { system.currentTick++; Ambience.tickAmbience(); Goals.tick(); } ok(shown.has("ls:sandstorm") && shown.has("fog @s push ls:sandstorm ls_weather") && goals().includes("sandstorm"), "a sandstorm fills the desert"); player.location = { x: 0.5, y: TOP + 1, z: 0.5 }; for (let i = 0; i < 50; i++) { if (i === 10) shown.clear(); system.currentTick++; Ambience.tickAmbience(); } ok(!shown.has("ls:sandstorm"), "and only the desert");
+  // Dust devils and tumbleweeds, where and when the real ones are
+  {
+    const Dry = await load("drywinds"), devil = (y, t, w, extra) => Weather.dustDevils(in_(y, extra), t, w, extra?.rain ?? 0), noon = devil(5, 7000, 0.3);
+    ok(noon > 0.9 && !devil(5, 2000, 0.3) && !devil(5, 11500, 0.3) && !devil(5, 18000, 0.3), "dust devils come early on a summer afternoon", noon);
+    ok(!devil(5, 7000, 0.7) && !devil(5, 7000, 0.3, { rain: 0.3 }) && !devil(5, 7000, 0.3, { sandstorm: true }) && !devil(5, 7000, 0.3, { cover: 0.5 }) && devil(10, 7000, 0.3) < 0.1, "but not in wind, rain, a sandstorm, clouds or winter");
+    ok(Weather.tumbleweeds(in_(8), 0.6, 0) > 5 * Weather.tumbleweeds(in_(2), 0.6, 0) && !Weather.tumbleweeds(in_(8), 0.3, 0) && !Weather.tumbleweeds(in_(8), 0.6, 1), "tumbleweeds are loose in fall, in the wind, when it is dry");
+    // Sand all around, and a fence to the east. A ball that is as light as a tumbleweed.
+    grid.clear(); const sand = new Perm("minecraft:sand", {}), fence = new Perm("minecraft:oak_fence", {}), gx = 400;
+    for (let x = gx - 20; x < gx + 40; x++) for (let z = -20; z < 20; z++) grid.set(`${x},${TOP},${z}`, sand); W.forgetNear(gx + 10, 0, 40);
+    ok(Dry.hotbed(gx, 0) === 1, "bare sand is right for a dust devil"); grid.set(`${gx + 4},${TOP},4`, new Perm("minecraft:water", {})); W.forgetNear(gx, 0, 8); ok(Dry.hotbed(gx, 0) === 0, "a shore is not"); grid.set(`${gx + 4},${TOP},4`, sand); W.forgetNear(gx, 0, 8);
+    for (let z = -19; z < 19; z++) grid.set(`${gx + 12},${TOP + 1},${z}`, fence); W.forgetNear(gx + 12, 0, 20);
+    const balls = [], floor = TOP + 1, was = [dim.spawnEntity, dim.getEntities];
+    dim.spawnEntity = (typeId, at) => { const b = { id: "w" + ++serial, typeId, isValid: true, location: { ...at }, v: { x: 0, y: 0, z: 0 }, props: {}, isInWater: false, get isOnGround() { return this.location.y <= TOP + 1; }, getComponent: () => undefined, getVelocity() { return { ...this.v }; }, applyImpulse(i) { for (const k in i) this.v[k] += i[k]; }, setRotation(r) { this.turn = r; }, setProperty(k, v) { const [lo, hi] = entityProps[typeId][k].range; if (!(v >= lo && v <= hi)) throw new Error(k + " " + v); this.props[k] = v; }, remove() { this.isValid = false; } }; balls.push(b); return b; };
+    dim.getEntities = ({ type, location: l, maxDistance: d = 1e9 }) => balls.filter((b) => b.isValid && b.typeId === type && (!l || Math.hypot(b.location.x - l.x, b.location.y - l.y, b.location.z - l.z) <= d));
+    const fall = () => { for (const b of balls) { b.v.y -= 0.04; const nx = b.location.x + b.v.x; if (nx > gx + 11.4 && b.location.y < floor + 1.5) b.v.x = 0; else b.location.x = nx; b.location.z += b.v.z; b.location.y += b.v.y; if (b.location.y <= floor) { b.location.y = floor; b.v.y = 0; b.v.x *= 0.6; b.v.z *= 0.6; } } };
+    const run = (n) => { for (let i = 0; i < n; i++) { system.currentTick++; now.clock = in_(8, { sandstorm: true }); now.clock.windX = 1; now.clock.windZ = 0; Dry.tick(); fall(); } };
+    player.location = { x: gx, y: floor, z: 0.5 }; now.storm = false; const one = Dry.release(gx - 10, floor, 0.5); run(60); const far = one.location.x - gx + 10; ok(far > 4 && far < 25 && Math.abs(one.turn.y + 90) < 1, "the wind rolls a tumbleweed along", [far, one.turn]);
+    for (let i = 0; i < 3; i++) Dry.release(gx - 8, floor, i - 1); run(300); const there = balls.filter((b) => b.isValid && b.location.x > gx + 8 && b.location.x < gx + 12).length; ok(there >= 3 && !balls.some((b) => b.location.x > gx + 12), "until a fence stops it, where they gather", balls.map((b) => [b.isValid, ...Object.values(b.location).map(Math.round)].join(" ")));
+    dropped = []; world.afterEvents.entityHitEntity.fire({ damagingEntity: player, hitEntity: one }); ok(!one.isValid, "it falls apart when hit"); const old = dim.spawnEntity("ls:tumbleweed", one.location); world.afterEvents.entityLoad.fire({ entity: old }); ok(!old.isValid, "one left over from another day is gone"); for (const b of balls) b.isValid = false;
+    shown.clear(); const d = Dry.spin(gx, 0, true), weed = Dry.release(gx + 1, floor, 0.5); let top = 0; for (let i = 0; i < 200; i++) { system.currentTick++; now.clock = in_(5); now.clock.windX = 1; now.clock.windZ = 0; Dry.tick(); fall(); top = Math.max(top, weed.location.y - floor); }
+    ok(shown.has("ls:devil_dust") && shown.has("ls:devil_skirt"), "a dust devil shows"); ok(top > 1 && top < 6, "and whirls a tumbleweed up", top); ok(Dry.lift({ x: d.x, y: d.y + 5, z: d.z }) > 0.5 && !Dry.lift({ x: d.x + 9, y: d.y + 5, z: d.z }), "it carries a glider");
+    d.life = d.age + 2; for (let i = 0; i < 3; i++) Dry.tick(); ok(!Dry.spinning().includes(d), "and is gone after a while"); for (const b of balls) b.isValid = false; [dim.spawnEntity, dim.getEntities] = was;
+  }
   // Every particle and fog the scripts name is there.
   const names_ = new Set([...readdirSync(join(pack, "../resource/particles")).map((f) => JSON.parse(readFileSync(join(pack, "../resource/particles", f))).particle_effect.description.identifier), ...readdirSync(join(pack, "../resource/fogs")).map((f) => JSON.parse(readFileSync(join(pack, "../resource/fogs", f)))["minecraft:fog_settings"].description.identifier)]);
-  ok(["rainbow", "aurora", "firefly", "hail", "sandstorm", "dust_sky", "sandstorm_room_5", "sandstorm_room_10", "sandstorm_room_16", "sandstorm_room_24"].every((n) => names_.has("ls:" + n)), "every new particle and fog is in the pack");
+  ok(["rainbow", "aurora", "firefly", "hail", "devil_dust", "devil_skirt", "straw", "sandstorm", "dust_sky", "sandstorm_room_5", "sandstorm_room_10", "sandstorm_room_16", "sandstorm_room_24"].every((n) => names_.has("ls:" + n)), "every new particle and fog is in the pack");
 }
 ok(!warned, "no warnings"); console.log(failed ? `${failed} FAILED` : "all ok"); process.exit(failed ? 1 : 0);

@@ -24,6 +24,7 @@ import * as Survive from "./survive.js";
 import * as HotAir from "./hotair.js";
 import * as Smoke from "./smoke.js";
 import * as Leftovers from "./leftovers.js";
+import * as DryWinds from "./drywinds.js";
 
 const overworld = (d) => d.id === "minecraft:overworld";
 
@@ -54,6 +55,7 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(HotAir.tick);
   every(Heat.tick);
   every(Hail.tick);
+  every(DryWinds.tick);
   every(Gifts.tick);
   every(Goals.tick);
   every(Almanac.tick);
@@ -106,7 +108,12 @@ world.beforeEvents.playerInteractWithEntity.subscribe((e) => {
   if (Survive.refuses(e.player, e.target, e.itemStack)) e.cancel = true;
 });
 world.afterEvents.entityContainerOpened?.subscribe((e) => Leftovers.opened(e.entity));
-world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Leftovers.loaded(entity));
+world.afterEvents.entityLoad.subscribe(({ entity }) => {
+  if (entity.isValid) Leftovers.loaded(entity);
+  if (entity.isValid) DryWinds.loaded(entity);
+});
+world.afterEvents.entityHitEntity.subscribe(({ damagingEntity, hitEntity }) => DryWinds.hit(hitEntity, damagingEntity));
+world.afterEvents.projectileHitEntity.subscribe((e) => DryWinds.hit(e.getEntityHit()?.entity, e.source));
 
 /** Nothing takes root in frozen ground. */
 world.beforeEvents.playerInteractWithBlock.subscribe((e) => {

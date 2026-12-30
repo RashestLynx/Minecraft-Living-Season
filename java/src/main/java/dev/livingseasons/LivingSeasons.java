@@ -63,6 +63,9 @@ public class LivingSeasons implements ModInitializer {
 	public static final SimpleParticleType FUNNEL = FabricParticleTypes.simple(true);
 	public static final SimpleParticleType DEBRIS = FabricParticleTypes.simple(true);
 
+	/** Dust, or now and then a bit of straw, whirled up by a dust devil. Which one, how high and where is passed where others have a speed. */
+	public static final SimpleParticleType DEVIL_DUST = FabricParticleTypes.simple(true);
+
 	/** Bone meal, and the fertilizer of Living Weapons. */
 	private static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> FEEDS_PLANTS = net.minecraft.tags.TagKey.create(Registries.ITEM, id("feeds_plants"));
 
@@ -74,6 +77,7 @@ public class LivingSeasons implements ModInitializer {
 	public void onInitialize() {
 		SeasonConfig.load();
 		ModBlocks.init();
+		dev.livingseasons.entity.ModEntities.init();
 		dev.livingseasons.item.WarmArmor.init();
 		dev.livingseasons.item.Warmth.init();
 		dev.livingseasons.item.Heat.init();
@@ -103,6 +107,7 @@ public class LivingSeasons implements ModInitializer {
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("aurora"), AURORA);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("funnel"), FUNNEL);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("debris"), DEBRIS);
+		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("devil_dust"), DEVIL_DUST);
 		PayloadTypeRegistry.playS2C().register(TornadoPayload.TYPE, TornadoPayload.CODEC);
 		PayloadTypeRegistry.playS2C().register(SeasonPayload.TYPE, SeasonPayload.CODEC);
 

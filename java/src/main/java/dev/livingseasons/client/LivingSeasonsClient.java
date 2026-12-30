@@ -4,6 +4,7 @@ import dev.livingseasons.LivingSeasons;
 import dev.livingseasons.block.ModBlocks;
 import dev.livingseasons.core.SeasonClock;
 import dev.livingseasons.core.Tornado;
+import dev.livingseasons.entity.ModEntities;
 import dev.livingseasons.net.SeasonPayload;
 import dev.livingseasons.net.TornadoPayload;
 import net.fabricmc.api.ClientModInitializer;
@@ -11,11 +12,14 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.PauseScreen;
+import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 
@@ -48,6 +52,10 @@ public class LivingSeasonsClient implements ClientModInitializer {
 
 		particles.register(LivingSeasons.FUNNEL, Funnel.Ring::provider);
 		particles.register(LivingSeasons.DEBRIS, Funnel.Debris::provider);
+		particles.register(LivingSeasons.DEVIL_DUST, DevilDust::provider);
+		EntityModelLayerRegistry.registerModelLayer(TumbleweedRenderer.LAYER, TumbleweedRenderer::ball);
+		EntityRendererRegistry.register(ModEntities.TUMBLEWEED, TumbleweedRenderer::new);
+		EntityRendererRegistry.register(ModEntities.DUST_DEVIL, NoopRenderer::new);
 
 		ClientPlayNetworking.registerGlobalReceiver(TornadoPayload.TYPE, (payload, context) -> {
 			if (!Minecraft.getInstance().hasSingleplayerServer()) Tornado.current = payload.tornado();
@@ -76,6 +84,7 @@ public class LivingSeasonsClient implements ClientModInitializer {
 			SkyLights.tick(mc, level);
 			Hearths.tick(mc, level);
 			HotAir.tick(mc, level);
+			DevilDust.tick(level);
 			Funnel.show(mc, level);
 			WindSound.keepPlaying(mc, level);
 		});

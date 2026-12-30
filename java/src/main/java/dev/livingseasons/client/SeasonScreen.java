@@ -69,6 +69,8 @@ public class SeasonScreen extends Screen {
 		rows.addChild(toggle("gifts", config.seasonGifts, wide, (c, on) -> c.seasonGifts = on));
 		rows.addChild(toggle("sandstorms", config.sandstorms, wide, (c, on) -> c.sandstorms = on));
 		rows.addChild(toggle("hail", config.hail, wide, (c, on) -> c.hail = on));
+		rows.addChild(toggle("dustDevils", config.dustDevils, wide, (c, on) -> c.dustDevils = on));
+		rows.addChild(toggle("tumbleweeds", config.tumbleweeds, wide, (c, on) -> c.tumbleweeds = on));
 		rows.addChild(CycleButton.<Integer>builder(v -> Component.translatable("living_seasons.settings.winter." + Winter.LEVELS[v]), Winter.harsh()).withValues(0, 1, 2, 3)
 			.withTooltip(v -> Tooltip.create(Component.translatable("living_seasons.settings.winter.tip")))
 			.create(0, 0, wide, 20, Component.translatable("living_seasons.settings.winter"), (button, value) -> change(c -> c.winterSurvival = value)));
