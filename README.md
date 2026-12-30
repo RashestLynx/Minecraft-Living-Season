@@ -17,7 +17,8 @@ Want the Stone Age, hired villagers, spoiling food, weapons, furniture and deer 
 [![Watch the Living Seasons update video](https://i.ytimg.com/vi/2lexAzcjuJM/maxresdefault.jpg)](https://www.youtube.com/watch?v=2lexAzcjuJM)
 
 **[Watch the update video on YouTube](https://www.youtube.com/watch?v=2lexAzcjuJM)** (3:02) · [First video](https://www.youtube.com/watch?v=MXPpqSHpDtM) (2:47) · [Short](https://www.youtube.com/shorts/xt0gpl7qEDg) (0:40)  
-Short clips: [YouTube Shorts](https://www.youtube.com/@rashestlynx7743/shorts) · [TikTok](https://www.tiktok.com/@rashestlynx)
+New in 3.2.0: [the sky warns you before a storm](https://www.youtube.com/shorts/MhUt4BCxrgI) (short)  
+More short clips: [YouTube Shorts](https://www.youtube.com/@rashestlynx7743/shorts) · [TikTok](https://www.tiktok.com/@rashestlynx)
 
 ## Download
 
@@ -103,7 +104,7 @@ These are looked after:
 | **[Staying warm](#staying-warm)** | A warmth bar, 24 pieces of [warm armor](#warm-armor), torches that light your way in your hand |
 | **[Summer heat](#summer-heat)** | August wears you out in the sun. Shade, water, drinks and light clothes help |
 | **[Crop seasons](#crop-seasons)** | Potatoes in spring, wheat in summer, pumpkins in fall |
-| **[Good things](#something-good-in-every-season)** | Flowers, rainbows, fireflies, a rich harvest, northern lights, ice fishing |
+| **[Good things](#something-good-in-every-season)** | Flowers, rainbows, fireflies, a rich harvest, [northern lights](#northern-lights), ice fishing |
 | **[Almanac and thermometer](#almanac-and-thermometer)** | The date, the days to winter, the temperature and a forecast |
 | **[Goals](#goals)** | Eleven things to do in a year |
 | **[Breeding seasons](#breeding-seasons)** | Lambs in spring, chicks until September: each farm animal has its own months |
@@ -234,6 +235,8 @@ damp in between, highest in August, and fades out in September.
   can carry embers if it is only one block wide, so make it two.
 
 ### Hail, heat waves and sandstorms
+
+![A rainbow, northern lights, hail and a sandstorm](docs/sky.jpg)
 
 - **Hail** comes with three in ten thunderstorms from April to August. It beats down crops, and it hurts anybody outside without a helmet, but
   never takes the last two hearts. Any roof keeps it off, glass too.
@@ -444,7 +447,15 @@ Bone meal works at any time but winter. Deserts, savannas, jungles and badlands 
 - **Spring:** flowers come up in April and May. A rainbow stands opposite the sun when the rain is over.
 - **Summer:** fireflies at night, and every other catch is two fish.
 - **Fall:** every other ripe crop you pick gives one more, and mushrooms come up under the trees.
-- **Winter:** northern lights on four nights in ten. Fish through a hole in the ice, and every other catch is two fish there as well.
+- **Winter:** [northern lights](#northern-lights) on four nights in ten. Fish through a hole in the ice, and every other catch is two fish there as well.
+
+### Northern lights
+
+Green and purple curtains move across the sky on four winter nights in ten. They fade in soon after dark and are gone before sunrise. Snowfall and blizzards hide them,
+and there are none in deserts, savannas, jungles and badlands. They belong to **Seasonal gifts** in the settings.
+
+To see them right away, in a world with cheats: jump to midwinter (`/seasons set winter 50`, on Bedrock `/setseason winter 50`), clear the weather
+(`/seasons weather clear`, on Bedrock `/seasonweather clear`), then type `/time set 18000` and look up. If the sky stays dark after about 15 seconds, `/time add 24000` takes you to the next night.
 
 ## Almanac and thermometer
 
