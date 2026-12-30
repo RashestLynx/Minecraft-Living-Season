@@ -81,6 +81,7 @@ public class LivingSeasons implements ModInitializer {
 		dev.livingseasons.item.WarmArmor.init();
 		dev.livingseasons.item.Warmth.init();
 		dev.livingseasons.item.Heat.init();
+		dev.livingseasons.item.Grit.init();
 		dev.livingseasons.item.Almanac.init();
 		CropSeasons.init();
 		Gifts.init();

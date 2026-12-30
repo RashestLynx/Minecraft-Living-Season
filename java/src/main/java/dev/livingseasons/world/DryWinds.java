@@ -42,7 +42,7 @@ public class DryWinds {
 			if (devils > 0 && level.random.nextDouble() < devils * DEVIL) devil(level, p);
 			if (!config.tumbleweeds) continue;
 			boolean sand = clock.sandstorm() && Seasonal.sandy(level.getBiome(p.blockPosition()));
-			if (level.random.nextDouble() < Weather.tumbleweeds(clock, sand ? 1 : wind, rain) * WEED) weed(level, p.getX(), p.getZ(), false);
+			if (level.random.nextDouble() < Weather.tumbleweeds(clock, sand ? Math.max(wind, 0.55 + 0.45 * clock.dust()) : wind, rain) * WEED) weed(level, p.getX(), p.getZ(), false);
 		}
 	}
 

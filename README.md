@@ -26,9 +26,9 @@ These links always give you the newest version.
 
 | | For | Direct download |
 |---|---|---|
-| **Living Seasons, Java** (3.3.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
+| **Living Seasons, Java** (3.4.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Living Seasons, Bedrock** (3.3.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
+| **Living Seasons, Bedrock** (3.4.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
 
 Living Seasons Tornado is now part of Living Seasons. If you had it, or an older Living Seasons, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -63,7 +63,8 @@ These are looked after:
 
 | Java | Bedrock | |
 |---|---|---|
-| **3.3.0** | **3.3.0** | [Dust devils and tumbleweeds](#dust-devils-and-tumbleweeds) in dry country: little whirlwinds over sun-baked ground, and dry bushes that roll with the wind and pile up at your fence |
+| **3.4.0** | **3.4.0** | [Sandstorms](#hail-heat-waves-and-sandstorms) rise, blow in gusts and settle, and the sand stings bare skin |
+| 3.3.0 | 3.3.0 | [Dust devils and tumbleweeds](#dust-devils-and-tumbleweeds) in dry country: little whirlwinds over sun-baked ground, and dry bushes that roll with the wind and pile up at your fence |
 | 3.2.2 | 3.2.2 | Fixed on Bedrock: the drops of [summer heat](#summer-heat) and the flames of [harsh winter](#harsh-winter) show above the hunger bar again. The storm command brings one that [builds up and fades](#storms-that-build-up), like those that come by themselves |
 | 3.2.1 | | The [almanac](#almanac-and-thermometer) shows all of its text again: how much it rains this month and the signs of the year have a page of their own |
 | 3.2.0 | 3.2.0 | [Weather that changes the way real weather does](#storms-that-build-up). Storms gather, start as a drizzle, pour and fade. Cloudy days, cold snaps and warm spells. Harsh and mild winters, dry and rainy summers. [Tornadoes](#severe-storms-and-tornadoes) that curve, hurry and slow down |
@@ -245,7 +246,9 @@ damp in between, highest in August, and fades out in September.
 - **Hail** comes with three in ten thunderstorms from April to August. It beats down crops, and it hurts anybody outside without a helmet, but
   never takes the last two hearts. Any roof keeps it off, glass too.
 - **Heat waves** are three in ten of the dry spells in July and August, more in a dry summer and fewer in a rainy one. It is 8 °C hotter, the [sun](#summer-heat) wears you out twice as fast, and dry lightning strikes twice as often.
-- **Sandstorms** rise now and then in deserts and badlands, for about four minutes. You see no further than a few blocks, and the [dunes](#dunes) grow ten times faster.
+- **Sandstorms** blow now and then in deserts and badlands, for about four minutes. They rise in half a minute, come and go in gusts, and settle again. In the
+  thick of one you see 26 blocks or less, and the [dunes](#dunes) grow about ten times faster. The sand stings bare skin and slows you down, but never takes the last three hearts.
+  Any armor keeps most of it off the part it covers, and any roof keeps off all of it.
 
 ### Dust devils and tumbleweeds
 

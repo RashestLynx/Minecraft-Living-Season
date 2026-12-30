@@ -140,7 +140,9 @@ public class ExtrasClientTest implements FabricClientGameTest {
 				p.teleportTo(l, 0.5, y + 3, 0.5, java.util.Set.of(), 30, 5, true);
 				SeasonEngine.setSandstorm();
 			});
-			context.waitTicks(400);
+			context.waitTicks(300);
+			context.takeScreenshot("extras_sandstorm_rising");
+			context.waitTicks(700);
 			context.takeScreenshot("extras_sandstorm");
 		}
 	}

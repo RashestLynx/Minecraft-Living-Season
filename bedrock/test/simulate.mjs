@@ -13,7 +13,7 @@ cpSync(join(pack, "scripts"), join(dir, "scripts"), { recursive: true });
 writeFileSync(join(dir, "package.json"), '{"type":"module"}');
 mkdirSync(join(dir, "node_modules/@minecraft/server"), { recursive: true });
 writeFileSync(join(dir, "node_modules/@minecraft/server/package.json"), '{"type":"module","exports":"./index.js"}');
-writeFileSync(join(dir, "node_modules/@minecraft/server/index.js"), "export const { world, system, ItemStack, BlockPermutation, BlockTypes, ItemTypes, BlockVolume, ButtonState, CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus, EquipmentSlot, GameMode, InputButton, MolangVariableMap, Player, PlayerPermissionLevel } = globalThis.mc;");
+writeFileSync(join(dir, "node_modules/@minecraft/server/index.js"), "export const { world, system, ItemStack, BlockPermutation, BlockTypes, ItemTypes, BlockVolume, ButtonState, CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus, EquipmentSlot, GameMode, InputButton, LocationInUnloadedChunkError, MolangVariableMap, Player, PlayerPermissionLevel } = globalThis.mc;");
 mkdirSync(join(dir, "node_modules/@minecraft/server-ui"), { recursive: true });
 writeFileSync(join(dir, "node_modules/@minecraft/server-ui/package.json"), '{"type":"module","exports":"./index.js"}');
 writeFileSync(join(dir, "node_modules/@minecraft/server-ui/index.js"), "export class ActionFormData { constructor() { globalThis.form = this; this.text = {}; } title(t) { this.text.title = t; return this; } body(t) { this.text.body = t; return this; } button() { return this; } show() { return Promise.resolve({ canceled: true }); } }\nexport class ModalFormData {}");
@@ -102,6 +102,7 @@ class Plain { setFloat() {} }
 class Volume { constructor(from, to) { Object.assign(this, { from, to }); } }
 globalThis.mc = { world, system, ItemStack, BlockPermutation: { resolve: (id, st) => new Perm(id, { ...st }) }, BlockTypes: { getAll: () => [...Object.keys(blocks), "minecraft:oak_leaves", "minecraft:oak_log", "minecraft:stone", "minecraft:lightning_rod"].map((id) => ({ id })), get: (id) => ({ id }) },
   ItemTypes: { get: (id) => (id.startsWith("minecraft:") || items.has(id) ? { id } : undefined) }, BlockVolume: Volume, MolangVariableMap: Plain, Player: Plain,
+  LocationInUnloadedChunkError: class extends Error {},
   ...Object.fromEntries(["ButtonState", "CommandPermissionLevel", "CustomCommandParamType", "CustomCommandStatus", "EquipmentSlot", "GameMode", "InputButton", "PlayerPermissionLevel"].map((n) => [n, names({})])) };
 let failed = 0, warned = 0;
 console.warn = (m) => { warned++; console.log("WARN " + m); };
@@ -274,7 +275,17 @@ const tell = (id, message) => system.afterEvents.scriptEventReceive.fire({ id, m
   intervals.length = 0; now.clock = in_(5); now.storm = false; now.clock.windX = 1;
   ok(burnUp(1, "minecraft:gravel"), "embers fly over a gap of one block"); ok(![1, 2, 3].some(() => burnUp(1, "minecraft:grass_path")), "but a path one block wide stops a fire");
   // Sandstorm
-  now.clock = in_(5, { sandstorm: true }); player.location = { x: 260.5, y: TOP + 1, z: 0.5 }; shown.clear(); const Ambience = await load("ambience"); for (let i = 0; i < 40; i++) { system.currentTick++; Ambience.tickAmbience(); Goals.tick(); } ok(shown.has("ls:sandstorm") && shown.has("fog @s push ls:sandstorm ls_weather") && goals().includes("sandstorm"), "a sandstorm fills the desert"); player.location = { x: 0.5, y: TOP + 1, z: 0.5 }; for (let i = 0; i < 50; i++) { if (i === 10) shown.clear(); system.currentTick++; Ambience.tickAmbience(); } ok(!shown.has("ls:sandstorm"), "and only the desert");
+  now.clock = in_(5, { sandstorm: true }); player.location = { x: 260.5, y: TOP + 1, z: 0.5 }; shown.clear(); const Ambience = await load("ambience"); for (let i = 0; i < 40; i++) { system.currentTick++; Ambience.tickAmbience(); Goals.tick(); } ok(shown.has("ls:sandstorm") && shown.has("fog @s push ls:sand_5 ls_weather") && goals().includes("sandstorm"), "a sandstorm fills the desert"); player.location = { x: 0.5, y: TOP + 1, z: 0.5 }; for (let i = 0; i < 50; i++) { if (i === 10) shown.clear(); system.currentTick++; Ambience.tickAmbience(); } ok(!shown.has("ls:sandstorm"), "and only the desert");
+  // It rises, gusts and settles, stings bare skin and slows you down.
+  {
+    const Grit = await load("grit"), all = Array.from({ length: Weather.SAND + 1 }, (_, left) => Weather.dust(left, 90000 - left)), thick = all.slice(1000, Weather.SAND - 700);
+    ok(all[0] === 0 && all.at(-1) === 0 && Weather.dust(Weather.SAND + 5, 0) === 0 && all.every((d, i) => !i || Math.abs(d - all[i - 1]) < 0.02) && Math.max(...thick) > 0.85 && Math.min(...thick) >= 0.45 && Math.min(...thick) < 0.7, "a sandstorm rises, blows in gusts and settles", [Math.min(...thick), Math.max(...thick)]);
+    const slots = ["Head", "Chest", "Legs", "Feet"], was = { ...worn };
+    const minutes = (x, clothes, sandstorm = true) => { for (const s of slots) { if (clothes) worn[s] = { typeId: "minecraft:iron_" + s }; else delete worn[s]; } effects.length = 0; health.currentValue = 20; now.clock = in_(5, { sandstorm }); player.location = { x, y: TOP + 1, z: 0.5 }; for (let i = 0; i < 4800; i++) { system.currentTick++; Grit.tick(); } return [20 - health.currentValue, effects.includes("slowness")]; };
+    const naked = minutes(260.5, false), iron = minutes(260.5, true), meadow = minutes(0.5, false), calm = minutes(260.5, false, false);
+    ok(naked[0] >= 10 && naked[0] <= 14 && naked[1], "sand stings bare skin and slows you down, but never kills", naked); ok(iron[0] > 0 && iron[0] <= naked[0] / 2 + 3 && !iron[1], "clothes keep most of the sand off", iron); ok(!meadow[0] && !calm[0], "and only a sandstorm in the desert does that", [meadow, calm]);
+    for (const s of slots) delete worn[s]; Object.assign(worn, was); health.currentValue = 20; hurt.length = effects.length = 0; now.clock = in_(5); player.location = { x: 0.5, y: TOP + 1, z: 0.5 };
+  }
   // Dust devils and tumbleweeds, where and when the real ones are
   {
     const Dry = await load("drywinds"), devil = (y, t, w, extra) => Weather.dustDevils(in_(y, extra), t, w, extra?.rain ?? 0), noon = devil(5, 7000, 0.3);
@@ -300,6 +311,6 @@ const tell = (id, message) => system.afterEvents.scriptEventReceive.fire({ id, m
   }
   // Every particle and fog the scripts name is there.
   const names_ = new Set([...readdirSync(join(pack, "../resource/particles")).map((f) => JSON.parse(readFileSync(join(pack, "../resource/particles", f))).particle_effect.description.identifier), ...readdirSync(join(pack, "../resource/fogs")).map((f) => JSON.parse(readFileSync(join(pack, "../resource/fogs", f)))["minecraft:fog_settings"].description.identifier)]);
-  ok(["rainbow", "aurora", "firefly", "hail", "devil_dust", "devil_skirt", "straw", "sandstorm", "dust_sky", "sandstorm_room_5", "sandstorm_room_10", "sandstorm_room_16", "sandstorm_room_24"].every((n) => names_.has("ls:" + n)), "every new particle and fog is in the pack");
+  ok(["rainbow", "aurora", "firefly", "hail", "devil_dust", "devil_skirt", "straw", "sandstorm", "dust_sky", "sand_1", "sand_2", "sand_3", "sand_4", "sand_5", "sandstorm_room_5", "sandstorm_room_10", "sandstorm_room_16", "sandstorm_room_24"].every((n) => names_.has("ls:" + n)), "every new particle and fog is in the pack");
 }
 ok(!warned, "no warnings"); console.log(failed ? `${failed} FAILED` : "all ok"); process.exit(failed ? 1 : 0);

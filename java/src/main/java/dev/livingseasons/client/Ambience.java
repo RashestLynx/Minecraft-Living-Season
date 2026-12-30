@@ -127,7 +127,7 @@ public class Ambience {
 		boolean deep = roomAhead == Indoors.DEEP;
 		if (!deep) room = Mth.approach(room, roomAhead, 0.5F);
 		blizzard = Mth.approach(blizzard, !here || deep ? 0 : open || roomAhead > 0 ? 1 : 0.45F, 0.02F);
-		sand = Mth.approach(sand, !sandy || deep ? 0 : open || roomAhead > 0 ? 1 : 0.45F, 0.01F);
+		sand = Mth.approach(sand, !sandy || deep ? 0 : clock.dust() * (open || roomAhead > 0 ? 1 : 0.45F), 0.01F);
 		water = Mth.approach(water, waterAhead, 0.01F);
 		fog = Mth.approach(fog, !misty || deep ? 0 : clock.fog() * Math.clamp((low + FOG_DEPTH + FOG_EDGE - (float) eye.y) / FOG_EDGE, 0, 1), 0.01F);
 		var random = level.random;
@@ -143,7 +143,7 @@ public class Ambience {
 		}
 
 		if (sand > 0.1F) {
-			for (int i = 0; i < 40 * sand; i++) {
+			for (int i = 0; i < 50 * sand; i++) {
 				double x = eye.x + (random.nextDouble() - 0.5) * 26 - wx * 5, y = eye.y + (random.nextDouble() - 0.4) * 10, z = eye.z + (random.nextDouble() - 0.5) * 26 - wz * 5;
 				if (level.getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z)) > y) continue;
 				double v = 0.6 + random.nextDouble() * 0.5;

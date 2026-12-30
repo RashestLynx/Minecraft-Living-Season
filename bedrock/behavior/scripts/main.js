@@ -14,6 +14,7 @@ import * as Links from "./links.js";
 import { tickWinter, tooCold, lookAgain, fed } from "./winter.js";
 import * as Crops from "./crops.js";
 import * as Heat from "./heat.js";
+import * as Grit from "./grit.js";
 import * as Hail from "./hail.js";
 import * as Rods from "./rods.js";
 import * as Gifts from "./gifts.js";
@@ -54,6 +55,7 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(tickWinter);
   every(HotAir.tick);
   every(Heat.tick);
+  every(Grit.tick);
   every(Hail.tick);
   every(DryWinds.tick);
   every(Gifts.tick);

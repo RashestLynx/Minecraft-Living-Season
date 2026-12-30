@@ -248,7 +248,7 @@ function roll(id, t, here) {
     }
   }
   const v = e.getVelocity(), c = W.col(bx, bz);
-  let wind = c.g > y + 1.5 ? 0 : clock.sandstorm && W.climate(bx, by, bz) & W.SANDY ? 1 : blow() * (now.storm ? 0.4 : 1);
+  let wind = c.g > y + 1.5 ? 0 : clock.sandstorm && W.climate(bx, by, bz) & W.SANDY ? 0.55 + 0.45 * clock.dust : blow() * (now.storm ? 0.4 : 1);
   let vx = v.x, vy = v.y, vz = v.z;
   if (e.isInWater) {
     if ((t.soaked += EVERY) > SOAKS) return fallApart(e, false);

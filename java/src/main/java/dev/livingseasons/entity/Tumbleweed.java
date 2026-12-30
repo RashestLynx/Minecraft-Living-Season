@@ -135,7 +135,7 @@ public class Tumbleweed extends Entity {
 		SeasonClock clock = SeasonClock.current;
 		BlockPos at = blockPosition();
 		if (level.getHeight(Heightmap.Types.MOTION_BLOCKING, at.getX(), at.getZ()) > getY() + size() + 0.5) return 0;
-		if (clock.sandstorm() && Seasonal.sandy(level.getBiome(at))) return 1;
+		if (clock.sandstorm() && Seasonal.sandy(level.getBiome(at))) return 0.55 + 0.45 * clock.dust();
 		return Weather.wind(clock, level.getGameTime(), level.getRainLevel(1)) * (level.isRainingAt(at) ? 0.4 : 1);
 	}
 
