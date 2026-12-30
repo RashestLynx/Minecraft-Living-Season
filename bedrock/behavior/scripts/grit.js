@@ -4,19 +4,27 @@ import * as W from "./world.js";
 import { players } from "./engine.js";
 import { underRoof } from "./warmth.js";
 
-/** What a sandstorm does to whoever is out in it: it scours bare skin and slows you down. Clothes keep most of it off, a roof all of it. */
+const GOGGLES = "ls:desert_helmet", PROOF = /^ls:desert_/;
+/** What a sandstorm does to whoever is out in it: it scours bare skin and slows you down. Clothes keep most of it off, desert clothes and a roof all of it, and goggles keep it out of your eyes. */
 const SKIN = [[EquipmentSlot.Head, 0.25], [EquipmentSlot.Chest, 0.35], [EquipmentSlot.Legs, 0.25], [EquipmentSlot.Feet, 0.15]];
-/** How much sand still gets in through clothes. */
+/** How much sand still gets in through any others. */
 const LEAKS = 0.25;
 /** Seconds from one half heart to the next, with nothing on in the thick of it. It never takes the last three hearts. */
 const HURTS = 6, SPARES = 6, EVERY = 10;
 /** How far it is to the next half heart, 0 to 1. Only there while a sandstorm blows. */
 const wore = new Map();
 
+const worn = (p, slot) => p.getComponent("minecraft:equippable")?.getEquipment(slot)?.typeId ?? "";
+export const goggles = (p) => worn(p, EquipmentSlot.Head) === GOGGLES;
+
 /** How much of the sand gets through to the skin, 0 to 1. */
 export function bare(p) {
-  const worn = p.getComponent("minecraft:equippable");
-  return SKIN.reduce((sum, [slot, much]) => sum + (worn?.getEquipment(slot) ? much * LEAKS : much), 0);
+  let bare = 0;
+  for (const [slot, much] of SKIN) {
+    const id = worn(p, slot);
+    bare += PROOF.test(id) ? 0 : id ? much * LEAKS : much;
+  }
+  return bare;
 }
 
 /** How thick the sand flies around somebody. Any roof keeps it off, glass too. */
@@ -35,7 +43,7 @@ export function tick() {
     const dust = around(p);
     if (dust < 0.35) continue;
     const skin = bare(p);
-    if (!wore.has(p.id) && skin > LEAKS) p.onScreenDisplay.setActionBar("Sand stings! Clothes keep most of it out, a roof all of it");
+    if (!wore.has(p.id) && !goggles(p)) p.onScreenDisplay.setActionBar("Sand stings and gets in your eyes! Clothes keep most of it out, goggles let you see");
     if (skin > 0.4) p.addEffect("slowness", 30, { amplifier: 0, showParticles: false });
     let far = (wore.get(p.id) ?? 0) + (dust * skin * EVERY) / (HURTS * 20);
     if (far >= 1) {

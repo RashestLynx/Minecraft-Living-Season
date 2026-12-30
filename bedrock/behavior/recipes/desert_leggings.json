@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:desert_leggings"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:string"
+      }
+    ],
+    "pattern": [
+      "SSS",
+      "SHS",
+      "S S"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:string"
+      },
+      "H": {
+        "item": "minecraft:leather"
+      }
+    },
+    "result": {
+      "item": "ls:desert_leggings",
+      "count": 1
+    }
+  }
+}

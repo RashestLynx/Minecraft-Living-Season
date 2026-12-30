@@ -1,3 +1,4 @@
+import { goggles } from "./grit.js";
 import { MolangVariableMap, system, world } from "@minecraft/server";
 import { now, clamp, noise } from "./clock.js";
 import * as W from "./world.js";
@@ -69,7 +70,7 @@ export function tickAmbience() {
       if (!v.thick || Math.abs(clock.dust * 5 - v.thick + 0.5) > 0.7) v.thick = clamp(Math.ceil(clock.dust * 5), 1, 5);
       v.misty = misty && v.low !== undefined;
       const smoke = Smoke.levelFor(p);
-      fog(p, v, smoke ? `smoke_${smoke}` : room === W.DEEP ? "" : v.snow ? (clock.blizzard ? whiteout(room) : "snowfall") : v.sand ? (room ? whiteout(room, "sandstorm") : `sand_${v.thick}`) : v.misty ? mist(v, y + 1.6, room) : v.clouds > 0.5 ? "gloom" : "");
+      fog(p, v, smoke ? `smoke_${smoke}` : room === W.DEEP ? "" : v.snow ? (clock.blizzard ? whiteout(room) : "snowfall") : v.sand ? (room ? whiteout(room, "sandstorm") : `sand${goggles(p) ? "_goggles" : ""}_${v.thick}`) : v.misty ? mist(v, y + 1.6, room) : v.clouds > 0.5 ? "gloom" : "");
       cover(p, v, x, y + 1.6, z, clock, room);
       // Thick enough, and it hides the sky.
       if (v.sand && v.thick > 2) overcast(p, x, y + 1.6, z, "ls:dust_sky");

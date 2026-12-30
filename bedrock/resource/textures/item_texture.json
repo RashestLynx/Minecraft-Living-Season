@@ -82,6 +82,21 @@
     },
     "ls_thermometer": {
       "textures": "textures/items/ls_thermometer"
+    },
+    "ls_desert_helmet": {
+      "textures": "textures/items/ls_desert_helmet"
+    },
+    "ls_desert_chestplate": {
+      "textures": "textures/items/ls_desert_chestplate"
+    },
+    "ls_desert_leggings": {
+      "textures": "textures/items/ls_desert_leggings"
+    },
+    "ls_desert_boots": {
+      "textures": "textures/items/ls_desert_boots"
+    },
+    "ls_straw_hat": {
+      "textures": "textures/items/ls_straw_hat"
     }
   }
 }

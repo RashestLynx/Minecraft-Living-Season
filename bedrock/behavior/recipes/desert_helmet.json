@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:desert_helmet"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:string"
+      }
+    ],
+    "pattern": [
+      "HCH",
+      "GCG",
+      "SSS"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:string"
+      },
+      "H": {
+        "item": "minecraft:leather"
+      },
+      "C": {
+        "item": "minecraft:copper_ingot"
+      },
+      "G": {
+        "item": "minecraft:glass"
+      }
+    },
+    "result": {
+      "item": "ls:desert_helmet",
+      "count": 1
+    }
+  }
+}

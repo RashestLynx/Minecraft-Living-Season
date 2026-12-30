@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SSS",
+    "SHS",
+    "S S"
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "H": [
+      "minecraft:leather",
+      "minecraft:rabbit_hide"
+    ]
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:desert_leggings"
+  }
+}

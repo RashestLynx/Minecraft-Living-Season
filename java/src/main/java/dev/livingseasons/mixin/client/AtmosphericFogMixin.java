@@ -31,10 +31,11 @@ public class AtmosphericFogMixin {
 		smoke(fog);
 		float s = Ambience.sand;
 		if (s > 0) {
-			float far = Math.max(26, Ambience.room + 20);
+			// Behind goggles you see much farther.
+			float far = Math.max(26 + 32 * Ambience.goggles, Ambience.room + 20);
 			// Half of the sand hides much more than half of the view.
 			float now = far * (float) Math.pow(Math.max(1, 256 / far), Math.pow(1 - s, 1.5));
-			fog.environmentalStart = Mth.lerp(s, Math.min(fog.environmentalStart, now * 0.3F), 1 + Ambience.room);
+			fog.environmentalStart = Mth.lerp(s, Math.min(fog.environmentalStart, now * 0.3F), 1 + 2 * Ambience.goggles + Ambience.room);
 			fog.environmentalEnd = Math.min(fog.environmentalEnd, now);
 			fog.skyEnd = Math.min(fog.skyEnd, now);
 			fog.cloudEnd = Math.min(fog.cloudEnd, now);

@@ -1,5 +1,12 @@
 {
-  "living_seasons.grit": "Sand stings! Clothes keep most of it out, a roof all of it",
+  "living_seasons.grit": "Sand stings and gets in your eyes! Clothes keep most of it out, goggles let you see",
+  "item.living_seasons.desert_helmet": "Goggles and Mask",
+  "item.living_seasons.desert_chestplate": "White Tank Top",
+  "item.living_seasons.desert_leggings": "Desert Shorts",
+  "item.living_seasons.desert_boots": "Desert Boots",
+  "item.living_seasons.straw_hat": "Straw Hat",
+  "block.living_seasons.thermometer": "Thermometer",
+  "message.living_seasons.thermometer": "It is %s°F (%s°C) here",
   "block.living_seasons.leaf_pile": "Leaf Pile",
   "block.living_seasons.snowy_grass": "Snowy Grass",
   "block.living_seasons.thin_ice": "Thin Ice",

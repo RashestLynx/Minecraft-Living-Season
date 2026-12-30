@@ -46,16 +46,21 @@ export function inSun(p) {
   return !(W.climate(Math.floor(x), Math.floor(y), Math.floor(z)) & 2);
 }
 
-/** How much faster it goes with what somebody is wearing: metal is heavy, leather light, and wool the worst. */
+/** What is made for the heat, and how much of the sun one piece keeps off. */
+const COOL = [["ls:straw_hat", 0.3], ["ls:desert_", 0.15]];
+
+/** How much faster it goes with what somebody is wearing: metal is heavy, leather light, and wool the worst. Desert clothes and a straw hat make it go slower. */
 export function burden(p) {
   const worn = p.getComponent("minecraft:equippable");
   let w = 1;
   for (const slot of WORN) {
     const id = worn?.getEquipment(slot)?.typeId;
     if (!id || id === "minecraft:elytra") continue;
-    w += id.startsWith("ls:warm_") ? 0.5 : id.startsWith("minecraft:leather_") ? 0.05 : 0.25;
+    const cool = COOL.find(([n]) => id.startsWith(n));
+    if (cool) w -= cool[1];
+    else w += id.startsWith("ls:warm_") ? 0.5 : id.startsWith("minecraft:leather_") ? 0.05 : 0.25;
   }
-  return w;
+  return Math.max(0.1, w);
 }
 
 export function tick() {

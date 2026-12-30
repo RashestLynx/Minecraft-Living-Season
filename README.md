@@ -26,9 +26,9 @@ These links always give you the newest version.
 
 | | For | Direct download |
 |---|---|---|
-| **Living Seasons, Java** (3.4.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
+| **Living Seasons, Java** (3.5.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Living Seasons, Bedrock** (3.4.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
+| **Living Seasons, Bedrock** (3.5.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
 
 Living Seasons Tornado is now part of Living Seasons. If you had it, or an older Living Seasons, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -63,7 +63,8 @@ These are looked after:
 
 | Java | Bedrock | |
 |---|---|---|
-| **3.4.0** | **3.4.0** | [Sandstorms](#hail-heat-waves-and-sandstorms) rise, blow in gusts and settle, and the sand stings bare skin |
+| **3.5.0** | **3.5.0** | [Desert clothes and a straw hat](#desert-clothes) against sand and sun, and [thermometers](#almanac-and-thermometer) that hang on the wall |
+| 3.4.0 | 3.4.0 | [Sandstorms](#hail-heat-waves-and-sandstorms) rise, blow in gusts and settle, and the sand stings bare skin |
 | 3.3.0 | 3.3.0 | [Dust devils and tumbleweeds](#dust-devils-and-tumbleweeds) in dry country: little whirlwinds over sun-baked ground, and dry bushes that roll with the wind and pile up at your fence |
 | 3.2.2 | 3.2.2 | Fixed on Bedrock: the drops of [summer heat](#summer-heat) and the flames of [harsh winter](#harsh-winter) show above the hunger bar again. The storm command brings one that [builds up and fades](#storms-that-build-up), like those that come by themselves |
 | 3.2.1 | | The [almanac](#almanac-and-thermometer) shows all of its text again: how much it rains this month and the signs of the year have a page of their own |
@@ -107,6 +108,7 @@ These are looked after:
 | **[Winter](#winter)** | No farming, snow that kills crops, and a [harsh winter](#harsh-winter) with cold, firewood and scarce animals |
 | **[Staying warm](#staying-warm)** | A warmth bar, 24 pieces of [warm armor](#warm-armor), torches that light your way in your hand |
 | **[Summer heat](#summer-heat)** | August wears you out in the sun. Shade, water, drinks and light clothes help |
+| **[Desert clothes](#desert-clothes)** | Goggles, light clothes and a straw hat, against sandstorms and the sun |
 | **[Crop seasons](#crop-seasons)** | Potatoes in spring, wheat in summer, pumpkins in fall |
 | **[Good things](#something-good-in-every-season)** | Flowers, rainbows, fireflies, a rich harvest, [northern lights](#northern-lights), ice fishing |
 | **[Almanac and thermometer](#almanac-and-thermometer)** | The date, the days to winter, the temperature and a forecast |
@@ -248,7 +250,7 @@ damp in between, highest in August, and fades out in September.
 - **Heat waves** are three in ten of the dry spells in July and August, more in a dry summer and fewer in a rainy one. It is 8 °C hotter, the [sun](#summer-heat) wears you out twice as fast, and dry lightning strikes twice as often.
 - **Sandstorms** blow now and then in deserts and badlands, for about four minutes. They rise in half a minute, come and go in gusts, and settle again. In the
   thick of one you see 26 blocks or less, and the [dunes](#dunes) grow about ten times faster. The sand stings bare skin and slows you down, but never takes the last three hearts.
-  Any armor keeps most of it off the part it covers, and any roof keeps off all of it.
+  Any armor keeps most of it off the part it covers. [Desert clothes](#desert-clothes) and any roof keep off all of it, and goggles let you see twice as far.
 
 ### Dust devils and tumbleweeds
 
@@ -447,7 +449,7 @@ X W X    X X X        X W X      X . X
 In August, and in any heat wave, the sun wears you out by day. A row of sweat drops above the hunger bar shows how much more you can take, like the flames do in the cold. It lasts about eight minutes
 in August and four in a heat wave.
 
-- Metal armor and warm armor make it go faster, leather hardly does. So does sprinting.
+- Metal armor and warm armor make it go faster, leather hardly does. So does sprinting. [Desert clothes and a straw hat](#desert-clothes) make it go slower.
 - Shade brings you back in a minute, and water in a few seconds. Any drink helps at once, and a slice of melon half as much.
 - When the sweat drops are gone you are weak and hungry, and you lose half a heart every four seconds, or every two in a heat wave. It never takes the last three hearts.
 - Cold land stays cool. Deserts and jungles get hot too.
@@ -483,11 +485,28 @@ and there are none in deserts, savannas, jungles and badlands. They belong to **
 To see them right away, in a world with cheats: jump to midwinter (`/seasons set winter 50`, on Bedrock `/setseason winter 50`), clear the weather
 (`/seasons weather clear`, on Bedrock `/seasonweather clear`), then type `/time set 18000` and look up. If the sky stays dark after about 15 seconds, `/time add 24000` takes you to the next night.
 
+### Desert clothes
+
+![Desert clothes and a straw hat, and a sandstorm without and with goggles](docs/desert-clothes.jpg)
+
+They keep out all of the sand in a [sandstorm](#hail-heat-waves-and-sandstorms), and in the [summer heat](#summer-heat) they are cooler than wearing nothing. They do not keep you warm, and they are weaker than iron.
+
+| | Recipe | In the sun |
+|---|---|---|
+| **Goggles and Mask** | Top: leather, copper ingot, leather. Middle: glass, copper ingot, glass. Bottom: 3 string | 15% slower |
+| **White Tank Top** | 8 string, in the shape of a chestplate | 15% slower |
+| **Desert Shorts** | 6 string and 1 leather in the middle, in the shape of leggings | 15% slower |
+| **Desert Boots** | 2 string above 2 leather, in the shape of boots | 15% slower |
+| **Straw Hat** | 1 wheat above a row of 3. Instead of the goggles; it does little against sand | 30% slower |
+
+Rabbit hide does as well as leather. String mends the clothes, and wheat the hat.
+
 ## Almanac and thermometer
 
 - **Almanac:** a book, an ink sac and wheat seeds. Open it for the date, the temperature, the days until the frost comes or ends, a guess at the weather, and what to sow and breed.
 - **Thermometer:** a glass pane, redstone and a copper ingot, from top to bottom. Hold it, and a little thermometer above the hunger bar shows how warm it is, from empty and blue to full and red. It also
   appears by itself when the cold or the sun starts to wear you down. It blinks when little is left, and flashes and shakes while you are losing hearts: icy blue in the cold, red in the heat. The almanac has the exact number.
+  **On a wall** it hangs there for good: the red climbs and sinks with the season, the hour and a fire nearby. Use it to read the degrees. Thermometers you already have can be hung up too.
 
 ## Goals
 

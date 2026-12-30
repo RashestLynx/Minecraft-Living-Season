@@ -180,6 +180,9 @@
     },
     "ls_glacier_top": {
       "textures": "textures/blocks/ls_glacier_top"
+    },
+    "ls_thermometer": {
+      "textures": "textures/blocks/ls_thermometer"
     }
   }
 }

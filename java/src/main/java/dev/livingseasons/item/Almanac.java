@@ -49,7 +49,7 @@ public class Almanac extends Item {
 	public static final AttachmentType<Integer> GAUGE = AttachmentRegistry.create(LivingSeasons.id("gauge"), b -> b.syncWith(ByteBufCodecs.VAR_INT, AttachmentSyncPredicate.targetOnly()));
 	public static final Item ALMANAC = Items.registerItem(ResourceKey.create(Registries.ITEM, LivingSeasons.id("almanac")), Almanac::new,
 		new Item.Properties().stacksTo(1).component(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT.withHidden(DataComponents.WRITTEN_BOOK_CONTENT, true)));
-	public static final Item THERMOMETER = Items.registerItem(ResourceKey.create(Registries.ITEM, LivingSeasons.id("thermometer")), Item::new, new Item.Properties().stacksTo(1));
+	public static final Item THERMOMETER = dev.livingseasons.block.ModBlocks.THERMOMETER.asItem();
 	private static final EntityType<?>[] ANIMALS = {EntityType.SHEEP, EntityType.COW, EntityType.PIG, EntityType.CHICKEN, EntityType.RABBIT};
 
 	public Almanac(Properties props) {
@@ -155,14 +155,19 @@ public class Almanac extends Item {
 
 	/** In °C, where somebody stands. Walls keep out some of the cold and some of the heat, and a fire warms. */
 	public static double temperature(ServerLevel level, ServerPlayer p) {
-		BlockPos eye = BlockPos.containing(p.getEyePosition());
+		return temperature(level, BlockPos.containing(p.getEyePosition()), p.position());
+	}
+
+	/** The same for any spot, which may have a fire near these feet. */
+	public static double temperature(ServerLevel level, BlockPos eye, net.minecraft.world.phys.Vec3 feet) {
+		if (level.dimension() != Level.OVERWORLD) return level.dimension() == Level.NETHER ? 60 : level.dimension() == Level.END ? -20 : 20;
 		Biome biome = level.getBiome(eye).value();
 		SeasonClock clock = SeasonClock.current;
 		double t = Seasonal.is(biome) ? Thermometer.outside(clock, eye.getY(), biome.getBaseTemperature() < 0.15F, level.getDayTime(), level.getRainLevel(1))
 			: Thermometer.seasonless(clock, biome.getBaseTemperature(), !biome.hasPrecipitation(), level.getDayTime());
 		boolean roof = !level.canSeeSky(eye);
 		if (roof) t += (12 - t) * 0.25;
-		if (Warmth.byFire(level, p)) t += 14;
+		if (Warmth.byFire(level, feet, roof)) t += 14;
 		return t;
 	}
 

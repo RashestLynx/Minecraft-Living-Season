@@ -81,8 +81,12 @@ public class Warmth {
 	}
 
 	static boolean byFire(ServerLevel level, ServerPlayer p) {
-		if (Links.warms(level, p.getX(), p.getY(), p.getZ(), !level.canSeeSky(BlockPos.containing(p.getEyePosition())))) return true;
-		BlockPos at = p.blockPosition();
+		return byFire(level, p.position(), !level.canSeeSky(BlockPos.containing(p.getEyePosition())));
+	}
+
+	static boolean byFire(ServerLevel level, net.minecraft.world.phys.Vec3 feet, boolean roof) {
+		if (Links.warms(level, feet.x, feet.y, feet.z, roof)) return true;
+		BlockPos at = BlockPos.containing(feet);
 		for (BlockPos q : BlockPos.betweenClosed(at.offset(-3, -1, -3), at.offset(3, 2, 3))) {
 			BlockState s = level.getBlockState(q);
 			if (s.isAir()) continue;

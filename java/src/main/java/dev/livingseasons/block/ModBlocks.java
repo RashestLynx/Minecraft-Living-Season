@@ -38,6 +38,8 @@ public class ModBlocks {
 	public static final Block BURNED_GROUND = register("burned_ground", BurnedGroundBlock::new, Properties.of().mapColor(MapColor.TERRACOTTA_BLACK)
 		.strength(0.5F).sound(SoundType.GRAVEL));
 
+	/** Hangs on a wall, or is held in the hand. */
+	public static final Block THERMOMETER = register("thermometer", ThermometerBlock::new, Properties.of().mapColor(MapColor.WOOD).strength(0.3F).sound(SoundType.WOOD).noOcclusion().noCollision().pushReaction(PushReaction.DESTROY));
 	public static final Block HELD_LIGHT = register("held_light", HeldLightBlock::new, Properties.of()
 		.replaceable().forceSolidOff().noCollision().instabreak().noOcclusion().lightLevel(s -> s.getValue(HeldLightBlock.LEVEL)).noLootTable().sound(SoundType.EMPTY).pushReaction(PushReaction.DESTROY));
 
@@ -67,6 +69,7 @@ public class ModBlocks {
 		Items.registerBlock(GLACIER);
 		Items.registerBlock(BURNED_GROUND);
 		Items.registerBlock(DUNE_SAND);
+		Items.registerBlock(THERMOMETER);
 		// The storage pot was one of ours until version 3.0.0. What people kept in it is in a barrel now, see BlockEntityMixin.
 		BuiltInRegistries.BLOCK.addAlias(LivingSeasons.id("storage_pot"), Identifier.withDefaultNamespace("barrel"));
 		BuiltInRegistries.ITEM.addAlias(LivingSeasons.id("storage_pot"), Identifier.withDefaultNamespace("barrel"));

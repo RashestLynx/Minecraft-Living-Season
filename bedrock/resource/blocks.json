@@ -42,5 +42,8 @@
   },
   "ls:glacier": {
     "sound": "glass"
+  },
+  "ls:thermometer": {
+    "sound": "wood"
   }
 }

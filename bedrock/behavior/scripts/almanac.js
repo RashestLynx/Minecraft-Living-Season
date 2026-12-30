@@ -35,12 +35,18 @@ export const seasonless = (clock, dry, time) => (dry ? 28 + 12 * midday(time) : 
 
 export const fahrenheit = (c) => Math.round(c * 1.8 + 32);
 
-/** In °C, where somebody stands. Walls keep out some of the cold and some of the heat, and a fire warms. */
-export function temperature(p) {
-  const head = p.getHeadLocation(), x = Math.floor(head.x), y = Math.floor(head.y), z = Math.floor(head.z), climate = W.climate(x, y, z), time = world.getTimeOfDay();
+/** In °C, at any spot. Walls keep out some of the cold and some of the heat, and a fire warms. */
+export function warmthAt(x, y, z, roof, fire) {
+  const climate = W.climate(x, y, z), time = world.getTimeOfDay();
   let t = climate & 3 ? outside(now.clock, y, (climate & 2) > 0, time, now.clock.rain) : seasonless(now.clock, (climate & W.SANDY) > 0, time);
-  if (underRoof(p)) t += (12 - t) * 0.25;
-  return byFire(p) ? t + 14 : t;
+  if (roof) t += (12 - t) * 0.25;
+  return fire ? t + 14 : t;
+}
+
+/** The same where somebody stands. */
+export function temperature(p) {
+  const { x, y, z } = p.getHeadLocation();
+  return warmthAt(Math.floor(x), Math.floor(y), Math.floor(z), underRoof(p), byFire(p));
 }
 
 const FROM = [-8, 0, 10, 18, 26, 34];

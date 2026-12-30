@@ -584,6 +584,14 @@ public class ExtrasTest {
 			dress(p, "minecraft:iron_");
 			float iron = sandstorm(level, p);
 			check(iron > 0 && iron <= 10 && !p.hasEffect(net.minecraft.world.effect.MobEffects.SLOWNESS), "clothes keep most of the sand off", iron + "");
+			float hot = dev.livingseasons.item.Heat.burden(p);
+			dress(p, "living_seasons:desert_");
+			check(sandstorm(level, p) == 0 && dev.livingseasons.item.Grit.goggles(p), "no sand gets through desert clothes, and goggles are goggles", "");
+			float cool = dev.livingseasons.item.Heat.burden(p);
+			for (EquipmentSlot slot : ARMOR) p.setItemSlot(slot, ItemStack.EMPTY);
+			check(cool < dev.livingseasons.item.Heat.burden(p) && hot > dev.livingseasons.item.Heat.burden(p), "desert clothes are cooler than nothing, iron is hotter", cool + " " + hot);
+			for (String r : List.of("desert_helmet", "desert_chestplate", "desert_leggings", "desert_boots", "straw_hat", "thermometer"))
+				check(level.getServer().getRecipeManager().byKey(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE, dev.livingseasons.LivingSeasons.id(r))).isPresent(), "there is a recipe for " + r, "");
 			for (EquipmentSlot slot : ARMOR) p.setItemSlot(slot, ItemStack.EMPTY);
 			level.setBlockAndUpdate(roof, Blocks.GLASS.defaultBlockState());
 			check(sandstorm(level, p) == 0, "a glass roof keeps it off", "");

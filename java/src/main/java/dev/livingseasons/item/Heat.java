@@ -62,15 +62,24 @@ public class Heat {
 		return level.canSeeSky(eye) && level.getBiome(eye).value().getBaseTemperature() >= 0.3F;
 	}
 
-	/** How much faster it goes with what somebody is wearing: metal is heavy, leather light, and wool the worst. */
+	/** How much of the sun one piece of clothing keeps off that is made for the heat. */
+	private static final java.util.Map<net.minecraft.world.item.Item, Float> COOL = new java.util.HashMap<>();
+
+	public static void cool(net.minecraft.world.item.Item i, float by) {
+		COOL.put(i, by);
+	}
+
+	/** How much faster it goes with what somebody is wearing: metal is heavy, leather light, and wool the worst. Desert clothes and a straw hat make it go slower. */
 	public static float burden(LivingEntity e) {
 		float w = 1;
 		for (EquipmentSlot slot : WORN) {
 			ItemStack s = e.getItemBySlot(slot);
 			if (s.isEmpty() || s.is(Items.ELYTRA)) continue;
-			w += s.is(WarmArmor.WARM) ? 0.5F : s.is(ItemTags.FREEZE_IMMUNE_WEARABLES) ? 0.05F : 0.25F;
+			Float cool = COOL.get(s.getItem());
+			if (cool != null) w -= cool;
+			else w += s.is(WarmArmor.WARM) ? 0.5F : s.is(ItemTags.FREEZE_IMMUNE_WEARABLES) ? 0.05F : 0.25F;
 		}
-		return w;
+		return Math.max(0.1F, w);
 	}
 
 	public static void tick(ServerLevel level, ServerPlayer p) {

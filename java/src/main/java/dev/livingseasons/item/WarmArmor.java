@@ -2,8 +2,10 @@ package dev.livingseasons.item;
 
 import dev.livingseasons.LivingSeasons;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -13,8 +15,9 @@ import net.minecraft.world.item.equipment.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
-/** Ordinary armor lined with wool, and how warm somebody is. */
+/** Ordinary armor lined with wool, clothes for the desert, and how warm somebody is. */
 public class WarmArmor {
 	public static final TagKey<Item> WARM = TagKey.create(Registries.ITEM, LivingSeasons.id("warm_armor"));
 	public static final TagKey<Item> HAND_WARMERS = TagKey.create(Registries.ITEM, LivingSeasons.id("hand_warmers"));
@@ -28,6 +31,7 @@ public class WarmArmor {
 		set("golden", ArmorMaterials.GOLD);
 		set("diamond", ArmorMaterials.DIAMOND);
 		set("netherite", ArmorMaterials.NETHERITE);
+		desert();
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(e -> ALL.forEach(e::accept));
 	}
 
@@ -40,6 +44,22 @@ public class WarmArmor {
 			if (m == ArmorMaterials.NETHERITE) p.fireResistant();
 			ALL.add(Items.registerItem(ResourceKey.create(Registries.ITEM, LivingSeasons.id("warm_" + name + "_" + type.getName())), Item::new, p));
 		}
+	}
+
+	/** Against the sand and the sun. A tank top and shorts are cooler than nothing at all, and so is a straw hat. */
+	private static void desert() {
+		ArmorMaterial m = new ArmorMaterial(12, Map.of(ArmorType.HELMET, 1, ArmorType.CHESTPLATE, 2, ArmorType.LEGGINGS, 2, ArmorType.BOOTS, 1), 12, SoundEvents.ARMOR_EQUIP_LEATHER, 0, 0,
+			TagKey.create(Registries.ITEM, LivingSeasons.id("repairs/desert")), ResourceKey.create(EquipmentAssets.ROOT_ID, LivingSeasons.id("desert")));
+		for (ArmorType type : new ArmorType[]{ArmorType.HELMET, ArmorType.CHESTPLATE, ArmorType.LEGGINGS, ArmorType.BOOTS}) {
+			Item i = Items.registerItem(ResourceKey.create(Registries.ITEM, LivingSeasons.id("desert_" + type.getName())), Item::new, new Item.Properties().humanoidArmor(m, type));
+			Heat.cool(i, 0.15F);
+			ALL.add(i);
+		}
+		// Seen on the head as the thing it is, with its brim, so it has no layer of its own.
+		Item hat = Items.registerItem(ResourceKey.create(Registries.ITEM, LivingSeasons.id("straw_hat")), Item::new, new Item.Properties().durability(80).repairable(Items.WHEAT)
+			.component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD).setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER).build()));
+		Heat.cool(hat, 0.3F);
+		ALL.add(hat);
 	}
 
 	public static boolean holdsTorch(LivingEntity e) {

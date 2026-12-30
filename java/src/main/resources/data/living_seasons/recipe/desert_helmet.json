@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "HCH",
+    "GCG",
+    "SSS"
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "H": [
+      "minecraft:leather",
+      "minecraft:rabbit_hide"
+    ],
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:glass"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:desert_helmet"
+  }
+}

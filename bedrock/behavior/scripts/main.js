@@ -14,6 +14,7 @@ import * as Links from "./links.js";
 import { tickWinter, tooCold, lookAgain, fed } from "./winter.js";
 import * as Crops from "./crops.js";
 import * as Heat from "./heat.js";
+import * as Thermometer from "./thermometer.js";
 import * as Grit from "./grit.js";
 import * as Hail from "./hail.js";
 import * as Rods from "./rods.js";
@@ -31,6 +32,7 @@ const overworld = (d) => d.id === "minecraft:overworld";
 
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry, customCommandRegistry }) => {
   Fire.registerFire(blockComponentRegistry);
+  Thermometer.register(blockComponentRegistry);
   registerCommands(customCommandRegistry);
 });
 
