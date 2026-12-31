@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": "minecraft:snow_block",
+    "H": [
+      "minecraft:rabbit_hide",
+      "minecraft:leather"
+    ]
+  },
+  "pattern": [
+    "SSS",
+    "SHS",
+    "S S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_seasons:snow_shelter"
+  }
+}

@@ -27,10 +27,12 @@ import * as HotAir from "./hotair.js";
 import * as Smoke from "./smoke.js";
 import * as Leftovers from "./leftovers.js";
 import * as DryWinds from "./drywinds.js";
+import * as DeepWinter from "./deepwinter.js";
 
 const overworld = (d) => d.id === "minecraft:overworld";
 
-system.beforeEvents.startup.subscribe(({ blockComponentRegistry, customCommandRegistry }) => {
+system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRegistry, customCommandRegistry }) => {
+  DeepWinter.register(itemComponentRegistry);
   Fire.registerFire(blockComponentRegistry);
   Thermometer.register(blockComponentRegistry);
   registerCommands(customCommandRegistry);
@@ -122,7 +124,7 @@ world.afterEvents.projectileHitEntity.subscribe((e) => DryWinds.hit(e.getEntityH
 /** Nothing takes root in frozen ground. */
 world.beforeEvents.playerInteractWithBlock.subscribe((e) => {
   const { player, block, itemStack } = e;
-  if (Survive.tendFire(e)) return void (e.cancel = true);
+  if (DeepWinter.used(e) || Survive.tendFire(e)) return void (e.cancel = true);
   if (!itemStack) return;
   if (!tooCold(block, itemStack.typeId)) {
     const word = e.isFirstEvent === false ? undefined : Crops.advice(block, itemStack.typeId);

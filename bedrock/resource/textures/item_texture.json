@@ -95,6 +95,9 @@
     "ls_desert_boots": {
       "textures": "textures/items/ls_desert_boots"
     },
+    "ls_snow_shelter": {
+      "textures": "textures/items/ls_snow_shelter"
+    },
     "ls_straw_hat": {
       "textures": "textures/items/ls_straw_hat"
     }

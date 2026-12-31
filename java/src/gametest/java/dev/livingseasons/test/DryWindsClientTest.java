@@ -45,6 +45,34 @@ public class DryWindsClientTest implements FabricClientGameTest {
 		if (!ok) throw new AssertionError(what);
 	}
 
+	/** How far a dust devil this high moves a player in survival mode who stands still in it. */
+	private double tugged(float tall) {
+		server(l -> {
+			var p = l.players().getFirst();
+			p.setGameMode(GameType.SURVIVAL);
+			p.setHealth(p.getMaxHealth());
+			DryWinds.spin(l, 8, -30, true).form(tall, true);
+		});
+		context.waitTicks(70);
+		server(l -> {
+			var d = devils(l).getFirst();
+			l.players().getFirst().teleportTo(l, d.getX() + 1, y, d.getZ(), java.util.Set.of(), 0, 0, true);
+		});
+		context.waitTicks(5);
+		var from = context.computeOnClient(mc -> mc.player.position());
+		double far = 0;
+		for (int i = 0; i < 40; i++) {
+			context.waitTick();
+			far = Math.max(far, context.computeOnClient(mc -> mc.player.position()).distanceTo(from));
+		}
+		server(l -> {
+			var p = l.players().getFirst();
+			must(p.getHealth() == p.getMaxHealth(), "it hurts nobody");
+			devils(l).forEach(d -> d.discard());
+		});
+		return far;
+	}
+
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		this.context = context;
@@ -85,8 +113,8 @@ public class DryWindsClientTest implements FabricClientGameTest {
 			context.waitTicks(120);
 			// A dust devil by day, near and further off.
 			server(l -> {
-				must(DryWinds.spin(l, 12, 14, true) != null, "one forms");
-				DryWinds.spin(l, 34, 26, true).form(22, true);
+				must(DryWinds.spin(l, 12, 14, true).form(8, true) != null, "one forms");
+				DryWinds.spin(l, 34, 26, true).form(32, true);
 				l.addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(l, 12.5, y + 0.2, 14.5, new ItemStack(Items.FEATHER)));
 				DryWinds.let(l, 13, y, 15);
 			});
@@ -112,6 +140,17 @@ public class DryWindsClientTest implements FabricClientGameTest {
 				SeasonEngine.setStorm(l, false, false);
 				SeasonEngine.setYear(2.75);
 				l.players().getFirst().teleportTo(l, 2.5, y + 2, -7.5, java.util.Set.of(), -40, 15, true);
+			});
+			// A big one tugs at a player on foot and does not hurt them, a small one leaves them where they are.
+			double small = tugged(8), big = tugged(32);
+			must(small < 0.05, "a small one does not push a player: " + small);
+			must(big > 0.5, "a big one does: " + big);
+			server(l -> {
+				var p = l.players().getFirst();
+				p.setGameMode(GameType.CREATIVE);
+				p.getAbilities().flying = true;
+				p.onUpdateAbilities();
+				p.teleportTo(l, 2.5, y + 2, -7.5, java.util.Set.of(), -40, 15, true);
 			});
 			context.waitTicks(40);
 			// The wind of a sandstorm, so that it blows for certain, but let go before the air is full of it.

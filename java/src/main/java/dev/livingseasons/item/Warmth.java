@@ -60,6 +60,8 @@ public class Warmth {
 			if (byFire(level, p)) now += ticks / (FIRE * 20);
 			// In winter walls keep the cold out, but only a fire makes you warm. On easy, walls are enough.
 			else if (!out && (!winter || Winter.harsh() == 1)) now += ticks / (SHELTER * 20);
+			// Snow all around keeps in what warmth there is.
+			else if (!out && dev.livingseasons.world.DeepWinter.snug(level, p)) now += ticks / (SHELTER * 20);
 		}
 		if (storm) {
 			now = cold >= 1 ? 0 : now - cold / (BARE * 20);

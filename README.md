@@ -26,9 +26,9 @@ These links always give you the newest version.
 
 | | For | Direct download |
 |---|---|---|
-| **Living Seasons, Java** (3.5.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
+| **Living Seasons, Java** (3.6.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Living Seasons, Bedrock** (3.5.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
+| **Living Seasons, Bedrock** (3.6.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
 
 Living Seasons Tornado is now part of Living Seasons. If you had it, or an older Living Seasons, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -63,7 +63,8 @@ These are looked after:
 
 | Java | Bedrock | |
 |---|---|---|
-| **3.5.0** | **3.5.0** | [Desert clothes and a straw hat](#desert-clothes) against sand and sun, and [thermometers](#almanac-and-thermometer) that hang on the wall |
+| **3.6.0** | **3.6.0** | [Houses of snow](#harsh-winter) that keep you warm, and [holes in the ice](#harsh-winter) you cut with an axe. [Dust devils](#dust-devils-and-tumbleweeds) like the real ones: most are small and mild, and a rare big one tugs at you and at animals. Glaciers no longer grow over your head while the world makes up for skipped time |
+| 3.5.0 | 3.5.0 | [Desert clothes and a straw hat](#desert-clothes) against sand and sun, and [thermometers](#almanac-and-thermometer) that hang on the wall |
 | 3.4.0 | 3.4.0 | [Sandstorms](#hail-heat-waves-and-sandstorms) rise, blow in gusts and settle, and the sand stings bare skin |
 | 3.3.0 | 3.3.0 | [Dust devils and tumbleweeds](#dust-devils-and-tumbleweeds) in dry country: little whirlwinds over sun-baked ground, and dry bushes that roll with the wind and pile up at your fence |
 | 3.2.2 | 3.2.2 | Fixed on Bedrock: the drops of [summer heat](#summer-heat) and the flames of [harsh winter](#harsh-winter) show above the hunger bar again. The storm command brings one that [builds up and fades](#storms-that-build-up), like those that come by themselves |
@@ -256,10 +257,12 @@ damp in between, highest in August, and fades out in September.
 
 ![A dust devil that has picked up a tumbleweed, and tumbleweeds at a fence](docs/dust-devils.jpg)
 
-**Dust devils** are little whirlwinds, 8 to 30 blocks high. They hang from no cloud and harm nothing.
+**Dust devils** are little whirlwinds. They hang from no cloud and harm nothing.
 
+- Most are mild, like the real ones: 5 to 10 blocks high, less than a block wide at the foot, with winds of around 45 mph.
+- About one in seventeen is big: 24 to 38 blocks high with 60 to 78 mph. It tugs at you and at animals, but hurts nobody.
 - They need the sun to bake the ground, so they come on clear days from the middle of the morning until late afternoon, most of them early in the
-  afternoon and in summer. In winter there are hardly any. The tallest come in heat waves.
+  afternoon and in summer. In winter there are hardly any. Heat waves bring more of the big ones.
 - They form over bare, flat ground: sand, badlands clay, dirt and dry fields, now and then in savannas and the dry grass of August.
 - Each lasts up to a minute or so and wanders along with the wind. Strong wind, clouds, rain, a sandstorm, water or a wall ends it.
 - They whirl up dropped items and tumbleweeds, in the color of the ground they stand on. With an elytra you can circle up in one.
@@ -382,9 +385,11 @@ To see them move, type `/seasons speed 100` (Bedrock: `/seasonspeed 100`), and s
 
 Winter is something to get ready for.
 
-- **The cold bites every day**, not only in blizzards. Outside, your flames burn down slowly. Under a roof they stay where they are, and only a fire fills them up. Warm armor and a torch make them last longer. When they are gone, you get hurt.
+- **The cold bites every day**, not only in blizzards. Outside, your flames burn down slowly. Under a roof they stay where they are, and only a fire or a [house of snow](#harsh-winter) fills them up. Warm armor and a torch make them last longer. When they are gone, you get hurt.
 - **[Heaters](https://github.com/RashestLynx/Minecraft-Furniture-mod#heaters)**, from Living Furniture, need coal and warm a whole house.
 - **Campfires need wood.** Click one with a log to feed it. It holds eight. With an empty hand you see how long it will burn. One that went out needs flint and steel. Soul campfires burn for good.
+- **A house of snow** warms you without a fire. Craft a Snow Shelter from 7 snow blocks around a rabbit hide or leather, and use it on flat ground. One you build yourself works too, if it has walls and a roof of snow and only one way out.
+- **Cut a hole in the ice** with any axe and fish through it. It stays open for a day, then freezes over.
 - **Animals are scarce** and have no young. Those already around stay.
 - **Berry bushes are bare**, and being out in the cold makes you hungry sooner.
 

@@ -19,7 +19,8 @@
       "dev.livingseasons.test.TogetherTest",
       "dev.livingseasons.test.ExtrasTest",
       "dev.livingseasons.test.DryWindsTest",
-      "dev.livingseasons.test.ThermometerTest"
+      "dev.livingseasons.test.ThermometerTest",
+      "dev.livingseasons.test.DeepWinterTest"
     ],
     "fabric-client-gametest": [
       "dev.livingseasons.test.ScreenshotTest",
@@ -30,7 +31,8 @@
       "dev.livingseasons.test.StormClientTest",
       "dev.livingseasons.test.DryWindsClientTest",
       "dev.livingseasons.test.DesertClientTest",
-      "dev.livingseasons.test.ThermometerClientTest"
+      "dev.livingseasons.test.ThermometerClientTest",
+      "dev.livingseasons.test.DeepWinterClientTest"
     ]
   },
   "depends": {

@@ -7,6 +7,9 @@ world before you go back to one.
 
 | Version | Download |
 |---|---|
+| 3.5.0 | [living-seasons-java.jar](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/281adf823d864d990470b789d9f8f70354efadd3/download/living-seasons-java.jar) |
+| 3.4.0 | [living-seasons-java.jar](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/838aa62a9ccbd22589ebf15eee76c428c7d6d27a/download/living-seasons-java.jar) |
+| 3.3.0 | [living-seasons-java.jar](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/ebf9ece62cbe7b10f9b6323335034eb5ce8af981/download/living-seasons-java.jar) |
 | 3.2.2 | [living-seasons-java.jar](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/f51b4626e3ac84c8a28dfcb636800f706a7aa457/download/living-seasons-java.jar) |
 | 3.2.1 | [living-seasons-java.jar](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/7ae356f3ff2407c86812eae1f78ee3666b23abe3/download/living-seasons-java.jar) |
 | 3.2.0 | [living-seasons-java.jar](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/e2fa59e6ce9cabbca8b430d9528706e7a748b23e/download/living-seasons-java.jar) |
@@ -38,6 +41,9 @@ world before you go back to one.
 
 | Version | Download |
 |---|---|
+| 3.5.0 | [living-seasons-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/281adf823d864d990470b789d9f8f70354efadd3/download/living-seasons-bedrock.mcaddon) |
+| 3.4.0 | [living-seasons-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/838aa62a9ccbd22589ebf15eee76c428c7d6d27a/download/living-seasons-bedrock.mcaddon) |
+| 3.3.0 | [living-seasons-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/ebf9ece62cbe7b10f9b6323335034eb5ce8af981/download/living-seasons-bedrock.mcaddon) |
 | 3.2.2 | [living-seasons-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/f51b4626e3ac84c8a28dfcb636800f706a7aa457/download/living-seasons-bedrock.mcaddon) |
 | 3.2.0 | [living-seasons-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/7ae356f3ff2407c86812eae1f78ee3666b23abe3/download/living-seasons-bedrock.mcaddon) |
 | 3.1.0 | [living-seasons-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/4ff04c353d58c331f86ed4b7f7d235a34323ea49/download/living-seasons-bedrock.mcaddon) |

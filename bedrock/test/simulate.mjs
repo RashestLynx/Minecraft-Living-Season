@@ -25,7 +25,7 @@ const entities = Object.fromEntries(list("entities").map((f) => JSON.parse(readF
 const entityProps = Object.fromEntries(list("entities").map((f) => JSON.parse(readFileSync(join(pack, "entities", f)))["minecraft:entity"].description).map((d) => [d.identifier, d.properties]));
 const signal = () => { const all = []; return { subscribe: (f) => all.push(f), fire: (e) => all.forEach((f) => f(e)) }; };
 const signals = () => new Proxy({}, { get: (t, k) => (t[k] ??= signal()) });
-const components = {}, props = new Map(), intervals = [], timeouts = [];
+const components = {}, itemComponents = {}, props = new Map(), intervals = [], timeouts = [];
 class ItemStack {
   constructor(typeId, amount = 1) { Object.assign(this, { typeId, amount, lore: [] }); }
   getLore() { return [...this.lore]; }
@@ -47,6 +47,7 @@ let land;
 const grid = new Map(), key = (p) => `${p.x},${p.y},${p.z}`, AIR = new Perm("minecraft:air", {});
 const parts = (id) => Object.entries(blocks[id]?.components ?? {}).filter(([k]) => components[k]).map(([k, v]) => [components[k], { params: v }]);
 class Block {
+  get location() { return { x: this.x, y: this.y, z: this.z }; } below() { return new Block({ x: this.x, y: this.y - 1, z: this.z }); }
   constructor(p) { Object.assign(this, { x: Math.floor(p.x), y: Math.floor(p.y), z: Math.floor(p.z), dimension: dim }); }
   get permutation() { return grid.get(key(this)) ?? land?.(this.x, this.y, this.z) ?? AIR; }
   get isValid() { return true; }
@@ -125,7 +126,7 @@ const clear = () => { grid.clear(); live = []; dropped = []; };
 
 const load = (n) => import(pathToFileURL(join(dir, `scripts/${n}.js`)));
 await load("main");
-system.beforeEvents.startup.fire({ blockComponentRegistry: { registerCustomComponent: (n, c) => (components[n] = c) }, itemComponentRegistry: { registerCustomComponent() {} }, customCommandRegistry: { registerCommand() {}, registerEnum() {} } });
+system.beforeEvents.startup.fire({ blockComponentRegistry: { registerCustomComponent: (n, c) => (components[n] = c) }, itemComponentRegistry: { registerCustomComponent: (n, c) => (itemComponents[n] = c) }, customCommandRegistry: { registerCommand() {}, registerEnum() {} } });
 for (const b of Object.values(blocks)) for (const k of Object.keys(b.components)) if (/^l[sf]:/.test(k) && !components[k]) ok(false, "every custom component exists", k);
 const W = await load("world"), Links = await load("links"), Left = await load("leftovers"), { config, understand, DEFAULTS, change } = await load("config"), { now } = await load("clock");
 W.initWorld();
@@ -201,7 +202,8 @@ const tell = (id, message) => system.afterEvents.scriptEventReceive.fire({ id, m
   land = (x, y) => (y < -64 || y > TOP ? undefined : y === TOP ? (x > 200 ? sandy : grass) : stone);
   const cells = (v) => { const out = [], { from: f, to: t } = v; if ((t.x - f.x + 1) * (t.y - f.y + 1) * (t.z - f.z + 1) < grid.size) { for (let x = f.x; x <= t.x; x++) for (let y = f.y; y <= t.y; y++) for (let z = f.z; z <= t.z; z++) if (grid.has(`${x},${y},${z}`)) out.push({ x, y, z }); return out; } for (const k of grid.keys()) { const [x, y, z] = k.split(",").map(Number); if (x >= v.from.x && x <= v.to.x && y >= v.from.y && y <= v.to.y && z >= v.from.z && z <= v.to.z) out.push({ x, y, z }); } return out; };
   const some = (v, { includeTypes }) => cells(v).filter((p) => includeTypes.includes(new Block(p).typeId));
-  const below = ({ x, y, z }, o = {}) => { for (let i = Math.min(Math.floor(y) - 1, TOP + 40); i >= -64; i--) { const b = new Block({ x, y: i, z }); if (!b.isAir && !o.excludeTypes?.includes(b.typeId) && (!o.includeTypes || o.includeTypes.includes(b.typeId))) return b; if (o.maxDistance && Math.floor(y) - i >= o.maxDistance) return undefined; } };
+  let highest = TOP + 40;
+  const below = ({ x, y, z }, o = {}) => { for (let i = Math.min(Math.floor(y) - 1, highest); i >= -64; i--) { const b = new Block({ x, y: i, z }); if (!b.isAir && !o.excludeTypes?.includes(b.typeId) && (!o.includeTypes || o.includeTypes.includes(b.typeId))) return b; if (o.maxDistance && Math.floor(y) - i >= o.maxDistance) return undefined; } };
   let time = 6000; const skies = [], effects = [], hurt = [], bars = [], shown = new Set(), chat = [];
   Object.assign(dim, { setBlockPermutation: (p, to) => new Block(p).setPermutation(to), getBlocks: (v, f) => ({ getBlockLocationIterator: () => some(v, f)[Symbol.iterator]() }), containsBlock: (v, f) => some(v, f).length > 0, getTopmostBlock: ({ x, z }) => below({ x, y: 320, z }), getBlockBelow: below, getBiome: ({ x }) => ({ id: x > 200 ? "minecraft:desert" : "minecraft:plains" }), isChunkLoaded: ({ x, z }) => Math.abs(x) < 400 && Math.abs(z) < 60, setWeather: (w) => skies.push(w), spawnParticle: (id) => shown.add(id), runCommand() {}, getEntitiesAtBlockLocation: () => [] });
   const near = dim.getEntities; dim.getEntities = (o) => near({ type: undefined, ...o }).filter(() => o.type);
@@ -319,7 +321,45 @@ const tell = (id, message) => system.afterEvents.scriptEventReceive.fire({ id, m
     dropped = []; world.afterEvents.entityHitEntity.fire({ damagingEntity: player, hitEntity: one }); ok(!one.isValid, "it falls apart when hit"); const old = dim.spawnEntity("ls:tumbleweed", one.location); world.afterEvents.entityLoad.fire({ entity: old }); ok(!old.isValid, "one left over from another day is gone"); for (const b of balls) b.isValid = false;
     shown.clear(); const d = Dry.spin(gx, 0, true), weed = Dry.release(gx + 1, floor, 0.5); let top = 0; for (let i = 0; i < 200; i++) { system.currentTick++; now.clock = in_(5); now.clock.windX = 1; now.clock.windZ = 0; Dry.tick(); fall(); top = Math.max(top, weed.location.y - floor); }
     ok(shown.has("ls:devil_dust") && shown.has("ls:devil_skirt"), "a dust devil shows"); ok(top > 1 && top < 6, "and whirls a tumbleweed up", top); ok(Dry.lift({ x: d.x, y: d.y + 5, z: d.z }) > 0.5 && !Dry.lift({ x: d.x + 9, y: d.y + 5, z: d.z }), "it carries a glider");
+    // Most are mild, a rare one is big, and only a big one tugs. It leaves people in creative mode alone.
+    const sizes = (hot) => Array.from({ length: 20000 }, () => Dry.size(hot)), share = (all) => all.filter((t) => t >= 24).length / all.length, usual = sizes(false), mild = usual.filter((t) => t < 24), strong = usual.filter((t) => t >= 24).map(Dry.mph);
+    ok(Math.abs(share(usual) - 0.06) < 0.01 && Math.abs(share(sizes(true)) - 0.15) < 0.015, "a big dust devil is rare, less so in a heat wave", share(usual));
+    ok(mild.every((t) => t >= 4.5 && t <= 10) && Math.abs(mild.reduce((n, t) => n + Dry.mph(t), 0) / mild.length - 45) < 1 && Math.min(...strong) >= 60 && Math.max(...strong) <= 78, "around 45 mph in most, 60 to 78 in a big one");
+    const pushed = (tall, typeId, mode) => {
+      let sum = 0; d.tall = tall; const e = { typeId, location: { x: d.x + 1, y: d.y, z: d.z }, getComponent: (k) => (k === "minecraft:health" ? {} : undefined), getGameMode: () => mode, applyImpulse: (i) => (sum += Math.hypot(i.x, i.z)) };
+      const before = dim.getEntities; dim.getEntities = (q) => (q.type ? [] : [Object.assign(e, { location: { x: d.x + 1, y: d.y, z: d.z } })]); for (let i = 0; i < 20; i++) { system.currentTick++; Dry.tick(); } dim.getEntities = before; return sum;
+    };
+    ok(pushed(32, "minecraft:pig") > 0.1 && pushed(32, "minecraft:player", "Survival") > 0.1, "a big one tugs at animals and people"); ok(!pushed(8, "minecraft:pig") && !pushed(32, "minecraft:player", "Creative"), "a small one does not, nor at people in creative mode");
     d.life = d.age + 2; for (let i = 0; i < 3; i++) Dry.tick(); ok(!Dry.spinning().includes(d), "and is gone after a while"); for (const b of balls) b.isValid = false; [dim.spawnEntity, dim.getEntities] = was;
+  }
+  // A house of snow from the kit, and holes in the ice.
+  {
+    const Deep = await load("deepwinter"), snow = new Perm("minecraft:snow", {}), gx = 600; grid.clear();
+    for (let x = gx - 12; x < gx + 12; x++) for (let z = -12; z < 12; z++) grid.set(`${x},${TOP},${z}`, snow);
+    const bag = new Box(9), told = [], p = { typeId: "minecraft:player", isValid: true, dimension: dim, location: { x: gx + 0.5, y: TOP + 1, z: 0.5 }, selectedSlotIndex: 0, mode: "Survival", getGameMode() { return this.mode; }, getRotation: () => ({ x: 0, y: 0 }), getHeadLocation() { return { ...this.location, y: this.location.y + 1.62 }; }, getComponent: (n) => (n === "minecraft:inventory" ? { container: bag } : undefined), onScreenDisplay: { setActionBar: (t) => told.push(t) }, playSound() {} };
+    const kit = (n) => { bag.setItem(0, new ItemStack("ls:snow_shelter", n)); itemComponents["ls:builds"].onUseOn({ source: p, block: new Block({ x: gx, y: TOP, z: 0 }), itemStack: bag.getItem(0) }); return bag.getItem(0)?.amount ?? 0; };
+    const is = (x, y, z) => new Block({ x: gx + x, y: TOP + y, z }).typeId;
+    ok(!Deep.snug(p) && kit(2) === 1, "the kit puts up a house of snow and is used up", bag.getItem(0)?.amount ?? 0);
+    ok(is(0, 1, 1) === "minecraft:air" && is(0, 2, 1) === "minecraft:air" && is(0, 3, 1) === "minecraft:snow" && is(0, 1, 5) === "minecraft:snow" && is(2, 1, 3) === "minecraft:snow" && is(0, 3, 3) === "minecraft:snow", "with a door toward whoever built it, walls and a roof");
+    p.location = { x: gx + 0.5, y: TOP + 1, z: 3.5 }; ok(Deep.snug(p), "it is warm inside");
+    for (const y of [1, 2]) new Block({ x: gx + 2, y: TOP + y, z: 3 }).setType("minecraft:air"); ok(!Deep.snug(p), "not with two ways out");
+    p.location = { x: gx + 0.5, y: TOP + 1, z: 0.5 }; ok(kit(1) === 1 && /not enough flat/.test(told.at(-1)), "where there is no room it says so and keeps the kit", told.at(-1));
+    const ice = new Perm("minecraft:ice", {}), at = { x: gx - 6, y: TOP, z: -6 }; grid.set(`${at.x},${TOP},${at.z}`, ice); grid.set(`${at.x},${TOP - 1},${at.z}`, new Perm("minecraft:water", {}));
+    const axe = { typeId: "minecraft:stone_axe", hasTag: (t) => t === "minecraft:is_axe" }; bag.setItem(0, undefined);
+    ok(!Deep.used({ player: p, block: new Block(at), itemStack: { typeId: "minecraft:stick", hasTag: () => false } }) && Deep.used({ player: p, block: new Block(at), itemStack: axe }), "an axe works on ice, a stick does not"); go(3);
+    ok(new Block(at).typeId === "minecraft:water" && Deep.hole(at.x, at.z) && !Deep.hole(at.x + 1, at.z), "a hole down to the water that stays open"); system.currentTick += 24001; ok(!Deep.hole(at.x, at.z), "for a day");
+    const makes = list("recipes").map((f) => JSON.parse(readFileSync(join(pack, "recipes", f)))["minecraft:recipe_shaped"]).filter((r) => r?.result.item === "ls:snow_shelter").map((r) => r.key.H.item).sort(); ok(makes.join() === "minecraft:leather,minecraft:rabbit_hide", "rabbit hide or leather makes the kit", makes);
+    grid.clear();
+  }
+  // While it makes up for lost time, no ice grows over somebody's head.
+  {
+    const Ice = await load("glacier"), was = [land, dim.getPlayers, player.location, now.replay, config.glaciers], gx = 3000, foot = (x, z) => 134 + Math.min(12, Math.floor(((x - gx) ** 2 + z * z) / 60));
+    highest = 180; grid.clear(); land = (x, y, z) => (y < -64 || y > foot(x, z) ? undefined : new Perm("minecraft:stone", {})); dim.getPlayers = () => [player]; player.location = { x: gx + 0.5, y: 135, z: 0.5 };
+    config.glaciers = true; now.replay = true; now.clock = in_(11); system.currentTick += 100000; Ice.forgetLand(); W.forgetNear(gx, 0, 60);
+    for (let i = 0; i < 2; i++) for (let x = gx - 12; x <= gx + 12; x++) for (let z = -12; z <= 12; z++) Ice.visit(now.clock, x, z, 14, 2);
+    let near = 0, far = 0; for (const [k, p] of grid) if (/glacier/.test(p.type.id)) { const [x, , z] = k.split(",").map(Number); Math.abs(x - gx) < 2 && Math.abs(z) < 2 ? near++ : far++; }
+    ok(near === 0 && far > 300, "a glacier that makes up for lost time leaves people room", [near, far]);
+    grid.clear(); [land, dim.getPlayers, player.location, now.replay, config.glaciers] = was; highest = TOP + 40; Ice.forgetLand(); W.forgetNear(gx, 0, 60);
   }
   // Every particle and fog the scripts name is there.
   const names_ = new Set([...readdirSync(join(pack, "../resource/particles")).map((f) => JSON.parse(readFileSync(join(pack, "../resource/particles", f))).particle_effect.description.identifier), ...readdirSync(join(pack, "../resource/fogs")).map((f) => JSON.parse(readFileSync(join(pack, "../resource/fogs", f)))["minecraft:fog_settings"].description.identifier)]);

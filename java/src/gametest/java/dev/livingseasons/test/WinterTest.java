@@ -129,9 +129,15 @@ public class WinterTest {
 			dev.livingseasons.world.Glacier.clear();
 			int early = bring.getAsInt(), still = ice.getAsInt();
 			SeasonEngine.repaint();
+			var somebody = helper.makeMockServerPlayerInLevel();
+			somebody.setPos(cx + 0.5, 135, cz + 0.5);
 			int late = bring.getAsInt(), grown = ice.getAsInt(), again = bring.getAsInt();
 			check(first == 9 && none == 0 && early == 0 && still == 0, "land painted by an older version has no ice", first + " " + none + " " + early + " " + still);
 			check(late == 9 && grown > winter * 0.7 && again == 0, "it gets its ice once, right after the update", late + " chunks, " + grown + " of " + winter + ", then " + again);
+			int over = 0, beside = 0;
+			for (int x = -6; x <= 6; x++) for (int z = -6; z <= 6; z++) if (level.getBlockState(new BlockPos(cx + x, land.applyAsInt(x, z) + 1, cz + z)).is(dev.livingseasons.block.ModBlocks.GLACIER)) if (Math.abs(x) < 2 && Math.abs(z) < 2) over++; else beside++;
+			level.getServer().getPlayerList().remove(somebody);
+			check(over == 0 && beside > 40, "but not over somebody's head", over + " over, " + beside + " beside");
 		} finally {
 			SeasonConfig.INSTANCE.glaciers = true;
 			SeasonConfig.INSTANCE.floods = floods;
