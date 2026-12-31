@@ -19,6 +19,7 @@
       "dev.livingseasons.test.TogetherTest",
       "dev.livingseasons.test.ExtrasTest",
       "dev.livingseasons.test.DryWindsTest",
+      "dev.livingseasons.test.WindTest",
       "dev.livingseasons.test.ThermometerTest",
       "dev.livingseasons.test.DeepWinterTest"
     ],
@@ -30,6 +31,7 @@
       "dev.livingseasons.test.ExtrasClientTest",
       "dev.livingseasons.test.StormClientTest",
       "dev.livingseasons.test.DryWindsClientTest",
+      "dev.livingseasons.test.WindClientTest",
       "dev.livingseasons.test.DesertClientTest",
       "dev.livingseasons.test.ThermometerClientTest",
       "dev.livingseasons.test.DeepWinterClientTest"

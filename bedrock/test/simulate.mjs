@@ -209,7 +209,7 @@ const tell = (id, message) => system.afterEvents.scriptEventReceive.fire({ id, m
   const near = dim.getEntities; dim.getEntities = (o) => near({ type: undefined, ...o }).filter(() => o.type);
   Object.assign(world, { getDynamicPropertyIds: () => [...props.keys()], tickingAreaManager: { getAllTickingAreas: () => [], hasCapacity: () => false, removeTickingArea() {}, createTickingArea: async () => {} }, gameRules: { doWeatherCycle: false, doFireTick: true }, getTimeOfDay: () => time % 24000, getAbsoluteTime: () => time, sendMessage: (m) => chat.push(m) });
   const kept = {}, health = { currentValue: 20 }, tired = { currentValue: 0, effectiveMin: 0, effectiveMax: 4, setCurrentValue(v) { this.currentValue = v; } }, worn = {}, had = player.getComponent;
-  Object.assign(player, { name: "Somebody", location: { x: 0.5, y: TOP + 1, z: 0.5 }, isInWater: false, isOnGround: true, isSprinting: false, isGliding: false, clientSystemInfo: { memoryTier: 4, maxRenderDistance: 16 }, getHeadLocation() { return { ...this.location, y: this.location.y + 1.6 }; }, getVelocity: () => ({ x: 0, y: 0, z: 0 }), getDynamicProperty: (k) => kept[k], setDynamicProperty: (k, v) => (v === undefined ? delete kept[k] : (kept[k] = v)), playSound() {}, spawnParticle: (id) => shown.add(id), runCommand: (c) => shown.add(c), addEffect: (e) => effects.push(e), applyDamage: (n) => { hurt.push(n); health.currentValue -= n; }, sendMessage: (m) => chat.push(m), onScreenDisplay: { setActionBar: (t) => bars.push(t), setTitle() {} },
+  Object.assign(player, { inputInfo: { getMovementVector: () => ({ x: 0, y: 0 }) }, name: "Somebody", location: { x: 0.5, y: TOP + 1, z: 0.5 }, isInWater: false, isOnGround: true, isSprinting: false, isGliding: false, clientSystemInfo: { memoryTier: 4, maxRenderDistance: 16 }, getHeadLocation() { return { ...this.location, y: this.location.y + 1.6 }; }, getVelocity: () => ({ x: 0, y: 0, z: 0 }), getDynamicProperty: (k) => kept[k], setDynamicProperty: (k, v) => (v === undefined ? delete kept[k] : (kept[k] = v)), playSound() {}, spawnParticle: (id) => shown.add(id), runCommand: (c) => shown.add(c), addEffect: (e) => effects.push(e), applyDamage: (n) => { hurt.push(n); health.currentValue -= n; }, sendMessage: (m) => chat.push(m), onScreenDisplay: { setActionBar: (t) => bars.push(t), setTitle() {} },
     getComponent(n) { return n === "minecraft:health" ? health : n === "minecraft:player.exhaustion" ? tired : n === "minecraft:equippable" ? { getEquipment: (s) => worn[s] } : had.call(this, n); } });
   change({ view: 0, radius: 1, msPerTick: 2 });
   world.afterEvents.worldLoad.fire({}); intervals.push(() => { time++; });
@@ -360,6 +360,30 @@ const tell = (id, message) => system.afterEvents.scriptEventReceive.fire({ id, m
     let near = 0, far = 0; for (const [k, p] of grid) if (/glacier/.test(p.type.id)) { const [x, , z] = k.split(",").map(Number); Math.abs(x - gx) < 2 && Math.abs(z) < 2 ? near++ : far++; }
     ok(near === 0 && far > 300, "a glacier that makes up for lost time leaves people room", [near, far]);
     grid.clear(); [land, dim.getPlayers, player.location, now.replay, config.glaciers] = was; highest = TOP + 40; Ice.forgetLand(); W.forgetNear(gx, 0, 60);
+  }
+  // The wind: gusts and lulls, calm days and windy ones, and what a gust pushes.
+  {
+    const Gusts = await load("gusts"), Sky = await load("weather"), c = in_(8), was = [player.location, player.applyImpulse, player.inputInfo, system.currentTick, now.clock, dim.getEntities], gx = 100;
+    let low = 1, high = 0, jump = 0, strong = 0, left = 0, right = 0, calmest = 1, windiest = 0;
+    for (let day = 0; day < 20; day++) {
+      let all = 0;
+      for (let t = day * 24000; t < (day + 1) * 24000; t += 5) {
+        const w = Sky.wind(c, t, 0), s = Sky.swing(t); low = Math.min(low, w); high = Math.max(high, w); jump = Math.max(jump, Math.abs(Sky.wind(c, t + 5, 0) - w)); left = Math.min(left, s); right = Math.max(right, s);
+        if (Sky.gust(t) > 0.5 && Sky.gust(t - 5) <= 0.5) strong++; all += w / 4800;
+      }
+      calmest = Math.min(calmest, all); windiest = Math.max(windiest, all);
+    }
+    ok(low < 0.25 && high > 0.9 && jump < 0.25, "the wind goes from calm to a gale without a jump", [low, high, jump]); ok(strong / 20 > 25 && windiest - calmest > 0.25, "gusts all day, on calm days and windy ones", [strong / 20, calmest, windiest]); ok(left < -20 && right > 20 && left > -70 && right < 70, "and it swings", [left, right]);
+    let t = 24000; while (t % 2 || !(Sky.gust(t) > 0.75 && Sky.wind(c, t, 0) > 0.95)) t++;
+    const pushed = (moves, more = {}) => { let sum = 0; Object.assign(player, { isSneaking: false }, more, { inputInfo: { getMovementVector: () => ({ x: 0, y: moves ? 1 : 0 }) }, applyImpulse: (i) => (sum += i.x) }); now.clock = in_(8); system.currentTick = t; Gusts.tick(); player.isSneaking = false; return sum; };
+    grid.clear(); player.location = { x: gx + 0.5, y: TOP + 1, z: 0.5 }; system.currentTick = t; W.forgetNear(gx, 0, 12);
+    const walks = pushed(true), stands = pushed(false), sneaks = pushed(true, { isSneaking: true }); ok(walks > 0.03 && walks < 0.1 && !stands && !sneaks, "a gust pushes who walks, nobody who stands or sneaks", [walks, stands, sneaks]);
+    config.windPushes = false; ok(!pushed(true), "nobody when that is off"); config.windPushes = true; ok(shown.has("ls:swept") || !/sand|snow/.test(W.col(gx, 0).top ?? ""), "what lies loose flies");
+    for (let y = 1; y < 5; y++) grid.set(`${gx - 3},${TOP + y},0`, new Perm("minecraft:stone", {})); W.forgetNear(gx, 0, 12); ok(Gusts.shelter(player.getHeadLocation()) > 0.5 && !pushed(true) && !Gusts.shelter({ x: gx + 0.5, y: TOP + 8, z: 0.5 }), "a wall keeps it off, but not above it", Gusts.shelter(player.getHeadLocation()));
+    grid.clear(); W.forgetNear(gx, 0, 12);
+    let fly = 0; const arrow = { id: "arrow", typeId: "minecraft:arrow", location: { x: gx + 0.5, y: TOP + 9, z: 0.5 }, getVelocity: () => ({ x: 0, y: 0, z: 1 }), applyImpulse: (i) => (fly += i.x) }; dim.getEntities = (o) => (o.type === "minecraft:arrow" ? [arrow] : []); pushed(false); ok(fly > 0.005 && fly < 0.02, "it carries arrows off", fly);
+    [player.location, player.applyImpulse, player.inputInfo, system.currentTick, now.clock, dim.getEntities] = was; W.forgetNear(gx, 0, 12);
+    Engine.setWind(90); const held = Engine.status(player); Engine.freeWind(); ok(/toward|south at \d+ mph/.test(held), "it stays where somebody sets it, and says how hard it blows", held.match(/Wind[^.]*/)[0]);
   }
   // Every particle and fog the scripts name is there.
   const names_ = new Set([...readdirSync(join(pack, "../resource/particles")).map((f) => JSON.parse(readFileSync(join(pack, "../resource/particles", f))).particle_effect.description.identifier), ...readdirSync(join(pack, "../resource/fogs")).map((f) => JSON.parse(readFileSync(join(pack, "../resource/fogs", f)))["minecraft:fog_settings"].description.identifier)]);

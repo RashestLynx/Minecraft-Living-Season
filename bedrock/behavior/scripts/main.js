@@ -28,6 +28,7 @@ import * as Smoke from "./smoke.js";
 import * as Leftovers from "./leftovers.js";
 import * as DryWinds from "./drywinds.js";
 import * as DeepWinter from "./deepwinter.js";
+import * as Gusts from "./gusts.js";
 
 const overworld = (d) => d.id === "minecraft:overworld";
 
@@ -62,6 +63,7 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(Grit.tick);
   every(Hail.tick);
   every(DryWinds.tick);
+  every(Gusts.tick);
   every(Gifts.tick);
   every(Goals.tick);
   every(Almanac.tick);

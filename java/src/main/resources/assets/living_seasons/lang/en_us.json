@@ -136,6 +136,8 @@
   "living_seasons.settings.hail.tip": "Three in ten thunderstorms from April to August bring hail. It beats down crops, and hurts without a helmet or a roof.",
   "living_seasons.settings.dustDevils": "Dust devils",
   "living_seasons.settings.dustDevils.tip": "Little whirlwinds over bare, sun-baked ground, around noon on clear and hot days. They harm nothing.",
+  "living_seasons.settings.windPushes": "Wind pushes",
+  "living_seasons.settings.windPushes.tip": "Strong gusts push you while you walk, fly or sail, and carry arrows and dropped items off. Sneak to stand firm, or get behind a wall.",
   "living_seasons.settings.tumbleweeds": "Tumbleweeds",
   "living_seasons.settings.tumbleweeds.tip": "Dry bushes that the wind rolls through deserts, badlands, savannas and fall plains. They pile up against fences.",
   "entity.living_seasons.dust_devil": "Dust Devil",

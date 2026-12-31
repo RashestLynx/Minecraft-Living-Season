@@ -51,6 +51,8 @@ public class LivingSeasons implements ModInitializer {
 	public static final SimpleParticleType MIST = FabricParticleTypes.simple(true);
 	public static final SimpleParticleType FOOTPRINT = FabricParticleTypes.simple(true);
 	public static final SimpleParticleType SNOW_POWDER = FabricParticleTypes.simple(true);
+	/** Sand and loose snow that a gust sweeps along. */
+	public static final SimpleParticleType SWEPT = FabricParticleTypes.simple(true);
 	public static final SimpleParticleType HOT_AIR = FabricParticleTypes.simple(true);
 	public static final SimpleParticleType ROOM_SMOKE = FabricParticleTypes.simple(true);
 	public static final SimpleParticleType SAND_STREAK = FabricParticleTypes.simple(true);
@@ -101,6 +103,7 @@ public class LivingSeasons implements ModInitializer {
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("mist"), MIST);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("footprint"), FOOTPRINT);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("snow_powder"), SNOW_POWDER);
+		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("swept"), SWEPT);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("hot_air"), HOT_AIR);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("room_smoke"), ROOM_SMOKE);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("sand_streak"), SAND_STREAK);

@@ -26,9 +26,9 @@ These links always give you the newest version.
 
 | | For | Direct download |
 |---|---|---|
-| **Living Seasons, Java** (3.6.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
+| **Living Seasons, Java** (3.7.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Living Seasons, Bedrock** (3.6.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
+| **Living Seasons, Bedrock** (3.7.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
 
 Living Seasons Tornado is now part of Living Seasons. If you had it, or an older Living Seasons, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -63,7 +63,8 @@ These are looked after:
 
 | Java | Bedrock | |
 |---|---|---|
-| **3.6.0** | **3.6.0** | [Houses of snow](#harsh-winter) that keep you warm, and [holes in the ice](#harsh-winter) you cut with an axe. [Dust devils](#dust-devils-and-tumbleweeds) like the real ones: most are small and mild, and a rare big one tugs at you and at animals. Glaciers no longer grow over your head while the world makes up for skipped time |
+| **3.7.0** | **3.7.0** | [Wind that changes](#wind-that-changes): gusts, lulls, calm and windy days, shelter behind walls, and gusts that push you, your arrows and your boat |
+| 3.6.0 | 3.6.0 | [Houses of snow](#harsh-winter) that keep you warm, and [holes in the ice](#harsh-winter) you cut with an axe. [Dust devils](#dust-devils-and-tumbleweeds) like the real ones: most are small and mild, and a rare big one tugs at you and at animals. Glaciers no longer grow over your head while the world makes up for skipped time |
 | 3.5.0 | 3.5.0 | [Desert clothes and a straw hat](#desert-clothes) against sand and sun, and [thermometers](#almanac-and-thermometer) that hang on the wall |
 | 3.4.0 | 3.4.0 | [Sandstorms](#hail-heat-waves-and-sandstorms) rise, blow in gusts and settle, and the sand stings bare skin |
 | 3.3.0 | 3.3.0 | [Dust devils and tumbleweeds](#dust-devils-and-tumbleweeds) in dry country: little whirlwinds over sun-baked ground, and dry bushes that roll with the wind and pile up at your fence |
@@ -105,7 +106,7 @@ These are looked after:
 | **[Dunes](#dunes)** | Sand that the wind heaps up in the desert and moves along, over houses too |
 | **[Dust devils and tumbleweeds](#dust-devils-and-tumbleweeds)** | Little whirlwinds on hot days, and dry bushes that roll with the wind |
 | **[Danger](#avalanches)** | [Avalanches](#avalanches), breaking [roofs](#how-to-keep-your-roof), thin ice, blizzards, wildfires |
-| **[Weather](#weather-and-wind)** | Weather that suits each month, [storms that build up](#storms-that-build-up), cold snaps, years that differ, wind you can see, [foggy mornings](#foggy-mornings), [severe storms, tornadoes and waterspouts](#severe-storms-and-tornadoes), [hail, heat waves and sandstorms](#hail-heat-waves-and-sandstorms) |
+| **[Weather](#weather-and-wind)** | Weather that suits each month, [storms that build up](#storms-that-build-up), cold snaps, years that differ, [wind that changes](#wind-that-changes) and pushes you in a gust, [foggy mornings](#foggy-mornings), [severe storms, tornadoes and waterspouts](#severe-storms-and-tornadoes), [hail, heat waves and sandstorms](#hail-heat-waves-and-sandstorms) |
 | **[Winter](#winter)** | No farming, snow that kills crops, and a [harsh winter](#harsh-winter) with cold, firewood and scarce animals |
 | **[Staying warm](#staying-warm)** | A warmth bar, 24 pieces of [warm armor](#warm-armor), torches that light your way in your hand |
 | **[Summer heat](#summer-heat)** | August wears you out in the sun. Shade, water, drinks and light clothes help |
@@ -205,7 +206,13 @@ The year has twelve stages, one for each month, and each has its own weather. Ev
 | **Midwinter** | January | The heaviest snow, and half of all storms are blizzards | 54% |
 | **Late Winter** | February | Fewer storms, but a late blizzard is possible | 20% |
 
-Wind blows all year, in gusts, and changes direction with the weather. It carries leaves, snow and fire.
+### Wind that changes
+
+- **Never the same for long.** Some days are calm and some are windy. Gusts rise in a second and die down slowly, with lulls in between. The wind swings back and forth on its own, and turns for good with the weather.
+- **You can see and hear it:** a gust sweeps sand and loose snow along the ground. Behind a wall, a hill or a wood it is calmer and quieter, and high up it blows harder.
+- **A strong gust pushes you** while you walk, jump or glide, and it pushes the boat you row. Standing still or sneaking keeps you where you are.
+- **It carries things off:** leaves, snow, fire, tumbleweeds, and arrows in flight, so aim into the wind. The hardest gusts roll dropped items along the ground.
+- **Set it yourself:** `/seasons wind east`, on Bedrock `/seasonwind east`. Use `free` to let it blow where it likes again.
 
 ### Storms that build up
 
@@ -608,6 +615,7 @@ Every world keeps its own settings, and a new one starts with everything on.
 | Hail | On | Three in ten [thunderstorms](#hail-heat-waves-and-sandstorms) from April to August |
 | Dust devils | On | [Little whirlwinds](#dust-devils-and-tumbleweeds) over bare ground on hot days |
 | Tumbleweeds | On | [Dry bushes](#dust-devils-and-tumbleweeds) that roll with the wind |
+| Wind pushes | On | [Strong gusts](#wind-that-changes) push you, arrows, boats and dropped items |
 
 **How far the seasons reach (Java):** as far as you can see. Land in the distance gets its snow, ice and bare trees a piece at
 a time, starting with what is ahead of you, so give it a moment in a new place. The slider goes from 4 to 32 chunks. To see that far, set
@@ -650,7 +658,7 @@ Everything except `/seasons` needs cheats or operator rights. The percent is how
 | `/seasons weather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow\|hail\|heatwave\|sandstorm\|dustdevil\|tumbleweeds>` | Change the weather. Snow falls in winter, March and November, and heat waves come in July and August |
 | `/seasons weather tornado <1 to 5>` | A tornado of that category |
 | `/seasons winter <off\|easy\|normal\|hard>` | How harsh winter is |
-| `/seasons wind <east\|south\|west\|north>` | Where the wind blows. A number of degrees works too |
+| `/seasons wind <east\|south\|west\|north\|free>` | Where the wind blows. `free` lets it choose again. A number of degrees works too |
 | `/seasons avalanche` | Set off the slope you stand on |
 | `/seasons lightning` | Lightning ahead of you |
 
@@ -675,7 +683,7 @@ weather. The rest are shortcuts for operators.
 | `/seasondistance <chunks>` | How far snowfall, wind and melting reach around each player, up to 12 |
 | `/seasonweather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow\|hail\|heatwave\|sandstorm\|dustdevil\|tumbleweeds>` | Change the weather. Snow falls in winter, March and November, and heat waves come in July and August |
 | `/seasonweather tornado <1 to 5>` | A tornado of that category |
-| `/seasonwind <east\|south\|west\|north>` | Where the wind blows |
+| `/seasonwind <east\|south\|west\|north\|free>` | Where the wind blows. `free` lets it choose again |
 | `/avalanche` | Set off the slope you stand on |
 | `/drylightning` | Lightning ahead of you |
 
