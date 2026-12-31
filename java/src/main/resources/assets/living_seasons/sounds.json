@@ -1,0 +1,11 @@
+{
+  "siren": {
+    "subtitle": "subtitles.living_seasons.siren",
+    "sounds": [
+      {
+        "name": "living_seasons:siren",
+        "attenuation_distance": 64
+      }
+    ]
+  }
+}

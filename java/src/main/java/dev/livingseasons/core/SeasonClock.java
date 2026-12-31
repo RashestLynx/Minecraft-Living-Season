@@ -11,11 +11,23 @@ package dev.livingseasons.core;
  * rime: how white the grass is after a frosty night, 0 to 1.
  * rain: how hard it rains or snows, 0 when it is dry to 1. cover: how much of the sky is clouded over, 0 to 1. chill: how many °C warmer than usual these days are, below 0 for colder.
  * hail: it is hailing where it rains. heatWave: a few days hotter than the rest. sandstorm: the deserts are full of flying sand. dust: how thick it is, 0 to 1.
+ * ice: the rain freezes to whatever it falls on. hurricane: how hard one blows, 0 when there is none; next to nothing in its eye.
+ * downpour: how hard it rains in jungles and savannas, which have a weather of their own, or -1 if they go along with everybody else's. flashes: how close the lightning of a thunderstorm is, 0 for none.
  */
-public record SeasonClock(double year, double yearPerTick, float windX, float windZ, boolean blizzard, boolean severe, float fog, boolean flurry, float rime, boolean hail, boolean heatWave, boolean sandstorm, float rain, float cover, float chill, float dust) {
+public record SeasonClock(double year, double yearPerTick, float windX, float windZ, boolean blizzard, boolean severe, float fog, boolean flurry, float rime, boolean hail, boolean heatWave, boolean sandstorm, float rain, float cover, float chill, float dust,
+	boolean ice, float hurricane, float downpour, float flashes) {
 	/** Is the ground frozen at this height? The edge is a clean line that comes down from the peaks in winter and goes back up in spring, all gone by a tenth of it. */
 	public boolean frosty(double y) {
 		return year < 1 ? year < 0.02 + 0.06 * Math.clamp((y - 66) / 110.0, 0, 1) : localYear(y) >= 2.9;
+	}
+
+	public SeasonClock(double year, double yearPerTick, float windX, float windZ, boolean blizzard, boolean severe, float fog, boolean flurry, float rime, boolean hail, boolean heatWave, boolean sandstorm, float rain, float cover, float chill, float dust) {
+		this(year, yearPerTick, windX, windZ, blizzard, severe, fog, flurry, rime, hail, heatWave, sandstorm, rain, cover, chill, dust, false, 0, -1, 0);
+	}
+
+	/** In the middle of a hurricane, where the sun shines. */
+	public boolean eye() {
+		return hurricane > 0 && hurricane < Tempest.EYE;
 	}
 
 	public SeasonClock(double year, double yearPerTick, float windX, float windZ, boolean blizzard, boolean severe, float fog, boolean flurry, float rime, boolean hail, boolean heatWave, boolean sandstorm, float rain, float cover, float chill) {
@@ -203,7 +215,7 @@ public record SeasonClock(double year, double yearPerTick, float windX, float wi
 	}
 
 	public SeasonClock advance(double ticks) {
-		return new SeasonClock(wrap(year + yearPerTick * ticks), yearPerTick, windX, windZ, blizzard, severe, fog, flurry, rime, hail, heatWave, sandstorm, rain, cover, chill, dust);
+		return new SeasonClock(wrap(year + yearPerTick * ticks), yearPerTick, windX, windZ, blizzard, severe, fog, flurry, rime, hail, heatWave, sandstorm, rain, cover, chill, dust, ice, hurricane, downpour, flashes);
 	}
 
 	/** Cheap deterministic noise, used so colours and drops look patchy rather than uniform. */

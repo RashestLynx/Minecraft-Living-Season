@@ -100,6 +100,18 @@
     },
     "ls_straw_hat": {
       "textures": "textures/items/ls_straw_hat"
+    },
+    "ls_weather_vane": {
+      "textures": "textures/items/ls_weather_vane"
+    },
+    "ls_windsock": {
+      "textures": "textures/items/ls_windsock"
+    },
+    "ls_barometer": {
+      "textures": "textures/items/ls_barometer"
+    },
+    "ls_storm_siren": {
+      "textures": "textures/items/ls_storm_siren"
     }
   }
 }

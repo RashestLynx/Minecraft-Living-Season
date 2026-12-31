@@ -17,6 +17,14 @@
           "volume": 0.35
         }
       ]
+    },
+    "ls.siren": {
+      "category": "block",
+      "max_distance": 90,
+      "min_distance": 8,
+      "sounds": [
+        "sounds/ls/siren"
+      ]
     }
   }
 }

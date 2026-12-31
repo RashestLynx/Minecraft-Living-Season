@@ -30,6 +30,9 @@ public class LivingSeasonsClient implements ClientModInitializer {
 		BlockRenderLayerMap.putBlock(ModBlocks.FLOODWATER, ChunkSectionLayer.CUTOUT);
 		BlockRenderLayerMap.putBlock(ModBlocks.WILDFIRE, ChunkSectionLayer.CUTOUT);
 		BlockRenderLayerMap.putBlock(ModBlocks.THIN_ICE, ChunkSectionLayer.TRANSLUCENT);
+		BlockRenderLayerMap.putBlock(ModBlocks.GLAZE, ChunkSectionLayer.TRANSLUCENT);
+		BlockRenderLayerMap.putBlock(ModBlocks.PUDDLE, ChunkSectionLayer.TRANSLUCENT);
+		BlockRenderLayerMap.putBlock(ModBlocks.ICICLE, ChunkSectionLayer.TRANSLUCENT);
 		SeasonColors.register();
 		WarmthBar.register();
 		FrostModel.register();
@@ -54,6 +57,11 @@ public class LivingSeasonsClient implements ClientModInitializer {
 		particles.register(LivingSeasons.FUNNEL, Funnel.Ring::provider);
 		particles.register(LivingSeasons.DEBRIS, Funnel.Debris::provider);
 		particles.register(LivingSeasons.DEVIL_DUST, DevilDust::provider);
+		particles.register(LivingSeasons.SPRAY, SeasonParticles.Spray::provider);
+		particles.register(LivingSeasons.FAR_BOLT, SkySigns.Bolt::provider);
+		particles.register(LivingSeasons.SUN_HALO, SkySigns.Halo::provider);
+		particles.register(LivingSeasons.SHOOTING_STAR, SkySigns.Star::provider);
+		particles.register(LivingSeasons.SHIMMER, SeasonParticles.HotAir::provider);
 		EntityModelLayerRegistry.registerModelLayer(TumbleweedRenderer.LAYER, TumbleweedRenderer::ball);
 		EntityRendererRegistry.register(ModEntities.TUMBLEWEED, TumbleweedRenderer::new);
 		EntityRendererRegistry.register(ModEntities.DUST_DEVIL, NoopRenderer::new);
@@ -83,6 +91,8 @@ public class LivingSeasonsClient implements ClientModInitializer {
 			SeasonColors.refresh(mc, level);
 			Ambience.tick(mc, level);
 			SkyLights.tick(mc, level);
+			SkySigns.tick(mc, level);
+			FarThunder.tick(mc, level);
 			Hearths.tick(mc, level);
 			HotAir.tick(mc, level);
 			Gale.tick(mc, level);

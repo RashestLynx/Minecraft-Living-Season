@@ -1,0 +1,633 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "living_seasons:block/windsock"
+      }
+    },
+    {
+      "when": {
+        "points": "0",
+        "lift": "0"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_0_1"
+      }
+    },
+    {
+      "when": {
+        "points": "0",
+        "lift": "1"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_1_1"
+      }
+    },
+    {
+      "when": {
+        "points": "0",
+        "lift": "2"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_2_1"
+      }
+    },
+    {
+      "when": {
+        "points": "0",
+        "lift": "3"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_3_1"
+      }
+    },
+    {
+      "when": {
+        "points": "1",
+        "lift": "0"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_0_2"
+      }
+    },
+    {
+      "when": {
+        "points": "1",
+        "lift": "1"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_1_2"
+      }
+    },
+    {
+      "when": {
+        "points": "1",
+        "lift": "2"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_2_2"
+      }
+    },
+    {
+      "when": {
+        "points": "1",
+        "lift": "3"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_3_2"
+      }
+    },
+    {
+      "when": {
+        "points": "2",
+        "lift": "0"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_0_3"
+      }
+    },
+    {
+      "when": {
+        "points": "2",
+        "lift": "1"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_1_3"
+      }
+    },
+    {
+      "when": {
+        "points": "2",
+        "lift": "2"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_2_3"
+      }
+    },
+    {
+      "when": {
+        "points": "2",
+        "lift": "3"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_3_3"
+      }
+    },
+    {
+      "when": {
+        "points": "3",
+        "lift": "0"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_0_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "points": "3",
+        "lift": "1"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_1_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "points": "3",
+        "lift": "2"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_2_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "points": "3",
+        "lift": "3"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_3_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "points": "4",
+        "lift": "0"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_0_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "points": "4",
+        "lift": "1"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_1_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "points": "4",
+        "lift": "2"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_2_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "points": "4",
+        "lift": "3"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_3_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "points": "5",
+        "lift": "0"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_0_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "points": "5",
+        "lift": "1"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_1_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "points": "5",
+        "lift": "2"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_2_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "points": "5",
+        "lift": "3"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_3_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "points": "6",
+        "lift": "0"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_0_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "points": "6",
+        "lift": "1"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_1_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "points": "6",
+        "lift": "2"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_2_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "points": "6",
+        "lift": "3"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_3_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "points": "7",
+        "lift": "0"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_0_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "points": "7",
+        "lift": "1"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_1_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "points": "7",
+        "lift": "2"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_2_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "points": "7",
+        "lift": "3"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_3_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "points": "8",
+        "lift": "0"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_0_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "points": "8",
+        "lift": "1"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_1_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "points": "8",
+        "lift": "2"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_2_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "points": "8",
+        "lift": "3"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_3_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "points": "9",
+        "lift": "0"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_0_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "points": "9",
+        "lift": "1"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_1_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "points": "9",
+        "lift": "2"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_2_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "points": "9",
+        "lift": "3"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_3_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "points": "10",
+        "lift": "0"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_0_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "points": "10",
+        "lift": "1"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_1_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "points": "10",
+        "lift": "2"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_2_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "points": "10",
+        "lift": "3"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_3_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "points": "11",
+        "lift": "0"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_0_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "points": "11",
+        "lift": "1"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_1_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "points": "11",
+        "lift": "2"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_2_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "points": "11",
+        "lift": "3"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_3_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "points": "12",
+        "lift": "0"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_0_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "points": "12",
+        "lift": "1"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_1_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "points": "12",
+        "lift": "2"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_2_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "points": "12",
+        "lift": "3"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_3_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "points": "13",
+        "lift": "0"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_0_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "points": "13",
+        "lift": "1"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_1_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "points": "13",
+        "lift": "2"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_2_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "points": "13",
+        "lift": "3"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_3_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "points": "14",
+        "lift": "0"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_0_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "points": "14",
+        "lift": "1"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_1_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "points": "14",
+        "lift": "2"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_2_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "points": "14",
+        "lift": "3"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_3_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "points": "15",
+        "lift": "0"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_0_0"
+      }
+    },
+    {
+      "when": {
+        "points": "15",
+        "lift": "1"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_1_0"
+      }
+    },
+    {
+      "when": {
+        "points": "15",
+        "lift": "2"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_2_0"
+      }
+    },
+    {
+      "when": {
+        "points": "15",
+        "lift": "3"
+      },
+      "apply": {
+        "model": "living_seasons:block/windsock_3_0"
+      }
+    }
+  ]
+}

@@ -127,7 +127,7 @@ public class SnowPhysics {
 			BlockPos p = base.above(i);
 			BlockState was = level.getBlockState(p);
 			int n = Math.clamp(layers - i * 8, 0, 8);
-			if (n > 0 && !isSnow(was) && !was.isAir() && !was.is(ModBlocks.LEAF_PILE) && !was.is(ModBlocks.CARRIED_LIGHT)) {
+			if (n > 0 && !isSnow(was) && !was.isAir() && !was.is(ModBlocks.LEAF_PILE) && !ModBlocks.film(was) && !was.is(ModBlocks.CARRIED_LIGHT)) {
 				if (!isCrop(was) && (i == 0 || was.getBlock() instanceof DoublePlantBlock)) memory.put(p, was);
 				if (was.getBlock() instanceof DoublePlantBlock && level.getBlockState(p.above()).is(was.getBlock())) {
 					if (!isCrop(was)) memory.put(p.above(), level.getBlockState(p.above()));

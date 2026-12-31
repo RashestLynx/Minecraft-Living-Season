@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "CNC",
+    "IRI",
+    " I "
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "N": "minecraft:note_block",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:storm_siren"
+  }
+}

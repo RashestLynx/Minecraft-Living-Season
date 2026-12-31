@@ -9,7 +9,7 @@ import * as Leaves from "./leaves.js";
 import * as Ice from "./ice.js";
 import * as Glacier from "./glacier.js";
 import * as Dunes from "./dunes.js";
-import { players, stale, upToDate, awake, yellow, bury, tuft, pace } from "./engine.js";
+import { players, stale, upToDate, awake, yellow, bury, tuft, pace, savanna } from "./engine.js";
 
 /**
  * The look of the season, painted in one go instead of lived through day by day. It brings land that is far behind up to
@@ -23,7 +23,7 @@ function plain(c) {
     const x = c.x + 1 + (i % 3) * 7, z = c.z + 1 + Math.floor(i / 3) * 7, at = col(x, z);
     if (at.g === NONE) return false;
     const climate = W.climate(x, at.g, z);
-    if (climate & 3 && !(climate & 4 && at.water)) return false;
+    if (climate & 32 || (climate & 3 && !(climate & 4 && at.water))) return false;
   }
   return true;
 }
@@ -53,6 +53,9 @@ function column(clock, x, z) {
   let c = col(x, z);
   if (c.g === NONE || c.g <= -64) return;
   const climate = W.climate(x, c.g, z);
+  // Ice and puddles from another time.
+  if (!clock.ice && W.isFilm(typeAt(x, c.g, z))) W.clear(x, c.g, z);
+  if (climate & 32) savanna(clock, x, c, z, 1);
   if (climate & 3) {
     const fell = Leaves.paint(clock, x, z);
     if (clock.leavesRegrow(c.g)) Leaves.regrow(clock, x, z, clamp((clock.local(c.g) - 0.2) * 650, 0, 650));

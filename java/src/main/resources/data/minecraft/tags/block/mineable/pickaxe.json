@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "living_seasons:glacier"
+    "living_seasons:glacier",
+    "living_seasons:storm_siren"
   ]
 }

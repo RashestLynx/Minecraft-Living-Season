@@ -262,13 +262,13 @@ public class Weather {
 		return Math.max(0, 1 - (y - at) * (y - at) / (wide * wide));
 	}
 
-	private static double hash(long n) {
+	static double hash(long n) {
 		n = (n ^ n >>> 30) * 0xbf58476d1ce4e5b9L;
 		n = (n ^ n >>> 27) * 0x94d049bb133111ebL;
 		return ((n ^ n >>> 31) & 0xFFFFF) / (double) 0x100000;
 	}
 
-	private static double wave(double t) {
+	static double wave(double t) {
 		long i = (long) Math.floor(t);
 		double f = t - i;
 		f = f * f * (3 - 2 * f);
@@ -334,6 +334,8 @@ public class Weather {
 		double day = Math.clamp((wave(time / 24000.0) - 0.5) * 1.6 + 0.5, 0, 1), calm = wave(time / 1900.0);
 		// It picks up ahead of a storm.
 		double front = 0.3 * Math.clamp((clock.cover() - 0.75) / 0.25, 0, 1) * (1 - Math.clamp(rain, 0, 1));
-		return Math.clamp(front + season * (0.08 + 0.95 * day + 0.5 * calm) + rain * (clock.blizzard() ? 0.6 : clock.severe() ? 0.5 : 0.2), 0, 1);
+		double usual = Math.clamp(front + season * (0.08 + 0.95 * day + 0.5 * calm) + rain * (clock.blizzard() ? 0.6 : clock.severe() ? 0.5 : 0.2), 0, 1);
+		// A hurricane drowns out every other wind, and its eye stills them all.
+		return clock.hurricane() <= 0 ? usual : clock.eye() ? 0.05 : Math.max(usual * (1 - clock.hurricane()), clock.hurricane());
 	}
 }

@@ -1,0 +1,67 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ls:icicle",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "ls:size": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.ls.icicle_1",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ls_icicle",
+          "render_method": "blend"
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -4,
+          6,
+          -4
+        ],
+        "size": [
+          8,
+          10,
+          8
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0
+      },
+      "minecraft:loot": "loot_tables/blocks/ls_none.json",
+      "minecraft:map_color": "#c4e2fa",
+      "ls:icicle": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('ls:size')==1",
+        "components": {
+          "minecraft:geometry": "geometry.ls.icicle_1"
+        }
+      },
+      {
+        "condition": "q.block_state('ls:size')==2",
+        "components": {
+          "minecraft:geometry": "geometry.ls.icicle_2"
+        }
+      },
+      {
+        "condition": "q.block_state('ls:size')==3",
+        "components": {
+          "minecraft:geometry": "geometry.ls.icicle_3"
+        }
+      }
+    ]
+  }
+}

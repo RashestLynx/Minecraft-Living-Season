@@ -1,3 +1,4 @@
+import { rainySeason } from "./tempest.js";
 import { EquipmentSlot, system, world } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { Clock, MONTHS, now, wrap } from "./clock.js";
@@ -107,7 +108,7 @@ const names = (all) => all.join(", ") || "Nothing";
 
 export function pages(p) {
   const clock = now.clock, { x, y, z } = p.location, at = [Math.floor(x), Math.floor(y), Math.floor(z)], t = temperature(p), month = clock.month();
-  const seasons = (W.climate(...at) & 3) > 0, today = [`§l${clock.date()}§r, ${clock.stage()}`, `${Math.round(t)} °C / ${fahrenheit(t)} °F`, seasons ? coming(clock, at[1]) : "This land has no winter.", forecast(p)];
+  const seasons = (W.climate(...at) & 3) > 0, today = [`§l${clock.date()}§r, ${clock.stage()}`, `${Math.round(t)} °C / ${fahrenheit(t)} °F`, seasons ? coming(clock, at[1]) : W.climate(...at) & W.TROPIC && clock.downpour >= 0 ? (rainySeason(clock) ? "It is the rainy season, until November." : "It is the dry season, until May.") : "This land has no winter.", forecast(p)];
   if (!seasons) return today.join("\n\n");
   // Winter grows nothing at all, whatever the settings say about the rest of the year.
   const growing = month < 9 ? Crops.all().filter((c) => !config.cropSeasons || Crops.inSeason(c, month)).map(Crops.nameOf) : [];

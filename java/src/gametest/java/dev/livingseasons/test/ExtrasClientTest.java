@@ -119,7 +119,7 @@ public class ExtrasClientTest implements FabricClientGameTest {
 				SeasonScreen s = new SeasonScreen(null);
 				s.init(320, 240);
 				for (var c : s.children()) if (c instanceof AbstractWidget b && (b.getY() < 0 || b.getY() + b.getHeight() > 240 || b.getX() < 0 || b.getX() + b.getWidth() > 320)) throw new AssertionError(b.getMessage().getString() + " does not fit");
-				int most = s.children().stream().filter(c -> c instanceof AbstractWidget b && b.getWidth() != 200).mapToInt(c -> ((AbstractWidget) c).getY() + 20).max().orElse(0);
+				int most = s.children().stream().filter(c -> c instanceof AbstractWidget b && b.getWidth() != 148).mapToInt(c -> ((AbstractWidget) c).getY() + 20).max().orElse(0);
 				System.out.println("[settings] last row ends at " + most);
 				if (most > 212) throw new AssertionError("the settings run into the button below");
 			});

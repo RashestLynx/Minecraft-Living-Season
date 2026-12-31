@@ -50,6 +50,20 @@ export const DEFAULTS = {
   tumbleweeds: true,
   /** Strong gusts push whoever walks, flies or sails, and carry arrows and dropped things off. */
   windPushes: true,
+  /** One storm in four around the first and the last frost: the rain freezes where it lands. */
+  iceStorms: true,
+  /** They grow on roof edges in winter and may fall on whoever walks below. */
+  icicles: true,
+  /** Heavy rain leaves puddles and turns paths and bare dirt to mud. */
+  mud: true,
+  /** Lightning far away first, its thunder later. Hilltops and open water are dangerous. */
+  thunder: true,
+  /** Jungles and savannas have a downpour most afternoons from May to October. */
+  rainySeason: true,
+  /** About every second year, in late summer. */
+  hurricanes: true,
+  /** Heat shimmer, a ring around the sun before snow, shooting stars. */
+  skySigns: true,
   /** Average number of dry-lightning strikes near each player during a summer drought. */
   droughtLightningPerSummer: 1.5,
   /** Fraction of melted layers that runs off as water instead of soaking into the ground. */
@@ -68,7 +82,7 @@ export const START_YEAR = 0.7;
 
 /** What counts right now. */
 export const config = { ...DEFAULTS };
-const RULES = ["noWinterFarming", "breedingSeasons", "roofsCollapse", "avalanches", "blizzards", "floods", "glaciers", "dunes", "wildfires", "severeStorms", "tornadoes", "hotAir", "smoke", "cropSeasons", "summerHeat", "sandstorms", "hail"];
+const RULES = ["noWinterFarming", "breedingSeasons", "roofsCollapse", "avalanches", "blizzards", "floods", "glaciers", "dunes", "wildfires", "severeStorms", "tornadoes", "hotAir", "smoke", "cropSeasons", "summerHeat", "sandstorms", "hail", "iceStorms", "icicles", "mud", "thunder", "hurricanes"];
 /** How a "Normal" world of the first version with a Stone Age was: nothing that hurts people, breaks things or changes a rule of the game. */
 const CALM = { winterSurvival: 0 };
 for (const k of RULES) CALM[k] = false;

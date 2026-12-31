@@ -35,7 +35,7 @@ const share = (p) => ((p.clientSystemInfo?.memoryTier ?? 3) <= 1 ? 0.5 : 1) * cl
 /** Would it snow here right now? */
 function snowing(x, y, z) {
   const climate = W.climate(x, y, z) & 3;
-  return now.storm && climate > 0 && (now.clock.freezing(66) ? climate === 2 || now.clock.freezing(y) : now.clock.flurry);
+  return now.storm && climate > 0 && !now.clock.ice && (now.clock.freezing(66) ? climate === 2 || now.clock.freezing(y) : now.clock.flurry);
 }
 
 /** How bright the clouds are: 1 by day, nearly black by night, easing through sunrise and sunset. */
@@ -80,7 +80,8 @@ export function tickAmbience() {
     }
     if (v.misty && tick % 2 === 0 && Math.random() < now.fog * share(p) * 1.4) bank(p, v, x, z, clock);
     if (v.snow) snow(p, x, y, z, clock);
-    else if (v.drizzle) drizzle(p, v, x, y, z, clock);
+    else if (v.drizzle) drizzle(p, v, x, y, z, clock, clock.rain);
+    else if (v.pours > 0) drizzle(p, v, x, y, z, clock, 4 * v.pours);
     else if (v.sand) sand(p, x, y, z, clock);
     else if (tick % 2 === 0) {
       for (let n = 1 + Math.round(3 * gust(tick)); n > 0; n--) {
@@ -90,6 +91,7 @@ export function tickAmbience() {
       }
     }
     if (clock.hail) hail(p, v, ex, ey, ez, clock);
+    if (clock.hurricane > 0.3 && now.storm && !v.roof) spray(p, x, y, z, clock);
     if (clock.rime > 0) rime(p, v, x, z, clock);
     if (clock.year > 1.9 || clock.year < 0.1) leaves(p, x, z, clock, blow);
     if (tick >= v.sound) {
@@ -110,9 +112,10 @@ const PUFFS = [[13, 9], [30, 7], [52, 5], [76, 2]].flatMap(([up, count], k) => A
 /** Ticks between two of the same. Each lasts twice as long: one fades in as the last fades out. */
 const RENEW = 40;
 function cover(p, v, x, y, z, clock, room) {
-  const seasonal = (W.climate(Math.floor(x), Math.floor(y), Math.floor(z)) & 3) > 0;
+  const climate = W.climate(Math.floor(x), Math.floor(y), Math.floor(z)), seasonal = (climate & 3) > 0, pouring = climate & W.TROPIC && !(clock.hurricane > 0) ? clock.downpour : 0;
   // In the game's own rain the sky is grey as it is, and a blizzard has clouds of its own.
-  const want = !seasonal || v.sand || room === W.DEEP || (now.storm && (pours() || clock.blizzard)) ? 0 : clock.cover;
+  const want = pouring > 0 && !v.sand && room !== W.DEEP ? 1 : !seasonal || v.sand || room === W.DEEP || (now.storm && (pours() || clock.blizzard)) ? 0 : clock.cover;
+  v.pours = pouring;
   v.clouds = clamp(want, (v.clouds ?? want) - 0.05, (v.clouds ?? want) + 0.05);
   v.drizzle = seasonal && now.storm && !v.snow && !pours() && (W.climate(Math.floor(x), Math.floor(y), Math.floor(z)) & 3) === 1;
   if (v.clouds < 0.05) return;
@@ -131,12 +134,12 @@ function cover(p, v, x, y, z, clock, room) {
 }
 
 /** Light rain. Where it would hit a roof there is none. */
-function drizzle(p, v, x, y, z, clock) {
-  for (let i = W.some(7 * share(p) * (0.4 + 1.6 * clock.rain)); i > 0; i--) {
+function drizzle(p, v, x, y, z, clock, rain) {
+  for (let i = W.some(7 * share(p) * (0.4 + 1.6 * rain)); i > 0; i--) {
     const px = x + rand(13), pz = z + rand(13), py = y + 5 + Math.random() * 6, g = col(Math.floor(px), Math.floor(pz)).g;
     if (g !== NONE && g <= py) spawn(p, "ls:drizzle", px, py, pz, vars({ wx: clock.windX * 1.5, wy: -15, wz: clock.windZ * 1.5 }));
   }
-  if (system.currentTick % 24 === 0) p.playSound("ambient.weather.rain", { volume: (v.roof ? 0.04 : 0.12) * (1 + clock.rain), pitch: 1.1 });
+  if (system.currentTick % 24 === 0) p.playSound("ambient.weather.rain", { volume: (v.roof ? 0.04 : 0.12) * (1 + rain), pitch: 1.1 });
 }
 
 function snow(p, x, y, z, clock) {
@@ -147,6 +150,15 @@ function snow(p, x, y, z, clock) {
     const py = y + (heavy ? -1 + Math.random() * 9 : 2 + Math.random() * 9), g = col(Math.floor(px), Math.floor(pz)).g;
     if (g === NONE || g > py) continue;
     spawn(p, heavy ? "ls:blizzard" : "ls:snowfall", px, py, pz, vars({ wx: clock.windX * v, wy: -down, wz: clock.windZ * v }));
+  }
+}
+
+/** Rain that a hurricane drives sideways. */
+function spray(p, x, y, z, clock) {
+  const v = 15;
+  for (let i = W.some(8 * clock.hurricane * share(p)); i > 0; i--) {
+    const px = x + rand(13) - clock.windX * v * 0.4, pz = z + rand(13) - clock.windZ * v * 0.4, py = y + Math.random() * 8, g = col(Math.floor(px), Math.floor(pz)).g;
+    if (g !== NONE && g <= py) spawn(p, "ls:spray", px, py, pz, vars({ wx: clock.windX * v, wy: -5, wz: clock.windZ * v }));
   }
 }
 

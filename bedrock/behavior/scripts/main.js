@@ -29,6 +29,9 @@ import * as Leftovers from "./leftovers.js";
 import * as DryWinds from "./drywinds.js";
 import * as DeepWinter from "./deepwinter.js";
 import * as Gusts from "./gusts.js";
+import * as Damp from "./damp.js";
+import * as Instruments from "./instruments.js";
+import * as Thunder from "./thunder.js";
 
 const overworld = (d) => d.id === "minecraft:overworld";
 
@@ -36,6 +39,8 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRe
   DeepWinter.register(itemComponentRegistry);
   Fire.registerFire(blockComponentRegistry);
   Thermometer.register(blockComponentRegistry);
+  Damp.register(blockComponentRegistry);
+  Instruments.register(blockComponentRegistry);
   registerCommands(customCommandRegistry);
 });
 
@@ -68,6 +73,11 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(Goals.tick);
   every(Almanac.tick);
   every(SkyLights.tick);
+  Damp.start();
+  every(Damp.tick);
+  every(Damp.slip);
+  every(Damp.tickIcicles);
+  every(Thunder.tick);
   every(() => Smoke.tick(daylight));
   Leftovers.start();
   every(Leftovers.tick);
@@ -160,6 +170,7 @@ world.afterEvents.playerPlaceBlock.subscribe(({ block }) => {
 });
 world.afterEvents.playerBreakBlock.subscribe(({ block, player, brokenBlockPermutation }) => {
   if (!overworld(block.dimension)) return;
+  Damp.unsettle(block.location);
   Gifts.harvest(player, block, brokenBlockPermutation);
   if (brokenBlockPermutation.type.id === Survive.CAMPFIRE) Survive.forgetFire(block);
   W.forgetNear(block.x, block.z, 2);

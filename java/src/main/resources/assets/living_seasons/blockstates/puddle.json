@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "living_seasons:block/puddle"
+      },
+      {
+        "model": "living_seasons:block/puddle",
+        "y": 90
+      },
+      {
+        "model": "living_seasons:block/puddle",
+        "y": 180
+      },
+      {
+        "model": "living_seasons:block/puddle",
+        "y": 270
+      }
+    ]
+  }
+}

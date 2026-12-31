@@ -72,9 +72,9 @@ export function level(x, g, z) {
   return b?.typeId === FLOOD ? b.permutation.getState("ls:depth") : 0;
 }
 
-function floodable(x, g, z) {
+export function floodable(x, g, z) {
   const t = typeAt(x, g, z);
-  return t === AIR || t === FLOOD || t === PILE || W.isPlant(t) || W.isLight(t);
+  return t === AIR || t === FLOOD || t === PILE || W.isPlant(t) || W.isLight(t) || W.isFilm(t);
 }
 
 /** Runs downhill to the lowest place it can reach, then fills it one level at a time, spilling over any rim. */
@@ -154,7 +154,7 @@ function fill(g, pool, units) {
   }
 }
 
-function raise(x, g, z, depth) {
+export function raise(x, g, z, depth) {
   const was = block(x, g, z);
   if (!was) return;
   const t = was.typeId;

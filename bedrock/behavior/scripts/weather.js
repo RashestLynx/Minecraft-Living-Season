@@ -174,7 +174,7 @@ export function rimeAt(time) {
 
 const hump = (y, at, wide) => Math.max(0, 1 - ((y - at) / wide) ** 2);
 
-function wave(t) {
+export function wave(t) {
   const i = Math.floor(t), f = t - i, s = f * f * (3 - 2 * f);
   return noise(i, 13, i * 7) * (1 - s) + noise(i + 1, 13, i * 7 + 7) * s;
 }
@@ -229,5 +229,7 @@ export function wind(clock, time, rain) {
 export function breeze(clock, time, rain) {
   const y = clock.year, front = 0.3 * clamp((clock.cover - 0.75) / 0.25, 0, 1) * (1 - rain);
   const season = 0.4 + 0.22 * hump(y, 2.8, 0.7) + 0.06 * hump(y, 0.1, 0.6) - 0.16 * hump(y, 1.7, 0.8);
-  return clamp(front + season * (0.08 + 0.95 * clamp((wave(time / 24000) - 0.5) * 1.6 + 0.5, 0, 1) + 0.5 * wave(time / 1900)) + rain * (clock.blizzard ? 0.6 : clock.severe ? 0.5 : 0.2), 0, 1);
+  const usual = clamp(front + season * (0.08 + 0.95 * clamp((wave(time / 24000) - 0.5) * 1.6 + 0.5, 0, 1) + 0.5 * wave(time / 1900)) + rain * (clock.blizzard ? 0.6 : clock.severe ? 0.5 : 0.2), 0, 1);
+  // A hurricane drowns out every other wind, and its eye stills them all.
+  return !clock.hurricane ? usual : clock.eye() ? 0.05 : Math.max(usual * (1 - clock.hurricane), clock.hurricane);
 }

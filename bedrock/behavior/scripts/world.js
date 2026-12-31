@@ -12,9 +12,10 @@ export const some = (x) => Math.floor(x) + (Math.random() < x - Math.floor(x) ? 
 
 export const AIR = "minecraft:air", GRASS = "minecraft:grass_block", DRY = "ls:dry_grass", BURNED = "ls:burned_ground", FROZEN = "ls:frozen_ground", FIELD = "ls:frozen_field", FROZEN_CROP = "ls:frozen_crop";
 export const SNOW = "ls:snow", PILE = "ls:leaf_pile", FLOOD = "ls:floodwater", FIRE = "ls:wildfire", THIN = "ls:thin_ice", LEAF = "ls:leaves", GLACIER = "ls:glacier", SAND = "ls:dune_sand";
+export const GLAZE = "ls:glaze", PUDDLE = "ls:puddle", MUD = "ls:muddy_ground", ICICLE = "ls:icicle";
 /** Lies on the ground without being ground. */
 const LIGHT = "minecraft:light_block_14", BEAM = "minecraft:light_block_8";
-const LOOSE = new Set([SNOW, SAND, PILE, FLOOD, FIRE, LIGHT, BEAM, "minecraft:snow_layer"]);
+const LOOSE = new Set([SNOW, SAND, PILE, FLOOD, FIRE, LIGHT, BEAM, GLAZE, PUDDLE, ICICLE, "minecraft:snow_layer"]);
 const TALL = new Set(["tall_grass", "large_fern", "lilac", "peony", "rose_bush", "sunflower"].map((n) => "minecraft:" + n));
 /** Leaves that turn and drop. The position in this list is the ls:kind state of our own leaf block. */
 export const KINDS = ["oak_leaves", "dark_oak_leaves", "birch_leaves", "cherry_leaves", "azalea_leaves", "azalea_leaves_flowered",
@@ -36,6 +37,8 @@ export const isCrop = (t) => CROPS.has(t);
 export const isSown = (t) => CROPS.has(t) || /_stem$/.test(t);
 export const isLoose = (t) => LOOSE.has(t);
 export const isLight = (t) => t === LIGHT || t === BEAM;
+/** Ice or water that only lies on top of the ground. */
+export const isFilm = (t) => t === GLAZE || t === PUDDLE;
 export const isTall = (t) => TALL.has(t);
 export const isTuft = (t) => TUFTS.has(t);
 export const isLeaf = (t) => t === LEAF || leafSet.has(t);
@@ -342,8 +345,8 @@ export const flatTop = (c) => c.g !== NONE && !c.water && (c.stair >= 0 || !BAD_
 // ---------------------------------------------------------------- biomes
 
 const biomes = new Map();
-/** 0 = no seasons here (deserts, savannas, jungles, badlands), 1 = seasons, 2 = always cold. Plus 4 for oceans, 8 for deserts and 16 for badlands. */
-export const SANDY = 8 | 16;
+/** 0 = no seasons here (deserts, savannas, jungles, badlands), 1 = seasons, 2 = always cold. Plus 4 for oceans, 8 for deserts, 16 for badlands, 32 for savannas, 64 for jungles and 128 for beaches. */
+export const SANDY = 8 | 16, JUNGLE = 64, TROPIC = 32 | JUNGLE, BEACH = 128;
 export function climate(x, y, z) {
   const k = key(x >> 2, z >> 2);
   let c = biomes.get(k);
@@ -358,6 +361,9 @@ export function climate(x, y, z) {
     if (/ocean/.test(id)) c |= 4;
     if (/:desert|^desert/.test(id)) c |= 8;
     if (/mesa|badlands/.test(id)) c |= 16;
+    if (/savanna/.test(id)) c |= 32;
+    if (/jungle|bamboo/.test(id)) c |= JUNGLE;
+    if (/beach/.test(id)) c |= BEACH;
     if (biomes.size > 20000) biomes.clear();
     biomes.set(k, c);
   }

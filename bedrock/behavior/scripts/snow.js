@@ -26,7 +26,7 @@ export const depthAt = (x, z) => {
   return g === NONE ? 0 : depth(x, g, z);
 };
 
-const coverable = (t) => t === AIR || W.isLight(t) || W.isSnow(t) || t === PILE || W.isPlant(t);
+const coverable = (t) => t === AIR || W.isLight(t) || W.isSnow(t) || t === PILE || W.isPlant(t) || W.isFilm(t);
 
 /** Can snow lie here at all? Not on water or ice, not next to a torch. */
 export function canLie(x, z) {

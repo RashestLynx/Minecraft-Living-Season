@@ -54,7 +54,7 @@ public abstract class SkyLights extends SingleQuadParticle {
 		Vec3 eye = mc.gameRenderer.getMainCamera().position();
 		BlockPos at = BlockPos.containing(eye);
 		SeasonClock clock = SeasonClock.current;
-		boolean here = SeasonConfig.INSTANCE.seasonGifts && level.dimension() == Level.OVERWORLD && Seasonal.is(level.getBiome(at).value());
+		boolean here = SeasonConfig.INSTANCE.seasonGifts && level.dimension() == Level.OVERWORLD && (Seasonal.is(level.getBiome(at).value()) || Seasonal.tropic(level.getBiome(at).value()));
 		float rain = level.getRainLevel(1);
 		long time = Math.floorMod(level.getDayTime(), 24000L);
 		if (rain > 0.3F) wet = level.getBiome(at).value().getPrecipitationAt(at, level.getSeaLevel()) == Biome.Precipitation.RAIN;
@@ -65,7 +65,7 @@ public abstract class SkyLights extends SingleQuadParticle {
 		if (left > 0) left--;
 		boolean day = time > 500 && time < 11500;
 		rainbow = Mth.approach(rainbow, here && day && left > 0 && rain < 0.7F && !clock.freezing(at.getY()) ? 1 : 0, 0.008F);
-		aurora = Mth.approach(aurora, here && Weather.aurora(clock, level.getDayTime()) ? Weather.auroraAt(level.getDayTime()) * (1 - rain) * (1 - Ambience.veil()) : 0, 0.005F);
+		aurora = Mth.approach(aurora, here && Seasonal.is(level.getBiome(at).value()) && Weather.aurora(clock, level.getDayTime()) ? Weather.auroraAt(level.getDayTime()) * (1 - rain) * (1 - Ambience.veil()) : 0, 0.005F);
 		ticks++;
 		for (int i = 0; i < SHOWN.length; i++) {
 			if ((i == 0 ? rainbow : aurora) <= 0) continue;

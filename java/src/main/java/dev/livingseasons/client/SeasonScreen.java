@@ -9,6 +9,7 @@ import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.layouts.GridLayout;
 import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
+import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -24,6 +25,8 @@ public class SeasonScreen extends Screen {
 	private HeaderAndFooterLayout layout;
 	/** Three next to each other, in 320 pixels if need be. */
 	private int wide;
+	/** The land is on the first page, the sky on the second. */
+	private int page;
 
 	public SeasonScreen(Screen parent) {
 		super(Component.translatable("living_seasons.settings"));
@@ -45,39 +48,57 @@ public class SeasonScreen extends Screen {
 		GridLayout grid = layout.addToContents(new GridLayout());
 		grid.defaultCellSetting().padding(2, 1, 2, 0).alignHorizontallyCenter();
 		var rows = grid.createRowHelper(3);
-		rows.addChild(new LengthSlider(config.daysPerYear));
-		rows.addChild(toggle("away", config.timePassesWhileAway, wide, (c, on) -> c.timePassesWhileAway = on));
-		rows.addChild(new DistanceSlider(config.seasonDistance));
-		rows.addChild(toggle("farming", config.noWinterFarming, wide, (c, on) -> c.noWinterFarming = on));
-		rows.addChild(toggle("breeding", config.breedingSeasons, wide, (c, on) -> c.breedingSeasons = on));
-		rows.addChild(toggle("leaves", config.leavesFall, wide, (c, on) -> c.leavesFall = on));
-		rows.addChild(toggle("roofs", config.roofsCollapse, wide, (c, on) -> c.roofsCollapse = on));
-		rows.addChild(toggle("avalanches", config.avalanches, wide, (c, on) -> c.avalanches = on));
-		rows.addChild(toggle("blizzards", config.blizzards, wide, (c, on) -> c.blizzards = on));
-		rows.addChild(toggle("floods", config.floods, wide, (c, on) -> c.floods = on));
-		rows.addChild(toggle("glaciers", config.glaciers, wide, (c, on) -> c.glaciers = on));
-		rows.addChild(toggle("dunes", config.dunes, wide, (c, on) -> c.dunes = on));
-		rows.addChild(toggle("wildfires", config.wildfires, wide, (c, on) -> c.wildfires = on));
-		rows.addChild(toggle("severe", config.severeStorms, wide, (c, on) -> c.severeStorms = on));
-		rows.addChild(toggle("tornadoes", config.tornadoes, wide, (c, on) -> c.tornadoes = on));
-		rows.addChild(toggle("fog", config.foggyMornings, wide, (c, on) -> c.foggyMornings = on));
-		rows.addChild(toggle("footprints", config.footprints, wide, (c, on) -> c.footprints = on));
-		rows.addChild(toggle("hotAir", config.hotAir, wide, (c, on) -> c.hotAir = on));
-		rows.addChild(toggle("smoke", config.smoke, wide, (c, on) -> c.smoke = on));
-		rows.addChild(toggle("crops", config.cropSeasons, wide, (c, on) -> c.cropSeasons = on));
-		rows.addChild(toggle("heat", config.summerHeat, wide, (c, on) -> c.summerHeat = on));
-		rows.addChild(toggle("gifts", config.seasonGifts, wide, (c, on) -> c.seasonGifts = on));
-		rows.addChild(toggle("sandstorms", config.sandstorms, wide, (c, on) -> c.sandstorms = on));
-		rows.addChild(toggle("hail", config.hail, wide, (c, on) -> c.hail = on));
-		rows.addChild(toggle("dustDevils", config.dustDevils, wide, (c, on) -> c.dustDevils = on));
-		rows.addChild(toggle("tumbleweeds", config.tumbleweeds, wide, (c, on) -> c.tumbleweeds = on));
-		rows.addChild(toggle("windPushes", config.windPushes, wide, (c, on) -> c.windPushes = on));
-		rows.addChild(CycleButton.<Integer>builder(v -> Component.translatable("living_seasons.settings.winter." + Winter.LEVELS[v]), Winter.harsh()).withValues(0, 1, 2, 3)
-			.withTooltip(v -> Tooltip.create(Component.translatable("living_seasons.settings.winter.tip")))
-			.create(0, 0, wide, 20, Component.translatable("living_seasons.settings.winter"), (button, value) -> change(c -> c.winterSurvival = value)));
-		layout.addToFooter(Button.builder(CommonComponents.GUI_DONE, b -> onClose()).width(200).build());
+		if (page == 0) {
+			rows.addChild(new LengthSlider(config.daysPerYear));
+			rows.addChild(toggle("away", config.timePassesWhileAway, wide, (c, on) -> c.timePassesWhileAway = on));
+			rows.addChild(new DistanceSlider(config.seasonDistance));
+			rows.addChild(toggle("farming", config.noWinterFarming, wide, (c, on) -> c.noWinterFarming = on));
+			rows.addChild(toggle("breeding", config.breedingSeasons, wide, (c, on) -> c.breedingSeasons = on));
+			rows.addChild(toggle("leaves", config.leavesFall, wide, (c, on) -> c.leavesFall = on));
+			rows.addChild(toggle("roofs", config.roofsCollapse, wide, (c, on) -> c.roofsCollapse = on));
+			rows.addChild(toggle("avalanches", config.avalanches, wide, (c, on) -> c.avalanches = on));
+			rows.addChild(toggle("floods", config.floods, wide, (c, on) -> c.floods = on));
+			rows.addChild(toggle("glaciers", config.glaciers, wide, (c, on) -> c.glaciers = on));
+			rows.addChild(toggle("dunes", config.dunes, wide, (c, on) -> c.dunes = on));
+			rows.addChild(toggle("wildfires", config.wildfires, wide, (c, on) -> c.wildfires = on));
+			rows.addChild(toggle("footprints", config.footprints, wide, (c, on) -> c.footprints = on));
+			rows.addChild(toggle("hotAir", config.hotAir, wide, (c, on) -> c.hotAir = on));
+			rows.addChild(toggle("smoke", config.smoke, wide, (c, on) -> c.smoke = on));
+			rows.addChild(toggle("crops", config.cropSeasons, wide, (c, on) -> c.cropSeasons = on));
+			rows.addChild(toggle("gifts", config.seasonGifts, wide, (c, on) -> c.seasonGifts = on));
+			rows.addChild(CycleButton.<Integer>builder(v -> Component.translatable("living_seasons.settings.winter." + Winter.LEVELS[v]), Winter.harsh()).withValues(0, 1, 2, 3)
+				.withTooltip(v -> Tooltip.create(Component.translatable("living_seasons.settings.winter.tip")))
+				.create(0, 0, wide, 20, Component.translatable("living_seasons.settings.winter"), (button, value) -> change(c -> c.winterSurvival = value)));
+		} else {
+			rows.addChild(toggle("blizzards", config.blizzards, wide, (c, on) -> c.blizzards = on));
+			rows.addChild(toggle("severe", config.severeStorms, wide, (c, on) -> c.severeStorms = on));
+			rows.addChild(toggle("tornadoes", config.tornadoes, wide, (c, on) -> c.tornadoes = on));
+			rows.addChild(toggle("fog", config.foggyMornings, wide, (c, on) -> c.foggyMornings = on));
+			rows.addChild(toggle("heat", config.summerHeat, wide, (c, on) -> c.summerHeat = on));
+			rows.addChild(toggle("sandstorms", config.sandstorms, wide, (c, on) -> c.sandstorms = on));
+			rows.addChild(toggle("hail", config.hail, wide, (c, on) -> c.hail = on));
+			rows.addChild(toggle("dustDevils", config.dustDevils, wide, (c, on) -> c.dustDevils = on));
+			rows.addChild(toggle("tumbleweeds", config.tumbleweeds, wide, (c, on) -> c.tumbleweeds = on));
+			rows.addChild(toggle("windPushes", config.windPushes, wide, (c, on) -> c.windPushes = on));
+			rows.addChild(toggle("iceStorms", config.iceStorms, wide, (c, on) -> c.iceStorms = on));
+			rows.addChild(toggle("icicles", config.icicles, wide, (c, on) -> c.icicles = on));
+			rows.addChild(toggle("mud", config.mud, wide, (c, on) -> c.mud = on));
+			rows.addChild(toggle("thunder", config.thunder, wide, (c, on) -> c.thunder = on));
+			rows.addChild(toggle("rainySeason", config.rainySeason, wide, (c, on) -> c.rainySeason = on));
+			rows.addChild(toggle("hurricanes", config.hurricanes, wide, (c, on) -> c.hurricanes = on));
+			rows.addChild(toggle("skySigns", config.skySigns, wide, (c, on) -> c.skySigns = on));
+		}
+		LinearLayout below = layout.addToFooter(LinearLayout.horizontal().spacing(8));
+		below.addChild(Button.builder(Component.translatable(page == 0 ? "living_seasons.settings.weather" : "living_seasons.settings.land"), b -> turn()).width(148).build());
+		below.addChild(Button.builder(CommonComponents.GUI_DONE, b -> onClose()).width(148).build());
 		layout.visitWidgets(this::addRenderableWidget);
 		layout.arrangeElements();
+	}
+
+	/** To the other page. */
+	public void turn() {
+		page = 1 - page;
+		rebuildWidgets();
 	}
 
 	private interface Setter {

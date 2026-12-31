@@ -60,6 +60,20 @@ public class SeasonConfig {
 	public boolean tumbleweeds = true;
 	/** Strong gusts push whoever walks, flies or sails, and carry arrows and dropped things off. */
 	public boolean windPushes = true;
+	/** Freezing rain in late fall and late winter: ice on the ground, icicles, and branches that snap. */
+	public boolean iceStorms = true;
+	/** They grow on the edges of roofs in winter, and fall on those who walk under them. */
+	public boolean icicles = true;
+	/** Heavy rain leaves puddles, and turns paths and bare earth to mud. */
+	public boolean mud = true;
+	/** Lightning far away that you hear later than you see it, and that strikes those who stand on a hilltop or swim in open water. */
+	public boolean thunder = true;
+	/** Jungles and savannas have a rainy season and a dry one. */
+	public boolean rainySeason = true;
+	/** Every other year one comes in from the sea, late in summer or early in fall. */
+	public boolean hurricanes = true;
+	/** Shimmering heat, a ring around the sun before snow, and shooting stars. */
+	public boolean skySigns = true;
 	/** How many chunks away the land has seasons. Only land the game shows (its render distance) can have them. */
 	public int seasonDistance = 32;
 	/** Average number of dry-lightning strikes near each player during a summer drought. 0 disables them. */
@@ -118,7 +132,7 @@ public class SeasonConfig {
 	public static String calm() {
 		SeasonConfig c = file.copy();
 		c.winterSurvival = 0;
-		c.cropSeasons = c.summerHeat = c.sandstorms = c.hail = c.noWinterFarming = c.breedingSeasons = c.roofsCollapse = c.avalanches = c.blizzards = c.floods = c.glaciers = c.dunes = c.wildfires = c.severeStorms = c.tornadoes = c.hotAir = c.smoke = false;
+		c.iceStorms = c.icicles = c.mud = c.thunder = c.hurricanes = c.cropSeasons = c.summerHeat = c.sandstorms = c.hail = c.noWinterFarming = c.breedingSeasons = c.roofsCollapse = c.avalanches = c.blizzards = c.floods = c.glaciers = c.dunes = c.wildfires = c.severeStorms = c.tornadoes = c.hotAir = c.smoke = false;
 		return GSON.toJson(c);
 	}
 

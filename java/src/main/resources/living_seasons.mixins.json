@@ -14,7 +14,9 @@
     "ConsumableMixin",
     "CampfireBlockEntityMixin",
     "PathfinderMobMixin",
-    "BlockEntityMixin"
+    "BlockEntityMixin",
+    "EntityMixin",
+    "LevelMixin"
   ],
   "client": [
     "client.AtmosphericFogMixin",

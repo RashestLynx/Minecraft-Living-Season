@@ -1,0 +1,139 @@
+{
+  "variants": {
+    "facing=north,needle=0": {
+      "model": "living_seasons:block/barometer_0"
+    },
+    "facing=north,needle=1": {
+      "model": "living_seasons:block/barometer_1"
+    },
+    "facing=north,needle=2": {
+      "model": "living_seasons:block/barometer_2"
+    },
+    "facing=north,needle=3": {
+      "model": "living_seasons:block/barometer_3"
+    },
+    "facing=north,needle=4": {
+      "model": "living_seasons:block/barometer_4"
+    },
+    "facing=north,needle=5": {
+      "model": "living_seasons:block/barometer_5"
+    },
+    "facing=north,needle=6": {
+      "model": "living_seasons:block/barometer_6"
+    },
+    "facing=north,needle=7": {
+      "model": "living_seasons:block/barometer_7"
+    },
+    "facing=north,needle=8": {
+      "model": "living_seasons:block/barometer_8"
+    },
+    "facing=east,needle=0": {
+      "model": "living_seasons:block/barometer_0",
+      "y": 90
+    },
+    "facing=east,needle=1": {
+      "model": "living_seasons:block/barometer_1",
+      "y": 90
+    },
+    "facing=east,needle=2": {
+      "model": "living_seasons:block/barometer_2",
+      "y": 90
+    },
+    "facing=east,needle=3": {
+      "model": "living_seasons:block/barometer_3",
+      "y": 90
+    },
+    "facing=east,needle=4": {
+      "model": "living_seasons:block/barometer_4",
+      "y": 90
+    },
+    "facing=east,needle=5": {
+      "model": "living_seasons:block/barometer_5",
+      "y": 90
+    },
+    "facing=east,needle=6": {
+      "model": "living_seasons:block/barometer_6",
+      "y": 90
+    },
+    "facing=east,needle=7": {
+      "model": "living_seasons:block/barometer_7",
+      "y": 90
+    },
+    "facing=east,needle=8": {
+      "model": "living_seasons:block/barometer_8",
+      "y": 90
+    },
+    "facing=south,needle=0": {
+      "model": "living_seasons:block/barometer_0",
+      "y": 180
+    },
+    "facing=south,needle=1": {
+      "model": "living_seasons:block/barometer_1",
+      "y": 180
+    },
+    "facing=south,needle=2": {
+      "model": "living_seasons:block/barometer_2",
+      "y": 180
+    },
+    "facing=south,needle=3": {
+      "model": "living_seasons:block/barometer_3",
+      "y": 180
+    },
+    "facing=south,needle=4": {
+      "model": "living_seasons:block/barometer_4",
+      "y": 180
+    },
+    "facing=south,needle=5": {
+      "model": "living_seasons:block/barometer_5",
+      "y": 180
+    },
+    "facing=south,needle=6": {
+      "model": "living_seasons:block/barometer_6",
+      "y": 180
+    },
+    "facing=south,needle=7": {
+      "model": "living_seasons:block/barometer_7",
+      "y": 180
+    },
+    "facing=south,needle=8": {
+      "model": "living_seasons:block/barometer_8",
+      "y": 180
+    },
+    "facing=west,needle=0": {
+      "model": "living_seasons:block/barometer_0",
+      "y": 270
+    },
+    "facing=west,needle=1": {
+      "model": "living_seasons:block/barometer_1",
+      "y": 270
+    },
+    "facing=west,needle=2": {
+      "model": "living_seasons:block/barometer_2",
+      "y": 270
+    },
+    "facing=west,needle=3": {
+      "model": "living_seasons:block/barometer_3",
+      "y": 270
+    },
+    "facing=west,needle=4": {
+      "model": "living_seasons:block/barometer_4",
+      "y": 270
+    },
+    "facing=west,needle=5": {
+      "model": "living_seasons:block/barometer_5",
+      "y": 270
+    },
+    "facing=west,needle=6": {
+      "model": "living_seasons:block/barometer_6",
+      "y": 270
+    },
+    "facing=west,needle=7": {
+      "model": "living_seasons:block/barometer_7",
+      "y": 270
+    },
+    "facing=west,needle=8": {
+      "model": "living_seasons:block/barometer_8",
+      "y": 270
+    }
+  }
+}

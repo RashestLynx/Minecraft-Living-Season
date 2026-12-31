@@ -93,6 +93,20 @@ public class SeasonParticles {
 		}
 	}
 
+	/** Rain driven sideways by a hurricane. */
+	public static class Spray extends Streak {
+		Spray(ClientLevel level, double x, double y, double z, double xd, double yd, double zd, SpriteSet sprites) {
+			super(level, x, y, z, xd, yd, zd, sprites);
+			float w = 0.75F + random.nextFloat() * 0.25F;
+			setColor(0.62F * w, 0.72F * w, 0.86F * w);
+			setAlpha(0.55F);
+		}
+
+		static ParticleProvider<SimpleParticleType> provider(SpriteSet sprites) {
+			return (type, level, x, y, z, xd, yd, zd, random) -> new Spray(level, x, y, z, xd, yd, zd, sprites);
+		}
+	}
+
 	/** A lump of ice that bounces once and lies there for a moment. */
 	public static class Hailstone extends SingleQuadParticle {
 		private boolean landed;

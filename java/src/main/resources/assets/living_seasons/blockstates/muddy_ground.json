@@ -1,0 +1,55 @@
+{
+  "variants": {
+    "soil=0": [
+      {
+        "model": "living_seasons:block/muddy_ground"
+      },
+      {
+        "model": "living_seasons:block/muddy_ground",
+        "y": 90
+      },
+      {
+        "model": "living_seasons:block/muddy_ground",
+        "y": 180
+      },
+      {
+        "model": "living_seasons:block/muddy_ground",
+        "y": 270
+      }
+    ],
+    "soil=1": [
+      {
+        "model": "living_seasons:block/muddy_ground"
+      },
+      {
+        "model": "living_seasons:block/muddy_ground",
+        "y": 90
+      },
+      {
+        "model": "living_seasons:block/muddy_ground",
+        "y": 180
+      },
+      {
+        "model": "living_seasons:block/muddy_ground",
+        "y": 270
+      }
+    ],
+    "soil=2": [
+      {
+        "model": "living_seasons:block/muddy_ground_path"
+      },
+      {
+        "model": "living_seasons:block/muddy_ground_path",
+        "y": 90
+      },
+      {
+        "model": "living_seasons:block/muddy_ground_path",
+        "y": 180
+      },
+      {
+        "model": "living_seasons:block/muddy_ground_path",
+        "y": 270
+      }
+    ]
+  }
+}

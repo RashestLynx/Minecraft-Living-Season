@@ -16,7 +16,7 @@ export const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
 const ramp = (x, from, to) => clamp((x - from) / (to - from), 0, 1);
 
 export class Clock {
-  constructor(year, windX = 1, windZ = 0, blizzard = false, severe = false, flurry = false, rime = 0, { hail = false, heatWave = false, sandstorm = false, rain = 0, cover = 0, chill = 0, dust = sandstorm ? 1 : 0 } = {}) {
+  constructor(year, windX = 1, windZ = 0, blizzard = false, severe = false, flurry = false, rime = 0, { hail = false, heatWave = false, sandstorm = false, rain = 0, cover = 0, chill = 0, dust = sandstorm ? 1 : 0, ice = false, hurricane = 0, downpour = -1, flashes = 0 } = {}) {
     this.year = wrap(year);
     this.windX = windX;
     this.windZ = windZ;
@@ -39,6 +39,19 @@ export class Clock {
     this.cover = cover;
     /** How many °C warmer than usual these days are, below 0 for colder. */
     this.chill = chill;
+    /** The rain freezes where it lands. */
+    this.ice = ice;
+    /** How hard a hurricane blows, 0 when there is none to 1. */
+    this.hurricane = hurricane;
+    /** How hard it pours in jungles and savannas, or -1 while they have no weather of their own. */
+    this.downpour = downpour;
+    /** How close the lightning is: 0 none, 1 all around. */
+    this.flashes = flashes;
+  }
+
+  /** In the middle of a hurricane it is calm. */
+  eye() {
+    return this.hurricane > 0 && this.hurricane < 0.12;
   }
 
   /** How hot the days are: 0 = not too hot for anybody, 1 = August, 2 = a heat wave. */

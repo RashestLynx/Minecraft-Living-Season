@@ -61,6 +61,16 @@ public class LivingSeasons implements ModInitializer {
 	public static final SimpleParticleType RAINBOW = FabricParticleTypes.simple(true);
 	public static final SimpleParticleType AURORA = FabricParticleTypes.simple(true);
 
+	/** Lightning beyond the horizon, a ring around the sun, and a shooting star. */
+	public static final SimpleParticleType FAR_BOLT = FabricParticleTypes.simple(true);
+	public static final SimpleParticleType SUN_HALO = FabricParticleTypes.simple(true);
+	public static final SimpleParticleType SHOOTING_STAR = FabricParticleTypes.simple(true);
+	public static final SimpleParticleType SHIMMER = FabricParticleTypes.simple(true);
+	/** Rain that a hurricane drives sideways. */
+	public static final SimpleParticleType SPRAY = FabricParticleTypes.simple(true);
+
+	public static final net.minecraft.sounds.SoundEvent SIREN = net.minecraft.sounds.SoundEvent.createVariableRangeEvent(id("siren"));
+
 	/** One ring of a tornado, and a scrap it has picked up. Their place in it is passed where others have a speed. */
 	public static final SimpleParticleType FUNNEL = FabricParticleTypes.simple(true);
 	public static final SimpleParticleType DEBRIS = FabricParticleTypes.simple(true);
@@ -96,6 +106,7 @@ public class LivingSeasons implements ModInitializer {
 		ChunkMemory.init();
 		CatchUp.init();
 		Dunes.init();
+		Damp.init();
 		SeasonEngine.init();
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("drifting_leaf"), DRIFTING_LEAF);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("snow_streak"), SNOW_STREAK);
@@ -113,6 +124,12 @@ public class LivingSeasons implements ModInitializer {
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("funnel"), FUNNEL);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("debris"), DEBRIS);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("devil_dust"), DEVIL_DUST);
+		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("far_bolt"), FAR_BOLT);
+		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("sun_halo"), SUN_HALO);
+		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("shooting_star"), SHOOTING_STAR);
+		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("shimmer"), SHIMMER);
+		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("spray"), SPRAY);
+		Registry.register(BuiltInRegistries.SOUND_EVENT, id("siren"), SIREN);
 		PayloadTypeRegistry.playS2C().register(TornadoPayload.TYPE, TornadoPayload.CODEC);
 		PayloadTypeRegistry.playS2C().register(SeasonPayload.TYPE, SeasonPayload.CODEC);
 

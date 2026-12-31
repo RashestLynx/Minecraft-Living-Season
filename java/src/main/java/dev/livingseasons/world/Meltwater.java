@@ -85,7 +85,7 @@ public class Meltwater {
 	}
 
 	/** Right beside land that is not loaded. Water there would make the whole game wait for that land. */
-	private static boolean edge(ServerLevel level, int x, int z) {
+	static boolean edge(ServerLevel level, int x, int z) {
 		if ((x + 2 & 15) > 3 && (z + 2 & 15) > 3) return false;
 		for (int dx = -2; dx <= 2; dx += 4) for (int dz = -2; dz <= 2; dz += 4) if (SnowPhysics.chunk(level, x + dx, z + dz) == null) return true;
 		return false;
@@ -109,7 +109,7 @@ public class Meltwater {
 		return s.is(ModBlocks.FLOODWATER) ? s.getValue(FloodwaterBlock.DEPTH) : 0;
 	}
 
-	private static boolean floodable(ServerLevel level, int x, int g, int z) {
+	static boolean floodable(ServerLevel level, int x, int g, int z) {
 		BlockState s = level.getBlockState(new BlockPos(x, g, z));
 		return s.isAir() || s.is(ModBlocks.FLOODWATER) || s.is(ModBlocks.LEAF_PILE) || SnowPhysics.isTuft(s)
 			|| s.getBlock() instanceof CropBlock || s.canBeReplaced() && s.getFluidState().isEmpty() && !SnowPhysics.isSnow(s);
@@ -202,7 +202,7 @@ public class Meltwater {
 		}
 	}
 
-	private static void raise(ServerLevel level, BlockPos p, int depth) {
+	static void raise(ServerLevel level, BlockPos p, int depth) {
 		BlockState was = level.getBlockState(p);
 		if (was.is(ModBlocks.FLOODWATER)) {
 			level.setBlock(p, was.setValue(FloodwaterBlock.DEPTH, depth), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
@@ -210,7 +210,7 @@ public class Meltwater {
 		}
 		boolean tuft = was.is(Blocks.SHORT_GRASS) || was.is(Blocks.FERN);
 		if (was.getBlock() instanceof CropBlock) level.destroyBlock(p, true); // the harvest floats away
-		else if (!was.isAir() && !was.is(ModBlocks.LEAF_PILE) && !was.is(ModBlocks.CARRIED_LIGHT) && !(was.getBlock() instanceof net.minecraft.world.level.block.DoublePlantBlock)) ChunkMemory.of(level.getChunkAt(p)).put(p, was);
+		else if (!was.isAir() && !was.is(ModBlocks.LEAF_PILE) && !ModBlocks.film(was) && !was.is(ModBlocks.CARRIED_LIGHT) && !(was.getBlock() instanceof net.minecraft.world.level.block.DoublePlantBlock)) ChunkMemory.of(level.getChunkAt(p)).put(p, was);
 		level.setBlock(p, ModBlocks.FLOODWATER.defaultBlockState().setValue(FloodwaterBlock.DEPTH, depth).setValue(FloodwaterBlock.GRASS, tuft), Block.UPDATE_ALL);
 	}
 

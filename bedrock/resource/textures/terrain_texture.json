@@ -183,6 +183,36 @@
     },
     "ls_thermometer": {
       "textures": "textures/blocks/ls_thermometer"
+    },
+    "ls_weather_vane": {
+      "textures": "textures/blocks/ls_weather_vane"
+    },
+    "ls_windsock": {
+      "textures": "textures/blocks/ls_windsock"
+    },
+    "ls_barometer": {
+      "textures": "textures/blocks/ls_barometer"
+    },
+    "ls_storm_siren": {
+      "textures": "textures/blocks/ls_storm_siren"
+    },
+    "ls_storm_siren_on": {
+      "textures": "textures/blocks/ls_storm_siren_on"
+    },
+    "ls_icicle": {
+      "textures": "textures/blocks/ls_icicle"
+    },
+    "ls_glaze": {
+      "textures": "textures/blocks/ls_glaze"
+    },
+    "ls_puddle": {
+      "textures": "textures/blocks/ls_puddle"
+    },
+    "ls_muddy_ground": {
+      "textures": "textures/blocks/ls_muddy_ground"
+    },
+    "ls_muddy_ground_side": {
+      "textures": "textures/blocks/ls_muddy_ground_side"
     }
   }
 }

@@ -7,6 +7,7 @@ import dev.livingseasons.SeasonConfig;
 import dev.livingseasons.block.ModBlocks;
 import dev.livingseasons.core.Season;
 import dev.livingseasons.core.SeasonClock;
+import dev.livingseasons.core.Tempest;
 import dev.livingseasons.core.Weather;
 import dev.livingseasons.net.SeasonPayload;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
@@ -40,8 +41,8 @@ public class SeasonEngine {
 	 * The rest of the weather. On its own, because a record can be saved with sixteen things in it and no more.
 	 * span: how long this spell of weather is in all, 0 if somebody chose it. peak: how hard it gets. coming: it is dry, but a storm somebody asked for is on its way.
 	 */
-	private record Sky(boolean heatWave, int hail, int sand, int span, float peak, boolean thunder, boolean coming) {
-		static final Sky CALM = new Sky(false, 0, 0, 0, 1, false, false);
+	private record Sky(boolean heatWave, int hail, int sand, int span, float peak, boolean thunder, boolean coming, int hurricane, boolean ice, int downpour) {
+		static final Sky CALM = new Sky(false, 0, 0, 0, 1, false, false, 0, false, 0);
 		static final com.mojang.serialization.MapCodec<Sky> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
 			Codec.BOOL.optionalFieldOf("heat_wave", false).forGetter(Sky::heatWave),
 			Codec.INT.optionalFieldOf("hail", 0).forGetter(Sky::hail),
@@ -49,7 +50,10 @@ public class SeasonEngine {
 			Codec.INT.optionalFieldOf("span", 0).forGetter(Sky::span),
 			Codec.FLOAT.optionalFieldOf("peak", 1F).forGetter(Sky::peak),
 			Codec.BOOL.optionalFieldOf("thunder", false).forGetter(Sky::thunder),
-			Codec.BOOL.optionalFieldOf("coming", false).forGetter(Sky::coming)).apply(i, Sky::new));
+			Codec.BOOL.optionalFieldOf("coming", false).forGetter(Sky::coming),
+			Codec.INT.optionalFieldOf("hurricane", 0).forGetter(Sky::hurricane),
+			Codec.BOOL.optionalFieldOf("ice", false).forGetter(Sky::ice),
+			Codec.INT.optionalFieldOf("downpour", 0).forGetter(Sky::downpour)).apply(i, Sky::new));
 	}
 
 	private record Save(double year, double speed, double wind, int storm, boolean blizzard, double total, long wall, boolean asked, boolean severe, int tornado, int look, double since, boolean flurry, Sky sky) {
@@ -103,6 +107,13 @@ public class SeasonEngine {
 	private static boolean coming;
 	private static float peak = 1;
 	private static boolean thunder;
+	/** Ticks until the hurricane is over. More than {@link Tempest#HURRICANE}: it is still to come. */
+	private static int hurricane;
+	/** This storm is freezing rain. */
+	private static boolean ice;
+	/** Ticks left of a downpour somebody asked for in the jungles and savannas. dryDay: the day on which none comes there, because somebody chose other weather. */
+	private static int downpour;
+	private static long dryDay = -1;
 	static final String[] COMPASS = {"east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"};
 	private static long now;
 	/** Seasons elapsed since the world began. Never goes back, so chunks can tell how far behind they are. */
@@ -143,6 +154,12 @@ public class SeasonEngine {
 		peak = s.sky.peak;
 		thunder = s.sky.thunder;
 		coming = s.sky.coming;
+		hurricane = s.sky.hurricane;
+		ice = s.sky.ice;
+		downpour = s.sky.downpour;
+		dryDay = -1;
+		Seasonal.forget();
+		Seasonal.learn(server.registryAccess());
 		Twister.clear();
 		raining = overworld.getLevelData().isRaining();
 		now = 0;
@@ -165,6 +182,7 @@ public class SeasonEngine {
 		CatchUp.clear();
 		Glacier.clear();
 		Dunes.clear();
+		Exposed.clear();
 	}
 
 	public static void later(int ticks, Runnable run) {
@@ -177,16 +195,32 @@ public class SeasonEngine {
 
 	/** Where it blows right now. On the whole it goes with the weather, and swings about that by itself, unless somebody chose it. */
 	private static double heading() {
-		return windLocked ? wind : wind + Weather.swing(overworld.getGameTime());
+		return (windLocked ? wind : wind + Weather.swing(overworld.getGameTime())) + Tempest.turn(hurricane);
 	}
 
 	private static void publish() {
 		double a = Math.toRadians(heading());
 		boolean hails = hail > 0 && hail <= Weather.HAIL && raining;
-		float rain = overworld.getLevelData().isRaining() ? Math.max(strength(), hails ? 0.85F : 0) : 0;
+		float rain = !overworld.getLevelData().isRaining() ? 0 : hurricane > 0 ? Tempest.rain(hurricane) : Math.max(strength(), hails ? 0.85F : 0);
 		SeasonClock.current = new SeasonClock(year, perTick(), (float) Math.cos(a), (float) Math.sin(a), blizzard && Weather.raging(span, strength(), peak), severe, fog, flurry && raining, rime,
-			hails, heatWave, sand > 0 && sand <= Weather.SAND, rain, coverNow(rain), chillNow(), Weather.dust(sand, overworld.getGameTime()));
-		overworld.setAttached(SAVE, new Save(year, speed, wind, stormTimer, blizzard, total, wall, asked, severe, tornado, LOOK, since, flurry, new Sky(heatWave, hail, sand, span, peak, thunder, coming)));
+			hails, heatWave, sand > 0 && sand <= Weather.SAND, rain, coverNow(rain), chillNow(), Weather.dust(sand, overworld.getGameTime()), ice && raining, Tempest.force(hurricane), downpourNow(rain), flashesNow());
+		overworld.setAttached(SAVE, new Save(year, speed, wind, stormTimer, blizzard, total, wall, asked, severe, tornado, LOOK, since, flurry, new Sky(heatWave, hail, sand, span, peak, thunder, coming, hurricane, ice, downpour)));
+	}
+
+	/** The rain of jungles and savannas, or -1 if they have none of their own. */
+	private static float downpourNow(float rain) {
+		if (!SeasonConfig.INSTANCE.rainySeason) return -1;
+		// A hurricane asks nobody.
+		if (hurricane > 0 && hurricane <= Tempest.HURRICANE) return rain;
+		if (downpour > 0) return Tempest.shower(1 - downpour / (double) POURS, 1);
+		long time = overworld.getDayTime();
+		return !overworld.getGameRules().get(GameRules.ADVANCE_WEATHER) || Math.floorDiv(time, 24000L) == dryDay ? 0 : Tempest.downpour(SeasonClock.current, time, overworld.getSeed());
+	}
+
+	/** How close the lightning is: far off while a thunderstorm is still growing, all around at its worst. */
+	private static float flashesNow() {
+		if (!SeasonConfig.INSTANCE.thunder || !raining) return 0;
+		return overworld.getLevelData().isThundering() ? 1 : thunder ? 0.15F + 0.6F * strength() : 0;
 	}
 
 	/** How hard this storm rains by now. */
@@ -196,11 +230,12 @@ public class SeasonEngine {
 
 	/** Will it rain when this dry spell is over? */
 	private static boolean stormComing() {
-		return coming || !asked && !raining && stormTimer > 0 && !Weather.parched(SeasonClock.current);
+		return coming || hurricane <= 0 && !asked && !raining && stormTimer > 0 && !Weather.parched(SeasonClock.current);
 	}
 
 	private static float coverNow(float rain) {
 		if (rain > 0) return 1;
+		if (hurricane > 0) return hurricane > Tempest.HURRICANE ? Tempest.brewing(hurricane) : 0.12F;
 		if (asked || !overworld.getGameRules().get(GameRules.ADVANCE_WEATHER)) return 0;
 		return Math.max(heatWave ? 0 : Weather.cloudy(SeasonClock.current, overworld.getDayTime(), overworld.getSeed()), Weather.gathering(span, stormTimer, stormComing()));
 	}
@@ -268,6 +303,8 @@ public class SeasonEngine {
 		span = 0;
 		peak = 1;
 		hail = sand = 0;
+		hurricane = 0;
+		ice = false;
 	}
 
 	private static void away(long ms) {
@@ -337,6 +374,8 @@ public class SeasonEngine {
 		asked = true;
 		fog = fogLeft = 0;
 		quiet = Weather.morning(level.getDayTime());
+		downpour = 0;
+		dryDay = Math.floorDiv(level.getDayTime(), 24000L);
 		raining = snow;
 		// A little longer than ours, so that the game does not change it first.
 		level.setWeatherParameters(snow ? 0 : 12200, snow ? 12200 : 0, snow, false);
@@ -393,6 +432,99 @@ public class SeasonEngine {
 		sand = Weather.SAND;
 		sync();
 	}
+
+	/** How long a downpour somebody asked for lasts. */
+	private static final int POURS = 5000;
+
+	/** Only the jungles and savannas get it. False while they have no weather of their own. */
+	public static boolean setDownpour() {
+		if (!SeasonConfig.INSTANCE.rainySeason) return false;
+		downpour = POURS;
+		sync();
+		return true;
+	}
+
+	/** Freezing rain. False when the ground is too warm for it. */
+	public static boolean setIceStorm(ServerLevel level) {
+		if (!Tempest.icy(SeasonClock.current) && !SeasonClock.current.freezing(66)) return false;
+		setStorm(level, true, false);
+		ice = true;
+		sync();
+		return true;
+	}
+
+	/** A hurricane that is about to begin. False when it freezes: they come from warm seas. */
+	public static boolean setHurricane(ServerLevel level) {
+		if (SeasonClock.current.freezing(66) || !SeasonConfig.INSTANCE.hurricanes) return false;
+		setStorm(level, false, false);
+		brewHurricane(level, 1200);
+		return true;
+	}
+
+	/** Shows one at any point of its life, for tests: 0 is its beginning and 1 its end. */
+	public static void hurricaneAt(ServerLevel level, double share) {
+		setStorm(level, false, false);
+		brewHurricane(level, 0);
+		hurricane = (int) Math.max(1, Tempest.HURRICANE * (1 - share));
+		blow(level);
+		sync();
+	}
+
+	private static void brewHurricane(ServerLevel level, int ahead) {
+		settleDown();
+		asked = blizzard = severe = flurry = raining = false;
+		tornado = -1;
+		hurricane = Tempest.HURRICANE + ahead;
+		stormTimer = hurricane;
+		level.setWeatherParameters(hurricane + 200, 0, false, false);
+		sync();
+		LivingSeasons.LOG.info("A hurricane is on its way");
+	}
+
+	/** One tick of a hurricane. */
+	private static void blow(ServerLevel level) {
+		if (!SeasonConfig.INSTANCE.hurricanes || SeasonClock.current.freezing(66)) hurricane = 1;
+		stormTimer = --hurricane;
+		float force = Tempest.force(hurricane);
+		boolean wet = Tempest.rain(hurricane) > 0, lightning = wet && force > 0.75F;
+		if (wet != level.getLevelData().isRaining() || lightning != level.getLevelData().isThundering()) {
+			raining = wet;
+			level.setWeatherParameters(wet ? 0 : hurricane + 200, wet ? hurricane + 200 : 0, wet, lightning);
+			sync();
+		}
+		// After it a dry spell comes.
+		if (hurricane <= 0) {
+			settleDown();
+			stormTimer = 1;
+		}
+	}
+
+	/** Has the day of this year's hurricane come? */
+	private static void season(ServerLevel level) {
+		if (hurricane > 0 || !SeasonConfig.INSTANCE.hurricanes || speed <= 0 || !level.getGameRules().get(GameRules.ADVANCE_WEATHER)) return;
+		double at = Tempest.hurricaneAt(yearNumber(), level.getSeed());
+		if (at >= 0 && year >= at && year - perTick() < at) brewHurricane(level, Tempest.BREWS);
+	}
+
+	/** Millibars here, this many ticks from now if nothing unforeseen happens. */
+	public static double pressure(ServerLevel level, BlockPos at, int ahead) {
+		long time = level.getGameTime() + ahead;
+		if (level.dimension() != net.minecraft.world.level.Level.OVERWORLD || overworld != level) return Tempest.pressure(0, 0);
+		if (hurricane > 0) return Tempest.pressure(time, Tempest.hollow(Math.max(0, hurricane - ahead)));
+		if (Seasonal.tropic(level.getBiome(at).value())) {
+			double most = SeasonClock.current.downpour();
+			// What the afternoon will bring.
+			for (int in = 0; in <= 6000 && downpour <= 0; in += 500) most = Math.max(most, Tempest.downpour(SeasonClock.current, level.getDayTime() + ahead + in, level.getSeed()) * (1 - in / 7000.0));
+			return Tempest.pressure(time, 13 * most);
+		}
+		double worst = blizzard ? 26 : severe ? 25 : thunder ? 18 : ice ? 16 : 13;
+		int left = stormTimer - ahead;
+		double drop = raining ? left > 0 ? Math.max(9, worst * (span > 0 ? Weather.strength(span, left, peak) : 0.9)) : 6 : stormComing() ? 12 * Math.clamp(1 - left / (double) FORESEES, 0, 1) : 0;
+		return Tempest.pressure(time, drop);
+	}
+
+	/** Ticks before a storm at which the air pressure begins to fall. The clouds only come {@link Weather#BUILD} before it. */
+	private static final int FORESEES = 12000;
 
 	/** Light frost needs a dry night. */
 	private static float rimeNow(ServerLevel level) {
@@ -470,6 +602,7 @@ public class SeasonEngine {
 		}
 		year = SeasonClock.wrap(year + perTick());
 		total += perTick();
+		season(level);
 		if (!windLocked) {
 			double turn = Math.clamp(windTarget - wind, -0.02, 0.02);
 			wind += turn;
@@ -497,6 +630,9 @@ public class SeasonEngine {
 			dev.livingseasons.item.Almanac.tick(level, p);
 		}
 		Hail.tick(level);
+		Icicles.tick(level);
+		Exposed.tick(level);
+		if (downpour > 0) downpour--;
 		DryWinds.tick(level);
 		Gusts.tick(level);
 		Goals.tick(level);
@@ -522,7 +658,11 @@ public class SeasonEngine {
 			blizzard = false;
 			sync();
 		}
-		if (!level.getGameRules().get(GameRules.ADVANCE_WEATHER)) return;
+		if (!level.getGameRules().get(GameRules.ADVANCE_WEATHER)) {
+			// A hurricane that somebody asked for runs its course even where the weather stands still.
+			if (hurricane > 0) blow(level);
+			return;
+		}
 		boolean wet = level.getLevelData().isRaining();
 		if (wet != raining) {
 			// Somebody used /weather or slept through a storm: go along with it.
@@ -531,13 +671,17 @@ public class SeasonEngine {
 			asked = true;
 			severe = false;
 			flurry = false;
-			heatWave = thunder = coming = false;
-			hail = span = 0;
+			heatWave = thunder = coming = ice = false;
+			hail = span = hurricane = 0;
 			tornado = -1;
 			if (!wet && blizzard) {
 				blizzard = false;
 				sync();
 			}
+		}
+		if (hurricane > 0) {
+			blow(level);
+			return;
 		}
 		boolean fresh = stormTimer <= 0, driedUp = !asked && wet && Weather.parched(clock) && stormTimer > 200;
 		if (driedUp) stormTimer = 200;
@@ -573,6 +717,8 @@ public class SeasonEngine {
 		Weather.Spell real = new Weather.Spell(spell.wet(), spell.thunder(), spell.blizzard(), spell.flurry(), stormTimer);
 		hail = SeasonConfig.INSTANCE.hail ? Weather.hail(clock, real, level.random) : 0;
 		if (sand <= 0 && SeasonConfig.INSTANCE.sandstorms) sand = Weather.sandstorm(real, level.random);
+		ice = SeasonConfig.INSTANCE.iceStorms && Tempest.iceStorm(clock, spell, level.random);
+		if (ice) flurry = false;
 		asked = false;
 		raining = spell.wet();
 		level.setWeatherParameters(spell.wet() ? 0 : stormTimer + 200, spell.wet() ? stormTimer + 200 : 0, spell.wet(), false);
@@ -639,6 +785,7 @@ public class SeasonEngine {
 		if (!CatchUp.inReach(level, chunk) || CatchUp.behind(chunk)) return;
 		Dunes.awake(level, chunk);
 		Hail.chunk(level, chunk);
+		Damp.chunk(level, chunk, Tempest.surge(hurricane), SeasonClock.current.hurricane());
 		long turn = level.getGameTime() + chunk.getPos().x * 7L + chunk.getPos().z * 5L;
 		if (turn % TIDY_EVERY == 0) {
 			int n = (int) (turn / TIDY_EVERY & 255);
@@ -724,11 +871,14 @@ public class SeasonEngine {
 			if (boost > 0) stray(level, chunk, x, g, z, boost);
 			return;
 		}
+		// Freezing rain leaves no snow.
+		if (clock.ice()) storm = false;
 		var random = level.random;
 		boolean alwaysCold = biome.coldEnoughToSnow(at, level.getSeaLevel());
 		int d = SnowPhysics.depth(level, x, g, z);
 
 		if (clock.freezing(g) || alwaysCold) {
+			if (boost > 0 && SeasonConfig.INSTANCE.icicles && !CatchUp.rough()) Icicles.hang(level, x, g, z, 0.03 * boost);
 			if (storm && weather > 0) {
 				// Higher ground catches more. Blizzards dump twice as much.
 				double fall = 0.055 * clock.snows() * (1 + Math.clamp((g - 66) / 50.0, 0, 1.2)) * (clock.blizzard() ? 2 : 1) * weather;
@@ -792,6 +942,8 @@ public class SeasonEngine {
 		SeasonClock c = SeasonClock.current;
 		// The game lets the rain fade in and out over some seconds. This is what the sky is up to already.
 		boolean wet = level.getLevelData().isRaining();
+		if (hurricane > 0 && !c.freezing(66)) return hurricane > Tempest.HURRICANE ? "A hurricane is coming! Get away from the shore and stay inside." : c.eye() ? "The eye of the hurricane. The worst is still to come!" : hurricane < Tempest.HURRICANE / 4 ? "The hurricane is moving off." : "A hurricane! Stay inside.";
+		if (Seasonal.tropic(level.getBiome(at).value())) return tropics(level, c);
 		boolean dry = rainless(level, at), snow = c.freezing(at.getY());
 		if (dev.livingseasons.core.Tornado.current != null) return "A tornado! " + Twister.where(at) + ".";
 		if (Seasonal.sandy(level.getBiome(at)) && sand > 0 && sand < Weather.SAND + 6000) return c.sandstorm() ? "A sandstorm is blowing." : "The air is still. A sandstorm is coming.";
@@ -799,7 +951,7 @@ public class SeasonEngine {
 		// Minutes of play, to the nearest five.
 		int soon = Math.max(5, Math.round(stormTimer / 6000F) * 5);
 		String next = soon >= 60 ? "for the next hour or more" : "for about " + soon + " more minutes";
-		String now = c.blizzard() ? "A blizzard " + next + ". Stay inside." : wet ? (snow || c.flurry() ? "Snow " : c.hail() ? "Hail! Storm " : thunder || level.isThundering() ? "Thunder and rain " : c.rain() < 0.4F ? "Light rain " : c.rain() > 0.85F && span > 0 ? "Pouring rain " : "Rain ") + next + "."
+		String now = c.blizzard() ? "A blizzard " + next + ". Stay inside." : wet ? (c.ice() ? "Freezing rain. Mind your step! Ice storm " : snow || c.flurry() ? "Snow " : c.hail() ? "Hail! Storm " : thunder || level.isThundering() ? "Thunder and rain " : c.rain() < 0.4F ? "Light rain " : c.rain() > 0.85F && span > 0 ? "Pouring rain " : "Rain ") + next + "."
 			: c.heatWave() ? "A heat wave, dry " + next + "." : c.cover() > 0.35F ? "Cloudy, but dry " + next + "." : "Dry " + next + ".";
 		if (blizzard && !c.blizzard() && stormTimer > span / 2) now += " A blizzard is coming.";
 		if (!wet && stormComing() && stormTimer < Weather.build(span)) now += " Clouds gather and the wind picks up: " + (snow ? "snow" : "a storm") + " is coming.";
@@ -810,10 +962,19 @@ public class SeasonEngine {
 		return now;
 	}
 
+	/** The same for jungles and savannas. */
+	private static String tropics(ServerLevel level, SeasonClock c) {
+		if (c.downpour() > 0) return "It is pouring. It will be over before the evening.";
+		if (!Tempest.rainySeason(c)) return "Dry. The rain comes back in May.";
+		long time = Math.floorMod(level.getDayTime(), 24000L);
+		for (long t = time; t < 15000; t += 250) if (Tempest.downpour(c, level.getDayTime() - time + t, level.getSeed()) > 0) return "Dry until a downpour this afternoon.";
+		return "Dry for the rest of the day.";
+	}
+
 	/** How much of this month is wet, and what the year has in store. Empty where it never rains. */
 	public static String outlook(ServerLevel level, BlockPos at) {
 		SeasonClock c = SeasonClock.current;
-		return rainless(level, at) ? "" : "About " + Weather.wetShare(c, mood()) + "% of this month is " + (c.freezing(at.getY()) ? "snow." : "rain.") + years(c);
+		return rainless(level, at) || Seasonal.tropic(level.getBiome(at).value()) ? "" : "About " + Weather.wetShare(c, mood()) + "% of this month is " + (c.freezing(at.getY()) ? "snow." : "rain.") + years(c);
 	}
 
 	private static boolean rainless(ServerLevel level, BlockPos at) {
@@ -837,9 +998,9 @@ public class SeasonEngine {
 		var t = dev.livingseasons.core.Tornado.current;
 		return "%s. %s, %.0f%% through the season (year %.2f), speed x%s. At your height it feels like %.2f. Wind blowing %s at %d mph%s. Snow here: %d layers.%s%s".formatted(c.date(),
 			c.stage(), (year - (int) year) * 100, year, speed == (long) speed ? String.valueOf((long) speed) : String.valueOf(speed), c.localYear(at.getY()),
-			COMPASS[Math.floorMod(Math.round(heading() / 45), 8)], Weather.mph(Gusts.at(level, at.above().getCenter())), c.blizzard() ? ", BLIZZARD" : !level.isRaining() ? fog > 0.3F ? ", foggy" : "" : c.flurry() || c.freezing(66) ? ", snowing" : severe ? ", SEVERE THUNDERSTORM" : level.isThundering() ? ", thunderstorm" : ", raining",
+			COMPASS[Math.floorMod(Math.round(heading() / 45), 8)], Tempest.mph(c, Gusts.at(level, at.above().getCenter())), c.blizzard() ? ", BLIZZARD" : !level.isRaining() ? fog > 0.3F ? ", foggy" : "" : c.flurry() || c.freezing(66) ? ", snowing" : severe ? ", SEVERE THUNDERSTORM" : level.isThundering() ? ", thunderstorm" : ", raining",
 			g == SnowPhysics.NONE ? 0 : SnowPhysics.depth(level, at.getX(), g, at.getZ()),
-			(c.hail() ? " Hail is falling." : "") + (c.heatWave() ? " Heat wave." : "") + " Rain %.0f%%, clouds %.0f%%, %+.0f degrees C against the usual.".formatted(c.rain() * 100, c.cover() * 100, c.chill()) + (c.sandstorm() ? " A sandstorm blows in the deserts." : "") +
+			(hurricane > Tempest.HURRICANE ? " A HURRICANE is coming." : c.eye() ? " The eye of a HURRICANE." : hurricane > 0 ? " HURRICANE, %.0f%% of its force.".formatted(c.hurricane() * 100) : "") + (c.ice() ? " The rain freezes." : "") + (c.downpour() > 0 ? " A downpour in the jungles and savannas." : "") + (c.hail() ? " Hail is falling." : "") + (c.heatWave() ? " Heat wave." : "") + " Rain %.0f%%, clouds %.0f%%, %+.0f degrees C against the usual.".formatted(c.rain() * 100, c.cover() * 100, c.chill()) + (c.sandstorm() ? " A sandstorm blows in the deserts." : "") +
 			(tornado == null ? "" : " CATEGORY " + t.category() + (t.water() ? " WATERSPOUT " : " TORNADO ") + tornado + "."),
 			CatchUp.waiting() == 0 ? "" : " " + CatchUp.waiting() + " chunks are still catching up.");
 	}

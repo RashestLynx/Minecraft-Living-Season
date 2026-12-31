@@ -32,6 +32,7 @@ public class SkyRendererMixin {
 
 	@Inject(method = "renderSunMoonAndStars", at = @At("HEAD"))
 	private void livingSeasons$lean(PoseStack pose, float sun, float moon, float star, MoonPhase phase, float rain, float stars, CallbackInfo ci) {
+		dev.livingseasons.client.SkySigns.sun = sun;
 		pose.pushPose();
 		pose.mulPose(Axis.XP.rotation((float) (Math.PI / 2 - SeasonClock.current.noonSun())));
 	}

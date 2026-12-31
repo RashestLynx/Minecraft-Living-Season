@@ -1,0 +1,63 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "ls:shooting_star",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/particle/ls_shooting_star"
+      }
+    },
+    "components": {
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.1
+      },
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 1
+      },
+      "minecraft:emitter_shape_point": {
+        "direction": [
+          "v.dx",
+          "v.dy",
+          "v.dz"
+        ]
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "0.45+0.4*v.particle_random_1"
+      },
+      "minecraft:particle_initial_speed": "v.speed",
+      "minecraft:particle_motion_dynamic": {},
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "v.r",
+          "v.r"
+        ],
+        "facing_camera_mode": "lookat_direction",
+        "direction": {
+          "mode": "derive_from_velocity",
+          "min_speed_threshold": 0.01
+        },
+        "uv": {
+          "texture_width": 64,
+          "texture_height": 64,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            64,
+            64
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          1,
+          1,
+          1,
+          "math.sin(180*v.particle_age/v.particle_lifetime)"
+        ]
+      }
+    }
+  }
+}

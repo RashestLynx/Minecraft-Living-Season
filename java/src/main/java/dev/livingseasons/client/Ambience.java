@@ -111,9 +111,13 @@ public class Ambience {
 			// The game only knows rain or no rain. This is how hard.
 			boolean fresh = rainsIn != level;
 			rainsIn = level;
-			rain = fresh ? clock.rain() : Mth.approach(rain, clock.rain(), 0.008F);
+			if (fresh) Seasonal.learn(level.registryAccess());
+			// Jungles and savannas have a weather of their own.
+			boolean tropic = Seasonal.tropic(level.getBiome(at).value());
+			float falls = tropic ? clock.downpour() : clock.rain();
+			rain = fresh ? falls : Mth.approach(rain, falls, 0.008F);
 			level.setRainLevel(rain);
-			float want = clock.cover() * (1 - 0.75F * rain);
+			float want = (tropic && clock.hurricane() <= 0 ? falls > 0 ? 1 : 0 : clock.cover()) * (1 - 0.75F * rain);
 			clouds = fresh ? want : Mth.approach(clouds, want, 0.004F);
 		} else clouds = 0;
 		snowing = level.getRainLevel(1) > 0.2F && level.getBiome(at).value().getPrecipitationAt(at, level.getSeaLevel()) == Biome.Precipitation.SNOW;
@@ -160,6 +164,15 @@ public class Ambience {
 				double x = eye.x + (random.nextDouble() - 0.5) * 30, z = eye.z + (random.nextDouble() - 0.5) * 30, y = Math.max(eye.y + 6 + random.nextDouble() * 6, level.getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z)) + 5);
 				level.addParticle(LivingSeasons.HAILSTONE, x, y, z, wx * 0.08, -1, wz * 0.08);
 				if (i == 0) level.playLocalSound(x, y - 5, z, net.minecraft.sounds.SoundEvents.CALCITE_HIT, net.minecraft.sounds.SoundSource.WEATHER, open ? 0.35F : 0.15F, 1.5F + random.nextFloat() * 0.5F, false);
+			}
+		}
+
+		if (clock.hurricane() > 0.3F && level.dimension() == Level.OVERWORLD && level.getRainLevel(1) > 0.2F && !snowing) {
+			for (int i = 0; i < 70 * clock.hurricane(); i++) {
+				double x = eye.x + (random.nextDouble() - 0.5) * 28 - wx * 6, y = eye.y + (random.nextDouble() - 0.35) * 12, z = eye.z + (random.nextDouble() - 0.5) * 28 - wz * 6;
+				if (level.getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z)) > y) continue;
+				double v = 0.6 + random.nextDouble() * 0.5;
+				level.addParticle(LivingSeasons.SPRAY, x, y, z, wx * v, -0.22, wz * v);
 			}
 		}
 

@@ -1,0 +1,90 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ls:muddy_ground",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "ls:soil": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ls_muddy_ground_side",
+          "render_method": "opaque"
+        },
+        "up": {
+          "texture": "ls_muddy_ground",
+          "render_method": "opaque"
+        },
+        "down": {
+          "texture": "ls_dirt",
+          "render_method": "opaque"
+        },
+        "side": {
+          "texture": "ls_muddy_ground_side",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:friction": 0.8,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.6,
+        "item_specific_speeds": [
+          {
+            "item": {
+              "tags": "q.any_tag('minecraft:is_shovel')"
+            },
+            "destroy_speed": 0.15
+          }
+        ]
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.5
+      },
+      "minecraft:loot": "loot_tables/blocks/ls_dirt.json",
+      "minecraft:map_color": "#5c422d",
+      "ls:dries": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('ls:soil')==2",
+        "components": {
+          "minecraft:geometry": "geometry.ls.mud_path",
+          "minecraft:light_dampening": 0,
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              15,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              15,
+              16
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

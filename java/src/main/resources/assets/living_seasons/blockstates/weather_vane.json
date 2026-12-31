@@ -1,0 +1,149 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "living_seasons:block/weather_vane"
+      }
+    },
+    {
+      "when": {
+        "points": "0"
+      },
+      "apply": {
+        "model": "living_seasons:block/weather_vane_arrow_1"
+      }
+    },
+    {
+      "when": {
+        "points": "1"
+      },
+      "apply": {
+        "model": "living_seasons:block/weather_vane_arrow_2"
+      }
+    },
+    {
+      "when": {
+        "points": "2"
+      },
+      "apply": {
+        "model": "living_seasons:block/weather_vane_arrow_3"
+      }
+    },
+    {
+      "when": {
+        "points": "3"
+      },
+      "apply": {
+        "model": "living_seasons:block/weather_vane_arrow_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "points": "4"
+      },
+      "apply": {
+        "model": "living_seasons:block/weather_vane_arrow_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "points": "5"
+      },
+      "apply": {
+        "model": "living_seasons:block/weather_vane_arrow_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "points": "6"
+      },
+      "apply": {
+        "model": "living_seasons:block/weather_vane_arrow_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "points": "7"
+      },
+      "apply": {
+        "model": "living_seasons:block/weather_vane_arrow_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "points": "8"
+      },
+      "apply": {
+        "model": "living_seasons:block/weather_vane_arrow_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "points": "9"
+      },
+      "apply": {
+        "model": "living_seasons:block/weather_vane_arrow_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "points": "10"
+      },
+      "apply": {
+        "model": "living_seasons:block/weather_vane_arrow_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "points": "11"
+      },
+      "apply": {
+        "model": "living_seasons:block/weather_vane_arrow_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "points": "12"
+      },
+      "apply": {
+        "model": "living_seasons:block/weather_vane_arrow_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "points": "13"
+      },
+      "apply": {
+        "model": "living_seasons:block/weather_vane_arrow_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "points": "14"
+      },
+      "apply": {
+        "model": "living_seasons:block/weather_vane_arrow_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "points": "15"
+      },
+      "apply": {
+        "model": "living_seasons:block/weather_vane_arrow_0"
+      }
+    }
+  ]
+}

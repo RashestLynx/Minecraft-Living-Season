@@ -26,9 +26,9 @@ These links always give you the newest version.
 
 | | For | Direct download |
 |---|---|---|
-| **Living Seasons, Java** (3.7.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
+| **Living Seasons, Java** (3.8.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Living Seasons, Bedrock** (3.7.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
+| **Living Seasons, Bedrock** (3.8.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
 
 Living Seasons Tornado is now part of Living Seasons. If you had it, or an older Living Seasons, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -63,7 +63,8 @@ These are looked after:
 
 | Java | Bedrock | |
 |---|---|---|
-| **3.7.0** | **3.7.0** | [Wind that changes](#wind-that-changes): gusts, lulls, calm and windy days, shelter behind walls, and gusts that push you, your arrows and your boat |
+| **3.8.0** | **3.8.0** | Ten new kinds of weather: [ice storms](#ice-storms), [hurricanes](#hurricanes), a [rainy season](#rainy-season) for jungles and savannas, [icicles](#icicles), [far thunder and lightning that looks for the highest spot](#far-thunder), [puddles and mud](#puddles-and-mud), [signs in the sky](#signs-in-the-sky), and four [weather instruments](#weather-instruments): weather vane, windsock, barometer and storm siren |
+| 3.7.0 | 3.7.0 | [Wind that changes](#wind-that-changes): gusts, lulls, calm and windy days, shelter behind walls, and gusts that push you, your arrows and your boat |
 | 3.6.0 | 3.6.0 | [Houses of snow](#harsh-winter) that keep you warm, and [holes in the ice](#harsh-winter) you cut with an axe. [Dust devils](#dust-devils-and-tumbleweeds) like the real ones: most are small and mild, and a rare big one tugs at you and at animals. Glaciers no longer grow over your head while the world makes up for skipped time |
 | 3.5.0 | 3.5.0 | [Desert clothes and a straw hat](#desert-clothes) against sand and sun, and [thermometers](#almanac-and-thermometer) that hang on the wall |
 | 3.4.0 | 3.4.0 | [Sandstorms](#hail-heat-waves-and-sandstorms) rise, blow in gusts and settle, and the sand stings bare skin |
@@ -105,6 +106,9 @@ These are looked after:
 | **[Land](#grass)** | [Grass](#grass) dies in fall and returns in spring, [frost](#frost) in winter, [glaciers](#glaciers) in the mountains, burned forests that grow back |
 | **[Dunes](#dunes)** | Sand that the wind heaps up in the desert and moves along, over houses too |
 | **[Dust devils and tumbleweeds](#dust-devils-and-tumbleweeds)** | Little whirlwinds on hot days, and dry bushes that roll with the wind |
+| **[Hurricanes](#hurricanes) and [ice storms](#ice-storms)** | The two storms you prepare for: one floods the coast in late summer, the other turns the land to ice around the first and last frost |
+| **[Rainy season](#rainy-season)** | Downpours in jungles and savannas from May to October, yellow grass after it |
+| **[Weather instruments](#weather-instruments)** | A vane, a windsock, a barometer that knows before the clouds do, and a siren for tornadoes |
 | **[Danger](#avalanches)** | [Avalanches](#avalanches), breaking [roofs](#how-to-keep-your-roof), thin ice, blizzards, wildfires |
 | **[Weather](#weather-and-wind)** | Weather that suits each month, [storms that build up](#storms-that-build-up), cold snaps, years that differ, [wind that changes](#wind-that-changes) and pushes you in a gust, [foggy mornings](#foggy-mornings), [severe storms, tornadoes and waterspouts](#severe-storms-and-tornadoes), [hail, heat waves and sandstorms](#hail-heat-waves-and-sandstorms) |
 | **[Winter](#winter)** | No farming, snow that kills crops, and a [harsh winter](#harsh-winter) with cold, firewood and scarce animals |
@@ -259,6 +263,60 @@ damp in between, highest in August, and fades out in September.
 - **Sandstorms** blow now and then in deserts and badlands, for about four minutes. They rise in half a minute, come and go in gusts, and settle again. In the
   thick of one you see 26 blocks or less, and the [dunes](#dunes) grow about ten times faster. The sand stings bare skin and slows you down, but never takes the last three hearts.
   Any armor keeps most of it off the part it covers. [Desert clothes](#desert-clothes) and any roof keep off all of it, and goggles let you see twice as far.
+
+### Hurricanes
+
+- **About every second year** one comes between late August and the middle of October. The barometer falls and the sky fills up a few minutes before.
+- **It lasts 25 minutes** and has two halves. The wind and rain get stronger, then the eye passes over: calm, dry and quiet for two and a half minutes. After it the wind comes from the other side, just as hard.
+- **The sea comes ashore.** Low land within about two dozen blocks of the sea stands up to two blocks deep in water at the worst of it. The water goes again by itself.
+- **It tears leaves off the trees.** Stay inside, away from the shore, and don't trust the eye.
+- **See one now:** `/seasons weather hurricane`, on Bedrock `/seasonweather hurricane`. It arrives after a minute. Not while it freezes.
+
+### Ice storms
+
+- **One storm in four** around the first and the last frost brings rain that freezes where it lands.
+- **Clear ice** covers the ground, paths and treetops. It is slippery, so walk slowly and jump as little as you can.
+- **Branches break** under the weight: leaves and sticks come down with a crack. The leaves grow back in spring.
+- **It melts** in the sun, near a torch or a fire, or when you break it.
+
+### Rainy season
+
+- **Jungles and savannas** have no winter, but now they have their own weather. From May to October it pours nearly every afternoon, hard and short. In the other half of the year hardly at all.
+- **In the dry season** the grass of a savanna turns yellow. It is green again within weeks of the first rain.
+- On Bedrock the game's own rain cannot be kept out of jungles, so a storm elsewhere rains there too.
+
+### Far thunder
+
+- **You see it first, and hear it later.** Lightning far away lights up the horizon, and its thunder takes up to nine seconds to reach you. The shorter the wait, the closer the storm.
+- **Hilltops and open water are dangerous** in a thunderstorm. When your hair stands on end you have three and a half seconds: crouch, or get under a roof.
+
+### Puddles and mud
+
+Heavy rain leaves puddles in the hollows and turns dirt paths and bare dirt to mud, which slows you down. The sun dries both and leaves everything as it was. A path under a roof stays dry.
+
+### Icicles
+
+They grow on the edges of roofs, rocks and branches in winter, up to three sizes. On mild days they drip and shrink. A long one can fall when somebody walks under it, and hurts the more the longer it is.
+Knock them down from the side first.
+
+### Signs in the sky
+
+- **A ring around the sun** on a cold day means snow is on its way.
+- **Shooting stars** cross a clear night now and then, and by the dozen in the middle of August and of December.
+- **The air shimmers** over hot sand in summer, and everywhere in a heat wave.
+
+### Weather instruments
+
+Use any of them to read it in words.
+
+| | Made of | What it does |
+|---|---|---|
+| **Weather vane** | A copper ingot over an iron ingot over a stick | Points to where the wind comes from |
+| **Windsock** | Stick, orange wool and white wool in a row, with two more sticks below the first | Hangs down when it is calm and stands straight out in a gale |
+| **Barometer** | Copper, redstone and copper in a row, a glass pane above and planks below | Hangs on a wall. The needle falls well before a storm, earlier than the first clouds |
+| **Storm siren** | Copper, note block, copper, then iron, redstone, iron, then an iron ingot in the middle | Howls when a tornado is within 300 blocks or a hurricane is at its worst. Use it for a drill |
+
+On Java they work with redstone too: a comparator reads the vane, the windsock and the barometer, and a siren gives a signal while it howls and howls when it gets one.
 
 ### Dust devils and tumbleweeds
 
@@ -616,6 +674,13 @@ Every world keeps its own settings, and a new one starts with everything on.
 | Dust devils | On | [Little whirlwinds](#dust-devils-and-tumbleweeds) over bare ground on hot days |
 | Tumbleweeds | On | [Dry bushes](#dust-devils-and-tumbleweeds) that roll with the wind |
 | Wind pushes | On | [Strong gusts](#wind-that-changes) push you, arrows, boats and dropped items |
+| Ice storms | On | [Freezing rain](#ice-storms) around the first and the last frost |
+| Icicles | On | [They](#icicles) grow on roof edges, and can fall |
+| Puddles and mud | On | What [heavy rain](#puddles-and-mud) leaves behind |
+| Far thunder | On | [Distant lightning](#far-thunder), and danger on hilltops and open water |
+| Rainy season | On | [Jungles and savannas](#rainy-season) have their own weather |
+| Hurricanes | On | [One](#hurricanes) about every second year |
+| Signs in the sky | On | [Sun rings, shooting stars and shimmering air](#signs-in-the-sky) |
 
 **How far the seasons reach (Java):** as far as you can see. Land in the distance gets its snow, ice and bare trees a piece at
 a time, starting with what is ahead of you, so give it a moment in a new place. The slider goes from 4 to 32 chunks. To see that far, set
@@ -655,7 +720,7 @@ Everything except `/seasons` needs cheats or operator rights. The percent is how
 | `/seasons skip <days>` | Move ahead this many Minecraft days |
 | `/seasons yearlength <days>` | Minecraft days in a year |
 | `/seasons speed <number>` | Speed everything up, weather included. 0 pauses the seasons |
-| `/seasons weather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow\|hail\|heatwave\|sandstorm\|dustdevil\|tumbleweeds>` | Change the weather. Snow falls in winter, March and November, and heat waves come in July and August |
+| `/seasons weather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow\|hail\|heatwave\|sandstorm\|dustdevil\|tumbleweeds\|icestorm\|hurricane\|downpour>` | Change the weather. Snow falls in winter, March and November, and heat waves come in July and August |
 | `/seasons weather tornado <1 to 5>` | A tornado of that category |
 | `/seasons winter <off\|easy\|normal\|hard>` | How harsh winter is |
 | `/seasons wind <east\|south\|west\|north\|free>` | Where the wind blows. `free` lets it choose again. A number of degrees works too |
@@ -681,7 +746,7 @@ weather. The rest are shortcuts for operators.
 | `/harshwinter <off\|easy\|normal\|hard>` | How harsh winter is |
 | `/seasonview <chunks>` | How far away the land looks like the season, up to 64 |
 | `/seasondistance <chunks>` | How far snowfall, wind and melting reach around each player, up to 12 |
-| `/seasonweather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow\|hail\|heatwave\|sandstorm\|dustdevil\|tumbleweeds>` | Change the weather. Snow falls in winter, March and November, and heat waves come in July and August |
+| `/seasonweather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow\|hail\|heatwave\|sandstorm\|dustdevil\|tumbleweeds\|icestorm\|hurricane\|downpour>` | Change the weather. Snow falls in winter, March and November, and heat waves come in July and August |
 | `/seasonweather tornado <1 to 5>` | A tornado of that category |
 | `/seasonwind <east\|south\|west\|north\|free>` | Where the wind blows. `free` lets it choose again |
 | `/avalanche` | Set off the slope you stand on |

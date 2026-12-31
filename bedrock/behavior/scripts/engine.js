@@ -15,6 +15,8 @@ import * as Fire from "./fire.js";
 import * as Avalanche from "./avalanche.js";
 import * as Gusts from "./gusts.js";
 import * as Weather from "./weather.js";
+import * as Tempest from "./tempest.js";
+import * as Damp from "./damp.js";
 import * as Far from "./far.js";
 import * as Tornado from "./tornado.js";
 import { daylight } from "./ambience.js";
@@ -33,7 +35,7 @@ const AWAY_MS = 60000;
 /** The category somebody asked for. Nothing leaves it to chance. */
 let category;
 /** fog: ticks left of a fog somebody asked for. quiet: a morning that stays clear, because somebody chose other weather. asked: somebody chose this weather, so the drought does not cut it short. tornado: ticks until this storm brings one, or -1. hail, sand: ticks until the hail or the sandstorm is over. More than Weather.HAIL or Weather.SAND: it is still to come. span: how long this spell of weather is in all, or 0: somebody chose it, so it is the same all through. peak: how hard it rains at its worst. */
-const state = { year: START_YEAR, speed: 1, wind: 0, storm: 0, asked: false, wet: false, thunder: false, blizzard: false, severe: false, tornado: -1, total: 0, wall: 0, food: 0, fog: 0, quiet: -1, seed: 0, look: 0, since: 0, flurry: false, heatWave: false, hail: 0, sand: 0, span: 0, peak: 1 };
+const state = { year: START_YEAR, speed: 1, wind: 0, storm: 0, asked: false, wet: false, thunder: false, blizzard: false, severe: false, tornado: -1, total: 0, wall: 0, food: 0, fog: 0, quiet: -1, seed: 0, look: 0, since: 0, flurry: false, heatWave: false, hail: 0, sand: 0, span: 0, peak: 1, hurricane: 0, ice: false, downpour: 0, dryDay: -1 };
 /** Raised when an update changes how the land looks. Land painted by an older version is painted again once, and not hours later when it next falls behind. */
 const LOOK = 2;
 let windTarget = 0, windLocked = false, expected = "Clear", tick = 0, carry = 0, snowCarry = 0;
@@ -90,13 +92,17 @@ const budget = () => config.msPerTick * clamp(config.radius / 6, 1, 2) * clamp(p
 const perTick = () => (state.speed / (config.daysPerYear * 24000)) * 4;
 
 /** Where it blows right now. On the whole it goes with the weather, and swings about that by itself, unless somebody chose it. */
-const heading = () => (windLocked ? state.wind : state.wind + Weather.swing(system.currentTick));
+const heading = () => (windLocked ? state.wind : state.wind + Weather.swing(system.currentTick)) + Tempest.turn(state.hurricane);
+/** Ticks until the hurricane is over. More than Tempest.HURRICANE: it is still to come. */
+export const hurricaneLeft = () => state.hurricane;
 
 function publish() {
   const a = (heading() * Math.PI) / 180;
-  const hail = state.hail > 0 && state.hail <= Weather.HAIL && state.wet, rain = state.wet ? Math.max(strength(), hail ? 0.85 : 0) : 0, time = world.getAbsoluteTime(), alive = world.gameRules.doWeatherCycle;
-  now.clock = new Clock(state.year, Math.cos(a), Math.sin(a), state.blizzard && raging(), state.severe, state.wet && state.flurry, 0, { hail, heatWave: state.heatWave, sandstorm: state.sand > 0 && state.sand <= Weather.SAND, dust: Weather.dust(state.sand, time), rain });
-  now.clock.cover = state.wet ? 1 : state.asked || !alive ? 0 : Math.max(state.heatWave ? 0 : Weather.cloudy(now.clock, time, state.seed), Weather.gathering(state.span, state.storm, stormComing()));
+  const hail = state.hail > 0 && state.hail <= Weather.HAIL && state.wet, rain = !state.wet ? 0 : state.hurricane > 0 ? Tempest.rain(state.hurricane) : Math.max(strength(), hail ? 0.85 : 0), time = world.getAbsoluteTime(), alive = world.gameRules.doWeatherCycle;
+  now.clock = new Clock(state.year, Math.cos(a), Math.sin(a), state.blizzard && raging(), state.severe, state.wet && state.flurry, 0, { hail, heatWave: state.heatWave, sandstorm: state.sand > 0 && state.sand <= Weather.SAND, dust: Weather.dust(state.sand, time), rain, ice: state.ice && state.wet, hurricane: Tempest.force(state.hurricane) });
+  now.clock.downpour = downpourNow(rain, time, alive);
+  now.clock.flashes = !config.thunder || !state.wet || !state.thunder ? 0 : raging() ? 1 : 0.15 + 0.6 * strength();
+  now.clock.cover = state.wet ? 1 : state.hurricane > 0 ? (state.hurricane > Tempest.HURRICANE ? Tempest.brewing(state.hurricane) : 0.12) : state.asked || !alive ? 0 : Math.max(state.heatWave ? 0 : Weather.cloudy(now.clock, time, state.seed), Weather.gathering(state.span, state.storm, stormComing()));
   // No cold snap in the middle of a heat wave.
   now.clock.chill = alive ? Math.max(state.heatWave ? 0 : -99, Weather.chill(now.clock, mood(), time, state.seed)) : 0;
   now.storm = state.wet;
@@ -107,10 +113,21 @@ function publish() {
   now.fast = perTick() > 4 / (24000 * 8);
 }
 
+/** How long a downpour somebody asked for lasts. */
+const DOWNPOUR = 5000;
+/** The rain of jungles and savannas, or -1 if they have none of their own. */
+function downpourNow(rain, time, alive) {
+  if (!config.rainySeason) return -1;
+  // A hurricane asks nobody.
+  if (state.hurricane > 0 && state.hurricane <= Tempest.HURRICANE) return rain;
+  if (state.downpour > 0) return Tempest.shower(1 - state.downpour / DOWNPOUR, 1);
+  return !alive || Math.floor(time / 24000) === state.dryDay ? 0 : Tempest.downpour(now.clock, time, state.seed);
+}
+
 /** How hard this storm rains by now, and whether it is at its worst. */
 const strength = () => Weather.strength(state.span, state.storm, state.peak), raging = () => Weather.raging(state.span, strength(), state.peak);
 /** Will it rain when this dry spell is over? */
-const stormComing = () => state.coming || !state.asked && !state.wet && state.storm > 0 && !Weather.parched(now.clock);
+const stormComing = () => state.coming || !(state.hurricane > 0) && !state.asked && !state.wet && state.storm > 0 && !Weather.parched(now.clock);
 /** Counts up on the first day of spring. */
 const yearNumber = () => Math.round((state.total - state.year) / 4 + 0.05);
 /** What this winter or summer is like. */
@@ -135,7 +152,7 @@ function rimeNow() {
 }
 
 /** Whatever falls now falls as snow. */
-const snowy = () => state.flurry || now.clock.freezing(66);
+const snowy = () => !state.ice && (state.flurry || now.clock.freezing(66));
 
 function save() {
   world.setDynamicProperty("clock", JSON.stringify(state));
@@ -164,7 +181,7 @@ export function skip(days) {
 }
 
 /** No heat wave, no hail and no sandstorm, until the weather brings another. */
-const SETTLED = { heatWave: false, hail: 0, sand: 0, span: 0, peak: 1, coming: false };
+const SETTLED = { heatWave: false, hail: 0, sand: 0, span: 0, peak: 1, coming: false, hurricane: 0, ice: false };
 
 function jumped() {
   state.storm = 0;
@@ -209,7 +226,7 @@ export function setWind(degrees) {
 }
 
 export function setStorm(wet, blizzard, thunder = false) {
-  Object.assign(state, { wet, blizzard: wet && blizzard && config.blizzards, thunder, severe: false, flurry: false, tornado: -1, ...SETTLED, storm: 12000, asked: true, fog: 0, quiet: Weather.morning(world.getAbsoluteTime()) });
+  Object.assign(state, { wet, blizzard: wet && blizzard && config.blizzards, thunder, severe: false, flurry: false, tornado: -1, ...SETTLED, storm: 12000, asked: true, fog: 0, quiet: Weather.morning(world.getAbsoluteTime()), downpour: 0, dryDay: Math.floor(world.getAbsoluteTime() / 24000) });
   sky();
   publish();
 }
@@ -253,6 +270,76 @@ export function setHeatWave() {
   state.heatWave = true;
   publish();
   return true;
+}
+
+/** Only the jungles and savannas get it. False while they have no weather of their own. */
+export function setDownpour() {
+  if (!config.rainySeason) return false;
+  state.downpour = DOWNPOUR;
+  publish();
+  return true;
+}
+
+/** Freezing rain. False when the ground is too warm for it. */
+export function setIceStorm() {
+  if (!Tempest.icy(now.clock) && !now.clock.freezing(66)) return false;
+  setStorm(true, false);
+  state.ice = true;
+  publish();
+  sky();
+  return true;
+}
+
+/** A hurricane that is about to begin. False when it freezes: they come from warm seas. */
+export function setHurricane() {
+  if (now.clock.freezing(66) || !config.hurricanes) return false;
+  setStorm(false, false);
+  brewHurricane(1200);
+  return true;
+}
+
+function brewHurricane(ahead) {
+  Object.assign(state, { ...SETTLED, asked: false, blizzard: false, severe: false, flurry: false, wet: false, thunder: false, tornado: -1, hurricane: Tempest.HURRICANE + ahead });
+  state.storm = state.hurricane;
+  publish();
+  sky();
+}
+
+/** One tick of a hurricane. */
+function rages() {
+  if (!config.hurricanes || now.clock.freezing(66)) state.hurricane = 1;
+  state.storm = --state.hurricane;
+  const force = Tempest.force(state.hurricane), wet = Tempest.rain(state.hurricane) > 0, thunder = wet && force > 0.75;
+  if (wet !== state.wet || thunder !== state.thunder) {
+    Object.assign(state, { wet, thunder });
+    publish();
+    sky();
+  }
+  // After it a dry spell comes.
+  if (state.hurricane <= 0) Object.assign(state, { ...SETTLED, wet: true, storm: 1 });
+}
+
+/** Has the day of this year's hurricane come? */
+function hurricaneSeason() {
+  if (state.hurricane > 0 || !config.hurricanes || state.speed <= 0 || !world.gameRules.doWeatherCycle) return;
+  const at = Tempest.hurricaneAt(yearNumber(), state.seed);
+  if (at >= 0 && state.year >= at && state.year - perTick() < at) brewHurricane(Tempest.BREWS);
+}
+
+/** Ticks before a storm at which the air pressure begins to fall. The clouds only come Weather.BUILD before it. */
+const FORESEES = 12000;
+/** Millibars here, this many ticks from now if nothing unforeseen happens. */
+export function pressure({ x, y, z }, ahead) {
+  const time = world.getAbsoluteTime() + ahead;
+  if (state.hurricane > 0) return Tempest.pressure(time, Tempest.hollow(Math.max(0, state.hurricane - ahead)));
+  if (now.clock.downpour >= 0 && W.climate(Math.floor(x), Math.floor(y), Math.floor(z)) & W.TROPIC) {
+    let most = now.clock.downpour;
+    // What the afternoon will bring.
+    for (let after = 0; after <= 6000 && !(state.downpour > 0); after += 500) most = Math.max(most, Tempest.downpour(now.clock, time + after, state.seed) * (1 - after / 7000));
+    return Tempest.pressure(time, 13 * most);
+  }
+  const worst = state.blizzard ? 26 : state.severe ? 25 : state.thunder ? 18 : state.ice ? 16 : 13, left = state.storm - ahead;
+  return Tempest.pressure(time, state.wet ? (left > 0 ? Math.max(9, worst * (state.span > 0 ? Weather.strength(state.span, left, state.peak) : 0.9)) : 6) : stormComing() ? 12 * clamp(1 - left / FORESEES, 0, 1) : 0);
 }
 
 /** The deserts have their own weather, so the rest of the sky stays as it is. */
@@ -346,6 +433,8 @@ function weather() {
   if (state.blizzard && !freezing) state.blizzard = false;
   // It gets going or lets up, or the storm outlasted its season.
   if (state.wet && tick % 20 === 0 && expected !== wanted()) sky();
+  // One that somebody asked for runs its course even where the weather stands still.
+  if (state.hurricane > 0) return rages();
   if (!world.gameRules.doWeatherCycle) return;
   const fresh = state.storm <= 0;
   if (state.wet && !state.asked && state.storm > 200 && Weather.parched(clock)) state.storm = 200;
@@ -369,6 +458,8 @@ function weather() {
   const real = { ...spell, length: state.storm };
   state.hail = config.hail ? Weather.hail(clock, real) : 0;
   if (state.sand <= 0 && config.sandstorms) state.sand = Weather.sandstorm(real);
+  state.ice = config.iceStorms && Tempest.iceStorm(clock, spell);
+  if (state.ice) state.flurry = false;
   category = undefined;
   // The wind comes round with the weather. Before a storm it has done so already.
   if (!windLocked && (fresh || !spell.wet)) windTarget = state.wind + (Math.random() - 0.5) * 120;
@@ -525,6 +616,8 @@ function advance() {
   state.year = wrap(state.year + perTick());
   state.total += perTick();
   state.food += state.speed;
+  hurricaneSeason();
+  if (state.downpour > 0) state.downpour--;
   if (!windLocked) {
     state.wind += clamp(windTarget - state.wind, -0.02, 0.02);
     if (state.wind < 0 || state.wind >= 360) {
@@ -636,13 +729,17 @@ export function visit(clock, x, z, boost, weather, storm) {
   const c = col(x, z), g = c.g;
   if (g === NONE || g <= -64) return;
   const climate = W.climate(x, g, z);
+  if (climate & 32) savanna(clock, x, c, z, boost);
   if (!(climate & 3)) return stray(x, c, boost, z);
+  // Freezing rain leaves no snow.
+  if (clock.ice) storm = false;
   const d = Snow.depth(x, g, z), freezing = clock.freezing(g);
   // No grass goes green under the snow: what melts out of it in spring is bare earth, which greens up from there.
   if (freezing) bury(clock, x, z, c);
   // Neither does frozen ground: what melts off it is what was there before.
   if (d > 0) Frost.unfreeze(x, c.bare - 1, z);
   if (freezing || climate & 2) {
+    if (boost > 0 && config.icicles && !now.replay) Damp.hang(x, g, z, 0.03 * boost);
     if (storm && weather > 0) {
       // Higher ground catches more. Blizzards dump twice as much.
       const layers = some(0.055 * clock.snows() * (1 + clamp((g - 66) / 50, 0, 1.2)) * (clock.blizzard ? 2 : 1) * weather);
@@ -690,6 +787,15 @@ export function visit(clock, x, z, boost, weather, storm) {
   } else if (!Frost.freeze(clock, x, bare, z, c.low, on) && on === AIR) yellow(clock, x, bare, z, col(x, z).low);
   Regrow.grow(clock, x, z, boost);
   Gifts.grow(clock, x, z, boost);
+}
+
+/** The grass of a savanna turns to straw in the dry season. */
+export function savanna(clock, x, c, z, boost) {
+  if (boost <= 0 || (c.low !== GRASS && c.low !== DRY) || typeAt(x, c.bare, z) === FLOOD) return;
+  const dry = clock.downpour >= 0 && Tempest.parch(clock) * 0.8 > noise(x >> 3, 1, z >> 3) * 0.4 + noise(x >> 1, 9, z >> 1) * 0.35 + 0.05;
+  if (dry === (c.low === DRY)) return;
+  W.put(x, c.bare - 1, z, dry ? perm(DRY, { "ls:faded": 0 }) : perm(GRASS));
+  W.forget(x, z);
 }
 
 /** Snow that slid or blew into land without seasons lies on warm ground, and melts there whatever the time of year. */
@@ -740,17 +846,28 @@ export function yellow(clock, x, bare, z, low) {
 export function forecast(player) {
   const c = now.clock, { x, y, z } = player.location, climate = W.climate(Math.floor(x), Math.floor(y), Math.floor(z)), snow = c.freezing(y) || (climate & 2) > 0;
   if (Tornado.current()) return `A tornado! ${Tornado.name()} ${Tornado.where(player.location, COMPASS)}.`;
+  if (state.hurricane > 0 && !c.freezing(66)) return state.hurricane > Tempest.HURRICANE ? "A hurricane is coming! Get away from the shore and stay inside." : c.eye() ? "The eye of the hurricane. The worst is still to come!" : state.hurricane < Tempest.HURRICANE / 4 ? "The hurricane is moving off." : "A hurricane! Stay inside.";
+  if (climate & W.TROPIC && c.downpour >= 0) return tropics(c);
   if (climate & W.SANDY) {
     if (state.sand > 0 && state.sand < Weather.SAND + 6000) return c.sandstorm ? "A sandstorm is blowing." : "The air is still. A sandstorm is coming.";
     return c.heatWave ? "A heat wave. Stay out of the sun." : "Dry, as always.";
   }
   // Minutes of play, to the nearest five.
   const soon = Math.max(5, Math.round(state.storm / 6000) * 5), next = soon >= 60 ? "for the next hour or more" : `for about ${soon} more minutes`;
-  const what = c.blizzard ? "A blizzard" : !state.wet ? (c.heatWave ? "A heat wave, dry" : c.cover > 0.35 ? "Cloudy, but dry" : "Dry") : snow || c.flurry ? "Snow" : c.hail ? "Hail! Storm" : state.thunder ? "Thunder and rain" : c.rain < 0.4 ? "Light rain" : c.rain > 0.85 && state.span > 0 ? "Pouring rain" : "Rain";
+  const what = c.blizzard ? "A blizzard" : !state.wet ? (c.heatWave ? "A heat wave, dry" : c.cover > 0.35 ? "Cloudy, but dry" : "Dry") : c.ice ? "Freezing rain. Mind your step! Ice storm" : snow || c.flurry ? "Snow" : c.hail ? "Hail! Storm" : state.thunder ? "Thunder and rain" : c.rain < 0.4 ? "Light rain" : c.rain > 0.85 && state.span > 0 ? "Pouring rain" : "Rain";
   const more = c.blizzard ? " Stay inside." : state.wet && state.hail > Weather.HAIL ? " It smells of hail." : state.severe && state.tornado >= 0 ? " Watch the horizon." : "";
   const coming = state.blizzard && !c.blizzard && state.storm > state.span / 2 ? " A blizzard is coming." : stormComing() && state.storm < Weather.build(state.span) ? ` Clouds gather and the wind picks up: ${snow ? "snow" : "a storm"} is coming.` : "";
   const turn = c.chill <= -Weather.SNAP ? " A cold snap." : c.chill >= Weather.SNAP && !c.heatWave ? " A warm spell." : "";
   return `${what} ${next}.${more}${coming}${turn}\n\nAbout ${Weather.wetShare(c, mood())}% of this month is ${snow ? "snow" : "rain"}.${years(c)}`;
+}
+
+/** The same for jungles and savannas. */
+function tropics(c) {
+  if (c.downpour > 0) return "It is pouring. It will be over before the evening.";
+  if (!Tempest.rainySeason(c)) return "Dry. The rain comes back in May.";
+  const time = world.getAbsoluteTime(), day = Math.floor(time / 24000) * 24000;
+  for (let t = time - day; t < 15000; t += 250) if (day / 24000 !== state.dryDay && Tempest.downpour(c, day + t, state.seed) > 0) return "Dry until a downpour this afternoon.";
+  return "Dry for the rest of the day.";
 }
 
 /** What this year has in store, for summer from spring on and for winter from fall on. */
@@ -764,6 +881,6 @@ function years(c) {
 const COMPASS = ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"];
 export function status(player) {
   const c = now.clock, { x, y, z } = player.location, bx = Math.floor(x), bz = Math.floor(z);
-  const sky = c.blizzard ? "blizzard" : !now.storm ? (now.fog > 0.3 ? "foggy" : "clear") : c.flurry || c.freezing(66) ? "snowing" : state.severe ? "severe thunderstorm" : state.thunder ? "thunderstorm" : "raining";
-  return `${today()}. Weather: ${sky}. Wind blowing ${COMPASS[((Math.round(heading() / 45) % 8) + 8) % 8]} at ${Weather.mph(Gusts.at(player.getHeadLocation()))} mph. Snow here: ${Snow.depthAt(bx, bz)} layers.` + (Tornado.current() ? ` ${Tornado.name()} ${Tornado.where(player.location, COMPASS)}.` : "") + (c.hail ? " Hail is falling." : "") + (c.heatWave ? " Heat wave." : "") + ` Rain ${Math.round(c.rain * 100)}%, clouds ${Math.round(c.cover * 100)}%, ${c.chill < 0 ? "" : "+"}${Math.round(c.chill)} degrees C against the usual.` + (c.sandstorm ? " A sandstorm blows in the deserts." : "") + (behind.length ? ` ${behind.length} chunks are still catching up.` : "") + (Far.waiting() ? " The land in the distance is still changing." : "");
+  const sky = c.blizzard ? "blizzard" : !now.storm ? (now.fog > 0.3 ? "foggy" : "clear") : c.ice ? "ice storm" : c.hurricane > 0 ? "hurricane" : c.flurry || c.freezing(66) ? "snowing" : state.severe ? "severe thunderstorm" : state.thunder ? "thunderstorm" : "raining";
+  return `${today()}. Weather: ${sky}. Wind blowing ${COMPASS[((Math.round(heading() / 45) % 8) + 8) % 8]} at ${Tempest.mph(c, Gusts.at(player.getHeadLocation()))} mph. Snow here: ${Snow.depthAt(bx, bz)} layers.` + (Tornado.current() ? ` ${Tornado.name()} ${Tornado.where(player.location, COMPASS)}.` : "") + (state.hurricane > Tempest.HURRICANE ? " A HURRICANE is coming." : c.eye() ? " The eye of a HURRICANE." : state.hurricane > 0 ? ` HURRICANE, ${Math.round(c.hurricane * 100)}% of its force.` : "") + (c.ice ? " The rain freezes." : "") + (c.downpour > 0 ? " A downpour in the jungles and savannas." : "") + (c.hail ? " Hail is falling." : "") + (c.heatWave ? " Heat wave." : "") + ` Rain ${Math.round(c.rain * 100)}%, clouds ${Math.round(c.cover * 100)}%, ${c.chill < 0 ? "" : "+"}${Math.round(c.chill)} degrees C against the usual.` + (c.sandstorm ? " A sandstorm blows in the deserts." : "") + (behind.length ? ` ${behind.length} chunks are still catching up.` : "") + (Far.waiting() ? " The land in the distance is still changing." : "");
 }

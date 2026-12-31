@@ -40,6 +40,13 @@ const SWITCHES = [
   ["dustDevils", "Dust devils: little whirlwinds over bare ground on clear, hot days (they harm nothing)"],
   ["tumbleweeds", "Tumbleweeds in deserts, badlands, savannas and fall plains"],
   ["windPushes", "Strong gusts push you, arrows and dropped items (sneak to stand firm)"],
+  ["iceStorms", "Ice storms: around the first and the last frost some rain freezes where it lands"],
+  ["icicles", "Icicles on roof edges (they can fall on you)"],
+  ["mud", "Puddles and mud after heavy rain"],
+  ["thunder", "Far thunder, and danger on hilltops and open water in a thunderstorm"],
+  ["rainySeason", "Rainy season in jungles and savannas, from May to October"],
+  ["hurricanes", "Hurricanes, about every second year in late summer (low coasts flood)"],
+  ["skySigns", "Heat shimmer, a ring around the sun before snow, shooting stars"],
 ];
 
 function real(minutes) {
@@ -96,7 +103,7 @@ async function season(player) {
   Engine.setYear(stageStart(formValues[0], formValues[1] / 100));
 }
 
-const SKIES = [["Clear", false, false], ["Rain, or snow in winter", true, false], ["Snow shower (March and November)", "snow"], ["Blizzard (only in winter)", true, true], ["Fog", "fog"], ["Severe thunderstorm (4 in 10 bring a tornado)", "severe"], ["Severe thunderstorm with a tornado", "tornado"], ["Hail (not in winter)", "hail"], ["Heat wave (July and August)", "heatwave"], ["Sandstorm in the deserts", "sandstorm"], ["Dust devil ahead of you", "dustdevil"], ["Tumbleweeds near you", "tumbleweeds"]];
+const SKIES = [["Clear", false, false], ["Rain, or snow in winter", true, false], ["Snow shower (March and November)", "snow"], ["Blizzard (only in winter)", true, true], ["Fog", "fog"], ["Severe thunderstorm (4 in 10 bring a tornado)", "severe"], ["Severe thunderstorm with a tornado", "tornado"], ["Hail (not in winter)", "hail"], ["Heat wave (July and August)", "heatwave"], ["Sandstorm in the deserts", "sandstorm"], ["Dust devil ahead of you", "dustdevil"], ["Tumbleweeds near you", "tumbleweeds"], ["Ice storm (late fall and winter)", "icestorm"], ["Hurricane (not in winter)", "hurricane"], ["Downpour in the jungles and savannas", "downpour"]];
 function storm() {
   return Engine.callStorm() ? "Clouds gather: a storm is coming" : "A storm rolls in";
 }
@@ -123,8 +130,17 @@ function dustdevil(p) {
 function tumbleweeds(p) {
   return !p ? "Only for players" : DryWinds.weedsNear(p) ? "Tumbleweeds break loose upwind of you" : "They need open ground upwind of you";
 }
+function icestorm() {
+  return Engine.setIceStorm() ? "Freezing rain begins to fall" : "It is too warm for freezing rain";
+}
+function hurricane() {
+  return Engine.setHurricane() ? "A hurricane comes in from the sea. It will be here in a minute" : "It is too cold for a hurricane, or they are switched off";
+}
+function downpour() {
+  return Engine.setDownpour() ? "It pours in the jungles and savannas" : "The rainy season is switched off";
+}
 /** Those that have a word to say about it. */
-const TOLD = { storm, fog, snow, hail, heatwave, sandstorm, dustdevil, tumbleweeds };
+const TOLD = { storm, fog, snow, hail, heatwave, sandstorm, dustdevil, tumbleweeds, icestorm, hurricane, downpour };
 function severe(sky, category) {
   if (!Engine.setSevere(sky === "tornado", category >= 1 ? Math.min(5, Math.floor(category)) : undefined)) return "It is too cold for a thunderstorm in winter";
   return sky === "tornado" ? "A severe thunderstorm rolls in, and a tornado will form far away in a few seconds" : "A severe thunderstorm rolls in. Four in ten bring a tornado";
@@ -157,7 +173,7 @@ const word = (s) => s.toLowerCase().replace(/\W/g, "_");
 export function registerCommands(registry) {
   const { Any, GameDirectors } = CommandPermissionLevel, { Enum, Float } = CustomCommandParamType;
   registry.registerEnum("ls:season", [...SEASONS, ...STAGES].map(word));
-  registry.registerEnum("ls:sky", ["clear", "storm", "blizzard", "severe", "tornado", "fog", "snow", "hail", "heatwave", "sandstorm", "dustdevil", "tumbleweeds"]);
+  registry.registerEnum("ls:sky", ["clear", "storm", "blizzard", "severe", "tornado", "fog", "snow", "hail", "heatwave", "sandstorm", "dustdevil", "tumbleweeds", "icestorm", "hurricane", "downpour"]);
   registry.registerEnum("ls:direction", [...COMPASS, "free"]);
   registry.registerEnum("ls:toughness", LEVELS.map((l) => l.toLowerCase()));
   const add = (name, description, permissionLevel, mandatoryParameters, optionalParameters, run) =>

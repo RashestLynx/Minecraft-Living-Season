@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "living_seasons:block/muddy_ground",
+    "side": "living_seasons:block/muddy_ground_side",
+    "bottom": "minecraft:block/dirt"
+  }
+}

@@ -2,6 +2,7 @@ package dev.livingseasons.item;
 
 import dev.livingseasons.LivingSeasons;
 import dev.livingseasons.SeasonConfig;
+import dev.livingseasons.block.ModBlocks;
 import dev.livingseasons.core.SeasonClock;
 import dev.livingseasons.core.Thermometer;
 import dev.livingseasons.world.Breeding;
@@ -49,7 +50,7 @@ public class Almanac extends Item {
 	public static final AttachmentType<Integer> GAUGE = AttachmentRegistry.create(LivingSeasons.id("gauge"), b -> b.syncWith(ByteBufCodecs.VAR_INT, AttachmentSyncPredicate.targetOnly()));
 	public static final Item ALMANAC = Items.registerItem(ResourceKey.create(Registries.ITEM, LivingSeasons.id("almanac")), Almanac::new,
 		new Item.Properties().stacksTo(1).component(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT.withHidden(DataComponents.WRITTEN_BOOK_CONTENT, true)));
-	public static final Item THERMOMETER = dev.livingseasons.block.ModBlocks.THERMOMETER.asItem();
+	public static final Item THERMOMETER = ModBlocks.THERMOMETER.asItem();
 	private static final EntityType<?>[] ANIMALS = {EntityType.SHEEP, EntityType.COW, EntityType.PIG, EntityType.CHICKEN, EntityType.RABBIT};
 
 	public Almanac(Properties props) {
@@ -60,6 +61,10 @@ public class Almanac extends Item {
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {
 			e.accept(ALMANAC);
 			e.accept(THERMOMETER);
+			e.accept(ModBlocks.BAROMETER);
+			e.accept(ModBlocks.WEATHER_VANE);
+			e.accept(ModBlocks.WINDSOCK);
+			e.accept(ModBlocks.STORM_SIREN);
 		});
 	}
 
@@ -91,7 +96,7 @@ public class Almanac extends Item {
 		MutableComponent today = head(clock.date()).append(clock.stage() + "\n\n");
 		double t = temperature(level, p);
 		today.append("%d °C / %d °F\n\n".formatted(Math.round(t), Thermometer.fahrenheit(t)));
-		today.append(seasons ? coming(clock, p.getBlockY()) + "\n\n" : "This land has no winter.\n\n");
+		today.append(seasons ? coming(clock, p.getBlockY()) + "\n\n" : (Seasonal.tropic(level.getBiome(p.blockPosition()).value()) ? dev.livingseasons.core.Tempest.rainySeason(clock) ? "It is the rainy season, until November." : "It is the dry season, until May." : "This land has no winter.") + "\n\n");
 		pages.add(today.append(SeasonEngine.forecast(level, p.blockPosition())));
 		// On a page of its own: a page shows 14 lines, and the rest is cut off.
 		String outlook = SeasonEngine.outlook(level, p.blockPosition());

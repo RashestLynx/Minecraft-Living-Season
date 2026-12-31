@@ -2,6 +2,7 @@ package dev.livingseasons.client;
 
 import dev.livingseasons.block.ModBlocks;
 import dev.livingseasons.core.SeasonClock;
+import dev.livingseasons.core.Tempest;
 import dev.livingseasons.world.Seasonal;
 import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
@@ -25,7 +26,7 @@ import net.minecraft.world.level.chunk.LevelChunk;
 public class SeasonColors {
 	private static final int RUST = 0xA8381A, ORANGE = 0xC4661C, GOLD = 0xB98E22, OLIVE = 0x85802A;
 	private static final int RIME = 0xFFD9E6EA;
-	private static final int GRASS_FALL = 0x948A3C, GRASS_DRY = 0xBFA043, GRASS_WINTER = 0x848238, GRASS_DEAD = 0x8A6E48;
+	private static final int GRASS_FALL = 0x948A3C, GRASS_DRY = 0xBFA043, GRASS_WINTER = 0x848238, GRASS_DEAD = 0x8A6E48, GRASS_LUSH = 0x7DB038;
 
 	private static final Long2IntOpenHashMap SEEN = new Long2IntOpenHashMap();
 	private static ClientLevel seenLevel;
@@ -38,6 +39,7 @@ public class SeasonColors {
 		ColorProviderRegistry.BLOCK.register((s, view, pos, tint) -> pos == null ? ORANGE | 0xFF000000 : foliage(pos, false), ModBlocks.LEAF_PILE);
 		ColorProviderRegistry.BLOCK.register(SeasonColors::grass, Blocks.GRASS_BLOCK, Blocks.SHORT_GRASS, Blocks.FERN, Blocks.BUSH, Blocks.TALL_GRASS, Blocks.LARGE_FERN,
 			ModBlocks.SNOWY_GRASS, ModBlocks.FLOODWATER);
+		ColorProviderRegistry.BLOCK.register((s, view, pos, tint) -> view == null || pos == null ? 0xFF3F76E4 : ARGB.opaque(BiomeColors.getAverageWaterColor(view, pos)), ModBlocks.PUDDLE);
 	}
 
 	static boolean seasonal(BlockPos pos) {
@@ -68,6 +70,11 @@ public class SeasonColors {
 		if (s.hasProperty(DoublePlantBlock.HALF) && s.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER) pos = pos.below();
 		int green = ARGB.opaque(BiomeColors.getAverageGrassColor(view, pos));
 		SeasonClock clock = SeasonClock.current;
+		Level here = Minecraft.getInstance().level;
+		if (clock.downpour() >= 0 && here != null && here.dimension() == Level.OVERWORLD) {
+			var biome = here.getBiome(pos).value();
+			if (Seasonal.tropic(biome)) return tropical(clock, pos, green, !biome.hasPrecipitation());
+		}
 		double turn = clock.leafTurn(pos.getY()), dry = clock.drought();
 		float white = clock.rime() > 0 ? rime(clock, view, pos) : 0;
 		if (turn <= 0 && dry <= 0 && white <= 0 || !seasonal(pos)) return green;
@@ -88,6 +95,13 @@ public class SeasonColors {
 		if (!s.is(Blocks.GRASS_BLOCK) && !s.is(ModBlocks.FLOODWATER) && clock.frosty(pos.getY()) && FrostModel.frosted(view, pos.below())) c = ARGB.srgbLerp(0.6F, c, RIME);
 		else if (white > 0 && !s.is(ModBlocks.FLOODWATER)) c = ARGB.srgbLerp(white, c, RIME);
 		return c;
+	}
+
+	/** Savannas are yellow in the dry season and green in the rainy one. In a jungle the difference is small. */
+	private static int tropical(SeasonClock clock, BlockPos pos, int green, boolean savanna) {
+		double patch = SeasonClock.noise(pos.getX() >> 3, 1, pos.getZ() >> 3) * 0.35 + SeasonClock.noise(pos.getX(), 2, pos.getZ()) * 0.15;
+		float dry = (float) Math.clamp((Tempest.parch(clock) * 1.5 - patch) / 0.85, 0, 1);
+		return ARGB.srgbLerp(savanna ? 0.85F * dry : 0.35F * dry, savanna ? ARGB.srgbLerp(0.65F * (1 - dry), green, ARGB.opaque(GRASS_LUSH)) : green, ARGB.opaque(GRASS_DRY));
 	}
 
 	/** How far light frost comes. The grass is drawn anew for each step. */
@@ -112,7 +126,8 @@ public class SeasonColors {
 	/** A number that changes whenever the colours in the section starting at this height have visibly moved on. Its top turns well before its bottom. */
 	private static int phase(SeasonClock clock, int bottom) {
 		int y = bottom + 8;
-		return step(clock) + 3 * ((((int) (clock.leafTurn(bottom) * 14) * 15 + (int) (clock.leafTurn(bottom + 15) * 14)) * 100 + (int) (clock.drought() * 10) * 2 + (clock.localYear(y) > 2.8 || clock.localYear(y) < 1 ? 1 : 0)) * 17 + frost(clock, bottom) + 400_000 * ((int) (clock.wither(bottom) * 14) * 15 + (int) (clock.wither(bottom + 15) * 14)));
+		return step(clock) + 3 * ((((int) (clock.leafTurn(bottom) * 14) * 15 + (int) (clock.leafTurn(bottom + 15) * 14)) * 100 + (int) (clock.drought() * 10) * 2 + (clock.localYear(y) > 2.8 || clock.localYear(y) < 1 ? 1 : 0)) * 17 + frost(clock, bottom) + 400_000 * ((int) (clock.wither(bottom) * 14) * 15 + (int) (clock.wither(bottom + 15) * 14)))
+			+ 1_000_003 * (clock.downpour() < 0 ? 0 : 1 + (int) (Tempest.parch(clock) * 12));
 	}
 
 	public static void refresh(Minecraft mc, ClientLevel level) {
