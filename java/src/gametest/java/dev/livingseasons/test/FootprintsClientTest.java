@@ -63,6 +63,20 @@ public class FootprintsClientTest implements FabricClientGameTest {
 			}
 			if (!wrong.isEmpty()) throw new AssertionError(wrong);
 		}
+		try (TestSingleplayerContext w = context.worldBuilder().create()) {
+			context.waitTicks(20);
+			int old = context.computeOnClient(mc -> {
+				try {
+					var all = Footprints.class.getDeclaredField("PRINTS");
+					all.setAccessible(true);
+					return ((Collection<?>) all.get(null)).size();
+				} catch (ReflectiveOperationException e) {
+					throw new AssertionError(e);
+				}
+			});
+			System.out.println("[footprints] in the next world: " + old);
+			if (old > 0) throw new AssertionError(old + " prints came along into the next world");
+		}
 	}
 
 	private static int prints(int x) {

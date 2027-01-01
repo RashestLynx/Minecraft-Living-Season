@@ -42,6 +42,8 @@ public class Footprints {
 
 	private static final Map<Integer, Walker> WALKERS = new HashMap<>();
 	private static final ArrayDeque<Print> PRINTS = new ArrayDeque<>();
+	/** The world they are all in. */
+	private static ClientLevel where;
 
 	/** How high the snow at this spot reaches, or NaN without any. */
 	private static double top(ClientLevel level, double x, double y, double z) {
@@ -63,6 +65,12 @@ public class Footprints {
 	}
 
 	public static void tick(ClientLevel level, Vec3 eye) {
+		if (level != where) {
+			// The game has dropped the prints of the last world without telling them.
+			where = level;
+			WALKERS.clear();
+			PRINTS.clear();
+		}
 		if (!SeasonConfig.INSTANCE.footprints) return;
 		long now = level.getGameTime();
 		for (Entity e : level.entitiesForRendering()) {
