@@ -4,7 +4,7 @@ import { now, noise } from "./clock.js";
 import * as W from "./world.js";
 import { col, block, typeAt, perm, SIDES, NONE, AIR, FLOOD, LEAF, GLAZE, PUDDLE, MUD, ICICLE, rnd } from "./world.js";
 import * as Water from "./water.js";
-import { players, awake, hurricaneLeft } from "./engine.js";
+import { players, awake, hurricaneLeft, hurricaneMight } from "./engine.js";
 import * as Tempest from "./tempest.js";
 import { later } from "./later.js";
 
@@ -25,7 +25,7 @@ export function rainAt(x, y, z) {
 const snows = (x, y, z) => !now.clock.ice && ((W.climate(x, y, z) & 2) > 0 || now.clock.freezing(y) || now.clock.flurry);
 
 export function tick() {
-  const surge = Tempest.surge(hurricaneLeft()), force = now.clock.hurricane, wet = now.storm || now.clock.downpour > 0;
+  const surge = Tempest.surge(hurricaneLeft(), hurricaneMight()), force = now.clock.hurricane, wet = now.storm || now.clock.downpour > 0;
   if (surge || flooded.size) recede(surge);
   if (!wet && !surge) return;
   // One column of a chunk now and then: all of them have had their turn after a few minutes.

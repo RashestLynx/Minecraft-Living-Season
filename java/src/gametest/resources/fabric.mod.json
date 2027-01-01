@@ -36,7 +36,8 @@
       "dev.livingseasons.test.DesertClientTest",
       "dev.livingseasons.test.ThermometerClientTest",
       "dev.livingseasons.test.DeepWinterClientTest",
-      "dev.livingseasons.test.TempestClientTest"
+      "dev.livingseasons.test.TempestClientTest",
+      "dev.livingseasons.test.DynamicClientTest"
     ]
   },
   "depends": {

@@ -3,6 +3,8 @@ package dev.livingseasons.test;
 import dev.livingseasons.core.SeasonClock;
 import dev.livingseasons.core.Tornado;
 import dev.livingseasons.core.Weather;
+import dev.livingseasons.core.Tempest;
+import dev.livingseasons.core.Years;
 import dev.livingseasons.net.SeasonPayload;
 import dev.livingseasons.world.SeasonEngine;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -119,7 +121,7 @@ public class StormTest {
 				} else if (i >= 600) rain[i - 600] = level.getLevelData().isRaining() ? SeasonClock.current.rain() : 0;
 			}
 			check(called && dark > 0.95F, "before a storm somebody calls the clouds gather", dark);
-			check(rain[20] > 0 && rain[20] < 0.3F && rain[3000] > 0.95F && rain[5950] > 0 && rain[5950] < 0.35F, "then it drizzles, pours and lets up again", rain[20] + ", " + rain[3000] + ", " + rain[5950]);
+			check(rain[20] > 0 && rain[20] < 0.3F && rain[3000] > 0.65 && rain[5950] > 0 && rain[5950] < 0.35F, "then it drizzles, pours and lets up again", rain[20] + ", " + rain[3000] + ", " + rain[5950]);
 		} finally {
 			locked.setBoolean(null, fixed);
 			SeasonEngine.setYear(year);
@@ -167,11 +169,10 @@ public class StormTest {
 	public void yearsDiffer(GameTestHelper h) {
 		int[] winters = new int[3], summers = new int[3];
 		for (int y = 0; y < 4000; y++) {
-			winters[Weather.mood(true, y, 9) + 1]++;
-			summers[Weather.mood(false, y, 9) + 1]++;
+			winters[Weather.mood(3, y, 9) + 1]++;
+			summers[Weather.mood(1, y, 9) + 1]++;
 		}
 		check(Math.abs(winters[0] - 1000) < 120 && Math.abs(winters[2] - 1000) < 120 && Math.abs(summers[0] - 1000) < 120 && Math.abs(summers[2] - 1000) < 120, "one winter in four is harsh and one mild, one summer in four dry and one rainy", java.util.Arrays.toString(winters) + java.util.Arrays.toString(summers));
-		check(Weather.mood(in(1), 3, 9) == 0 && Weather.mood(in(7), 3, 9) == 0, "spring and fall are as always", "");
 		double[] wet = new double[6];
 		for (int i = 0; i < 6; i++) {
 			SeasonClock c = in(i < 3 ? 10 : 3);
@@ -189,10 +190,57 @@ public class StormTest {
 		check(wet[0] < wet[1] && wet[1] < wet[2] && wet[3] > wet[4] && wet[4] > wet[5], "harsh winters are snowier, dry summers drier", java.util.Arrays.toString(wet));
 		boolean august = true;
 		RandomSource random = RandomSource.create(4);
-		for (int n = 0; n < 1000; n++) august &= !Weather.next(in(5), false, false, true, -1, -1, random).wet();
-		check(august, "August stays dry in any year", august);
+		for (int n = 0; n < 1000; n++) august &= !Weather.next(in(5), false, false, true, -1, n % 2, random).wet();
+		check(august, "August stays dry, but for a rainy summer", august);
 		float harsh = Weather.chill(in(10), 1, 0, 1) - Weather.chill(in(10), 0, 0, 1), dry = Weather.chill(in(4), 1, 0, 1) - Weather.chill(in(4), 0, 0, 1);
 		check(harsh < -5 && dry > 2, "colder and hotter", harsh + " " + dry);
+		done(h);
+	}
+
+	/** Seasons come early or late, and springs, falls, storms and hurricanes all differ. */
+	@GameTest
+	public void nothingIsFixed(GameTestHelper h) {
+		double least = 9, most = -9, off = 0, before = -9;
+		boolean forward = true;
+		for (int i = 0; i < 40000; i++) {
+			double n = i / 100.0, c = Years.toCalendar(n, 77), late = Years.late((long) Math.floor(n), 77);
+			forward &= c > before;
+			before = c;
+			off = Math.max(off, Math.abs(Years.toNature(c, 77) - n));
+			least = Math.min(least, late);
+			most = Math.max(most, late);
+		}
+		check(forward && off < 1e-6 && least < -0.12 && most > 0.12 && least >= -0.2 && most <= 0.2, "seasons come early and late, and the calendar never runs backwards", least + " " + most + " " + off);
+		for (int s = 0; s < 4; s++) {
+			int[] n = new int[3];
+			for (int y = 0; y < 4000; y++) n[Weather.mood(s, y, 77) + 1]++;
+			check(Math.abs(n[0] - 1000) < 150 && Math.abs(n[2] - 1000) < 150, "every season has its own good and bad years", s + java.util.Arrays.toString(n));
+		}
+		RandomSource random = RandomSource.create(5);
+		double wet = 0, all = 0;
+		boolean was = false;
+		for (int i = 0; i < 4000; i++) {
+			var spell = Weather.next(in(5), was, false, true, -1, -1, random);
+			was = spell.wet();
+			all += spell.length();
+			if (was) wet += spell.length();
+		}
+		check(wet / all > 0.01 && wet / all < 0.12, "a rainy summer has a few showers in August", wet / all);
+		SeasonClock dry = new SeasonClock(1.8, 0, 1, 0, false), damp = new SeasonClock(1.8, 0, 1, 0, false, false, 0, false, 0, false, false, false, 0, 0, 0, 0, false, 0, -1, 0, 0.1F, 1);
+		check(dry.drought() > 0.95 && damp.drought() < 0.25, "rain ends the drought for a while", dry.drought() + " " + damp.drought());
+		check(!damp.date().equals(dry.date()) && SeasonPayload.of(damp).clock().equals(damp) && damp.advance(5).soak() == 1, "the early and the wet reach the players", damp.date());
+		float apart = 0;
+		for (int i = 1; i < 10; i++) apart = Math.max(apart, Math.abs(Weather.strength(9000, 900 * i, 1) - Weather.strength(9700, 970 * i, 1)));
+		check(apart > 0.1, "no two storms rise and fall alike", apart);
+		int left = 5000, t = 0;
+		while (left > 0) left = Weather.less(left, 1.6, t++);
+		check(Math.abs(t - 3125) < 3, "a fast one is over sooner", t);
+		float weak = 1, strong = 0;
+		for (int y = 0; y < 300; y++) {
+			weak = Math.min(weak, Tempest.mightAt(y, 77));
+			strong = Math.max(strong, Tempest.mightAt(y, 77));
+		}
+		check(weak < 0.55 && strong > 0.95 && Tempest.surge(Tempest.HURRICANE / 2, 0.5F) == 7, "hurricanes are weak and strong", weak + " " + strong);
 		done(h);
 	}
 

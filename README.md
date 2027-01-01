@@ -26,9 +26,9 @@ These links always give you the newest version.
 
 | | For | Direct download |
 |---|---|---|
-| **Living Seasons, Java** (3.8.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
+| **Living Seasons, Java** (3.9.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](../../raw/main/download/living-seasons-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Living Seasons, Bedrock** (3.8.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
+| **Living Seasons, Bedrock** (3.9.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](../../raw/main/download/living-seasons-bedrock.mcaddon)** |
 
 Living Seasons Tornado is now part of Living Seasons. If you had it, or an older Living Seasons, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -63,7 +63,8 @@ These are looked after:
 
 | Java | Bedrock | |
 |---|---|---|
-| **3.8.0** | **3.8.0** | Ten new kinds of weather: [ice storms](#ice-storms), [hurricanes](#hurricanes), a [rainy season](#rainy-season) for jungles and savannas, [icicles](#icicles), [far thunder and lightning that looks for the highest spot](#far-thunder), [puddles and mud](#puddles-and-mud), [signs in the sky](#signs-in-the-sky), and four [weather instruments](#weather-instruments): weather vane, windsock, barometer and storm siren |
+| **3.9.0** | **3.9.0** | [No two years alike](#storms-that-build-up): seasons come early or late and differ in length, springs and falls can be rainy or dry, and August gets a few showers in a rainy summer. Rain ends the [drought](#wildfires) for a while. Storms, [hail, sandstorms](#hail-heat-waves-and-sandstorms) and [hurricanes](#hurricanes) all differ in length, shape and strength. [Rainbows](#something-good-in-every-season) are bigger and stay in one place |
+| 3.8.0 | 3.8.0 | Ten new kinds of weather: [ice storms](#ice-storms), [hurricanes](#hurricanes), a [rainy season](#rainy-season) for jungles and savannas, [icicles](#icicles), [far thunder and lightning that looks for the highest spot](#far-thunder), [puddles and mud](#puddles-and-mud), [signs in the sky](#signs-in-the-sky), and four [weather instruments](#weather-instruments): weather vane, windsock, barometer and storm siren |
 | 3.7.0 | 3.7.0 | [Wind that changes](#wind-that-changes): gusts, lulls, calm and windy days, shelter behind walls, and gusts that push you, your arrows and your boat |
 | 3.6.0 | 3.6.0 | [Houses of snow](#harsh-winter) that keep you warm, and [holes in the ice](#harsh-winter) you cut with an axe. [Dust devils](#dust-devils-and-tumbleweeds) like the real ones: most are small and mild, and a rare big one tugs at you and at animals. Glaciers no longer grow over your head while the world makes up for skipped time |
 | 3.5.0 | 3.5.0 | [Desert clothes and a straw hat](#desert-clothes) against sand and sun, and [thermometers](#almanac-and-thermometer) that hang on the wall |
@@ -202,7 +203,7 @@ The year has twelve stages, one for each month, and each has its own weather. Ev
 | **Late Spring** | May | Warmer, much less rain. The last light frosts in the first days | 16% |
 | **Early Summer** | June | Mostly sunny, now and then a short storm | 8% |
 | **Midsummer** | July | Strong thunderstorms in the afternoon. The first [wildfires](#wildfires) are possible | 16% |
-| **Late Summer** | August | Hot, and not a drop of rain. Most wildfires | 0% |
+| **Late Summer** | August | Hot, and not a drop of rain, except for a few showers in a rainy summer. Most wildfires | 0% |
 | **Early Fall** | September | Mostly dry, with foggy mornings. The danger of fire is over by the middle | 14% |
 | **Mid-Fall** | October | Leaves at their brightest, first light frosts at night | 27% |
 | **Late Fall** | November | The windiest month. Rain and snow flurries, then the first real snow | 41% |
@@ -223,13 +224,18 @@ The year has twelve stages, one for each month, and each has its own weather. Ev
 ![Clouds gather, it drizzles, and then it pours](docs/storm.jpg)
 
 - **Before a storm** the clouds gather for up to three minutes, the wind turns and picks up. That is your sign to get inside.
-- **It starts as a drizzle**, gets harder, and lets up again before it stops. Some storms never get past light rain, others pour. Thunder, and the whiteout of a blizzard, come only with the worst of it.
+- **It starts as a drizzle**, gets harder, and lets up again before it stops. Every storm has its own shape: some break loose fast, some come on slowly, and the rain comes in bands. Some never get past light rain, others pour. Thunder, and the whiteout of a blizzard, come only with the worst of it.
 - **See one now:** `/seasons weather storm`, on Bedrock `/seasonweather storm`. The clouds gather for half a minute, and the storm lasts five.
 - **Cloudy days** stay dry. They are most common in November and rare in August.
 - **Cold snaps and warm spells** last a day or more, about one day in ten each. The [thermometer and the almanac](#almanac-and-thermometer) show them. A cold snap in spring or fall brings [frost](#light-frost) at night, and in a [harsh winter](#harsh-winter) you freeze faster. On warm days you stay warm longer.
 
-**No two years are alike.** One winter in four is harsh: colder, with more snow and more blizzards. One in four is mild. One summer in four is hot and
-dry, and one is cool with twice the rain in June and July. August stays dry every year. The [almanac](#almanac-and-thermometer) tells you the signs a season ahead.
+**No two years are alike.**
+
+- **Seasons come early or late,** by up to 18 days, so some are longer than others. The snow, the leaves, the crops and the animals all follow. The [almanac](#almanac-and-thermometer) tells you how this one turned out.
+- **Winters:** one in four is harsh, colder and with more snow and blizzards. One in four is mild.
+- **Summers:** one in four is hot and dry. One in four is cool, with twice the rain in June and July and a few showers even in August.
+- **Springs and falls:** one in four is rainy, and one in four is dry.
+- The almanac shows the signs of the next summer or winter a season ahead.
 
 The fog of a blizzard stays outside: the air in a room is clear, and the whiteout starts beyond the walls.
 
@@ -243,7 +249,7 @@ a single campfire, 64 above a pool of lava. While you wear an elytra you can see
 ### Wildfires
 
 Dry lightning can start one from early July to the middle of September. The chance is small in July, when storms keep the grass
-damp in between, highest in August, and fades out in September.
+damp in between, highest in August, and fades out in September. Rain keeps the grass green and the fires away until the ground has dried again, two or three days later.
 
 #### Stopping a fire
 
@@ -257,20 +263,21 @@ damp in between, highest in August, and fades out in September.
 
 ![A rainbow, northern lights, hail and a sandstorm](docs/sky.jpg)
 
-- **Hail** comes with three in ten thunderstorms from April to August. It beats down crops, and it hurts anybody outside without a helmet, but
+- **Hail** comes with three in ten thunderstorms from April to August, for half a minute or more than one. It beats down crops, and it hurts anybody outside without a helmet, but
   never takes the last two hearts. Any roof keeps it off, glass too.
 - **Heat waves** are three in ten of the dry spells in July and August, more in a dry summer and fewer in a rainy one. It is 8 °C hotter, the [sun](#summer-heat) wears you out twice as fast, and dry lightning strikes twice as often.
-- **Sandstorms** blow now and then in deserts and badlands, for about four minutes. They rise in half a minute, come and go in gusts, and settle again. In the
+- **Sandstorms** blow now and then in deserts and badlands, for anything from two and a half to eight minutes. They rise, come and go in gusts, and settle again. In the
   thick of one you see 26 blocks or less, and the [dunes](#dunes) grow about ten times faster. The sand stings bare skin and slows you down, but never takes the last three hearts.
   Any armor keeps most of it off the part it covers. [Desert clothes](#desert-clothes) and any roof keep off all of it, and goggles let you see twice as far.
 
 ### Hurricanes
 
 - **About every second year** one comes between late August and the middle of October. The barometer falls and the sky fills up a few minutes before.
-- **It lasts 25 minutes** and has two halves. The wind and rain get stronger, then the eye passes over: calm, dry and quiet for two and a half minutes. After it the wind comes from the other side, just as hard.
-- **The sea comes ashore.** Low land within about two dozen blocks of the sea stands up to two blocks deep in water at the worst of it. The water goes again by itself.
+- **Every one is different.** Some are weak and some are terrible, and they last from 18 to 36 minutes. The weaker the hurricane, the lower the water.
+- **It has two halves.** The wind and rain get stronger, then the eye passes over: calm, dry and quiet for a few minutes. After it the wind comes from the other side, just as hard.
+- **The sea comes ashore.** Low land within about two dozen blocks of the sea stands up to two blocks deep in water at the worst of a strong one. The water goes again by itself.
 - **It tears leaves off the trees.** Stay inside, away from the shore, and don't trust the eye.
-- **See one now:** `/seasons weather hurricane`, on Bedrock `/seasonweather hurricane`. It arrives after a minute. Not while it freezes.
+- **See one now:** `/seasons weather hurricane`, on Bedrock `/seasonweather hurricane`. It arrives after a minute, at full strength, and lasts 25 minutes. Not while it freezes.
 
 ### Ice storms
 
@@ -542,7 +549,7 @@ Bone meal works at any time but winter. Deserts, savannas, jungles and badlands 
 
 ## Something good in every season
 
-- **Spring:** flowers come up in April and May. A rainbow stands opposite the sun when the rain is over.
+- **Spring:** flowers come up in April and May. A big rainbow stands opposite the sun when the rain is over. It stays in its place while you walk.
 - **Summer:** fireflies at night, and every other catch is two fish.
 - **Fall:** every other ripe crop you pick gives one more, and mushrooms come up under the trees.
 - **Winter:** [northern lights](#northern-lights) on four nights in ten. Fish through a hole in the ice, and every other catch is two fish there as well.
@@ -680,6 +687,7 @@ Every world keeps its own settings, and a new one starts with everything on.
 | Far thunder | On | [Distant lightning](#far-thunder), and danger on hilltops and open water |
 | Rainy season | On | [Jungles and savannas](#rainy-season) have their own weather |
 | Hurricanes | On | [One](#hurricanes) about every second year |
+| No two years alike | On | Every season comes [early or late](#storms-that-build-up). Off, they start on the same day each year |
 | Signs in the sky | On | [Sun rings, shooting stars and shimmering air](#signs-in-the-sky) |
 
 **How far the seasons reach (Java):** as far as you can see. Land in the distance gets its snow, ice and bare trees a piece at

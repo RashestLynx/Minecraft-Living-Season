@@ -39,24 +39,28 @@ public class Weather {
 		new Climate(200, 600, 800, 2400, 0, 0.35, 0), // February: fewer storms, some of them late blizzards
 	};
 
-	/** What a year can be like. Winter: 1 = harsh, -1 = mild. Summer: 1 = dry and hot, -1 = cool and rainy. Two years in four are out of the ordinary, each season for itself. */
-	public static int mood(boolean winter, long yearNumber, long seed) {
-		double h = hash(yearNumber * 86028121 + seed * 31 + (winter ? 3 : 1));
+	/** What a year can be like. Winter: 1 = harsh, -1 = mild. Summer: 1 = dry and hot, -1 = cool and rainy. Spring and fall: 1 = dry, -1 = wet. Two years in four are out of the ordinary, each season for itself. */
+	public static int mood(int season, long yearNumber, long seed) {
+		double h = hash(yearNumber * 86028121 + seed * 31 + season);
 		return h < 0.25 ? -1 : h >= 0.75 ? 1 : 0;
 	}
 
-	/** The mood of the season there is now. Spring and fall have none. */
+	/** The mood of the season there is now. */
 	public static int mood(SeasonClock clock, long yearNumber, long seed) {
-		int season = clock.month() / 3;
-		return season == 1 || season == 3 ? mood(season == 3, yearNumber, seed) : 0;
+		return mood(clock.month() / 3, yearNumber, seed);
 	}
 
-	/** The same month in a year like this. August stays dry whatever the year. */
+	/** August in a rainy summer: a shower now and then. */
+	private static final Climate SHOWERS = new Climate(100, 300, 2000, 5000, 0.6, 0, 0);
+
+	/** The same month in a year like this. */
 	private static Climate climate(SeasonClock clock, int mood) {
+		if (clock.month() == AUGUST && !parched(clock, mood)) return SHOWERS;
 		Climate c = climate(clock);
 		if (mood == 0 || c.wetMax == 0) return c;
-		boolean winter = clock.month() >= 9;
-		double wet = winter ? mood > 0 ? 1.3 : 0.8 : mood > 0 ? 0.7 : 1.5, dry = winter ? mood > 0 ? 0.7 : 1.4 : mood > 0 ? 1.5 : 0.55;
+		int season = clock.month() / 3;
+		double wet = season == 3 ? mood > 0 ? 1.3 : 0.8 : season == 1 ? mood > 0 ? 0.7 : 1.5 : mood > 0 ? 0.75 : 1.3;
+		double dry = season == 3 ? mood > 0 ? 0.7 : 1.4 : season == 1 ? mood > 0 ? 1.5 : 0.55 : mood > 0 ? 1.35 : 0.7;
 		return new Climate((int) (c.wetMin * wet), (int) (c.wetMax * wet), (int) (c.dryMin * dry), (int) (c.dryMax * dry), c.thunder, Math.min(0.85, c.blizzard * (mood > 0 ? 1.5 : 0.4)), c.shower);
 	}
 
@@ -80,11 +84,11 @@ public class Weather {
 		return !spell.wet ? 0 : spell.blizzard ? 1 : spell.thunder ? 0.8F + 0.2F * random.nextFloat() : 0.4F + 0.6F * random.nextFloat();
 	}
 
-	/** How hard it rains with this many ticks left of a storm: a drizzle at first, then ever harder, and a drizzle again at the end. Without a span, all of it at once. */
+	/** How hard it rains with this many ticks left of a storm: a drizzle at first, then ever harder, and a drizzle again at the end. Some come on fast and some slowly, and the rain comes in bands. Without a span, all of it at once. */
 	public static float strength(int span, int left, float peak) {
 		if (span <= 0) return 1;
-		double at = 1 - left / (double) span;
-		return (float) (DRIZZLE + (peak - DRIZZLE) * smooth(Math.min(at / 0.35, (1 - at) / 0.3)));
+		double at = 1 - left / (double) span, band = 1 - 0.3 * wave((left + span * 3L) / 900.0);
+		return (float) (DRIZZLE + (peak - DRIZZLE) * band * smooth(Math.min(at / (0.15 + 0.3 * hash(span * 7907L + 83)), (1 - at) / (0.15 + 0.3 * hash(span * 7907L + 89)))));
 	}
 
 	/** Thunder and the whiteout of a blizzard come with the worst of a storm only. */
@@ -131,6 +135,11 @@ public class Weather {
 		return clock.month() == AUGUST || clock.year() >= 2 && clock.year() < 2.05;
 	}
 
+	/** A rainy summer leaves no month without a drop. */
+	public static boolean parched(SeasonClock clock, int mood) {
+		return parched(clock) && !(mood < 0 && clock.month() == AUGUST);
+	}
+
 	/** Is it a time of year for snow showers on ground that is not frozen? */
 	public static boolean showery(SeasonClock clock) {
 		return climate(clock).shower > 0;
@@ -164,8 +173,13 @@ public class Weather {
 		return (float) (smooth(Math.min((SAND - left) / RISE, left / SETTLE)) * (0.5 + 0.5 * wave(time / 260.0)));
 	}
 
-	/** How long hail and a sandstorm last, in ticks. */
+	/** How long hail and a sandstorm last at most, or at an even pace, in ticks. Those that come by themselves are all of a different length. */
 	public static final int HAIL = 1600, SAND = 5000;
+
+	/** One tick less of something that runs its course at this pace: 2 is twice as fast. */
+	public static int less(int left, double pace, long tick) {
+		return Math.max(0, left - (int) ((long) Math.floor((tick + 1) * pace) - (long) Math.floor(tick * pace)));
+	}
 
 	/** Three in ten dry spells in July and August are a heat wave. */
 	public static boolean heatWave(SeasonClock clock, Spell spell, RandomSource random) {

@@ -142,6 +142,8 @@ public class SeasonColors {
 		int cx = mc.player.chunkPosition().x, cz = mc.player.chunkPosition().z;
 		// Every one of these has to be drawn anew, so a slow computer gets fewer at a time.
 		int budget = Math.clamp(mc.getFps() / 2, 4, 24);
+		// Grass far below the sea is rare, but for flat worlds, where all of it is.
+		boolean flat = level.getLevelData().getHorizonHeight(level) < 0;
 		// Walk the loaded area a slice at a time, re-meshing only sections whose colours changed.
 		for (int n = 0; n < Math.max(16, side * side / 20) && budget > 0; n++) {
 			cursor = (cursor + 1) % (side * side);
@@ -151,7 +153,7 @@ public class SeasonColors {
 			for (int i = 0; i < chunk.getSectionsCount(); i++) {
 				if (chunk.getSection(i).hasOnlyAir()) continue;
 				int sy = chunk.getSectionYFromSectionIndex(i);
-				if (sy < 2) continue;
+				if (sy < 2 && !flat) continue;
 				int phase = phase(clock, sy * 16) + 1;
 				if (SEEN.put(SectionPos.asLong(x, sy, z), phase) != phase) {
 					mc.levelRenderer.setSectionDirty(x, sy, z);

@@ -11,6 +11,10 @@ import { players } from "./engine.js";
 const FAR = 90, BOW = 20, CURTAIN = 40, LASTS = 2400, CLEARING = 100;
 /** Pieces along each of two curtains, and how much of the sky one takes, in radians. */
 const LONG = 16, WIDE = 0.15;
+/** How far off a rainbow stands, in blocks, and its size and how deep its middle lies below you, both for each block of that. */
+const AWAY = 200, WIDTH = 1.35, SUNK = 0.68;
+/** Where everybody's rainbow stands: it stays there until it fades. */
+const bows = new Map();
 let wet = false, since = -1e9;
 
 function send(p, id, at, values) {
@@ -30,6 +34,7 @@ export function tick() {
   const tick = system.currentTick, clock = now.clock, time = world.getTimeOfDay();
   const rains = now.storm && !clock.flurry && !clock.freezing(66);
   if (wet && !now.storm) since = tick;
+  if (now.storm) bows.clear();
   wet = rains;
   if (!config.seasonGifts) return;
   const bow = !now.storm && time > 500 && time < 11500 && !clock.freezing(66) ? bowAt(tick - since) : 0;
@@ -48,10 +53,18 @@ export function tick() {
 /** How bright a rainbow is this long after the rain, 0 to 1. */
 export const bowAt = (gone) => clamp((gone - CLEARING) / 200, 0, 1) * clamp((CLEARING + LASTS - gone) / 400, 0, 1);
 
-/** One big bow opposite the sun. The lower the sun, the higher it stands. */
+/** One big bow opposite the sun, in a place of its own in the world. People who stand together see the same one. */
 function rainbow(p, eye, time, power) {
-  const a = (time / 12000) * Math.PI, x = -Math.cos(a), z = -Math.sin(a) * 0.5, flat = Math.hypot(x, z), far = FAR * near(p);
-  send(p, "ls:rainbow", eye, { ox: (x / flat) * far, oy: -far * Math.min(0.35, 0.4 * Math.sin(a)), oz: (z / flat) * far, r: far * 0.9, power });
+  const reach = AWAY * Math.min(1, ((p.clientSystemInfo?.maxRenderDistance ?? 16) * 16 * 0.8) / AWAY), from = (b) => Math.hypot(b.x - eye.x, b.z - eye.z);
+  let bow = bows.get(p.id);
+  if (!bow || bow.since !== since) {
+    const a = (time / 12000) * Math.PI, x = -Math.cos(a), z = -Math.sin(a) * 0.5, flat = Math.hypot(x, z);
+    bow = [...bows.values()].find((b) => b.since === since && Math.abs(from(b) - reach) < reach * 0.3) ?? { since, x: eye.x + (x / flat) * reach, y: eye.y - reach * SUNK, z: eye.z + (z / flat) * reach, r: reach * WIDTH };
+    bows.set(p.id, bow);
+  }
+  // Nobody gets to the end of a rainbow: it fades before you are there.
+  const close = clamp((from(bow) / reach - 0.25) / 0.25, 0, 1);
+  if (close > 0) send(p, "ls:rainbow", eye, { ox: bow.x - eye.x, oy: bow.y - eye.y, oz: bow.z - eye.z, r: bow.r, power: power * close });
 }
 
 /** Curtains of light in the north. An eighth of the pieces has its turn at a time, so they never blink together. */

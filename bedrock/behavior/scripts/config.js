@@ -64,6 +64,8 @@ export const DEFAULTS = {
   hurricanes: true,
   /** Heat shimmer, a ring around the sun before snow, shooting stars. */
   skySigns: true,
+  /** Every season begins up to 18 days early or late. */
+  yearsDiffer: true,
   /** Average number of dry-lightning strikes near each player during a summer drought. */
   droughtLightningPerSummer: 1.5,
   /** Fraction of melted layers that runs off as water instead of soaking into the ground. */

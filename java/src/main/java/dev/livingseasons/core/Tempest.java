@@ -20,6 +20,16 @@ public class Tempest {
 		return h < 0.5 ? -1 : 1.85 + 0.6 * Weather.hash(yearNumber * 49979693 + seed * 13 + 9);
 	}
 
+	/** Every one is different. How strong it is at its worst, 0.5 to 1. */
+	public static float mightAt(long yearNumber, long seed) {
+		return (float) (0.5 + 0.5 * Weather.hash(yearNumber * 49979693 + seed * 13 + 97));
+	}
+
+	/** And how fast it goes by. */
+	public static float paceAt(long yearNumber, long seed) {
+		return (float) (0.7 + 0.7 * Weather.hash(yearNumber * 49979693 + seed * 13 + 101));
+	}
+
 	/** How much of a hurricane has passed, 0 to 1. */
 	private static double at(int left) {
 		return 1 - left / (double) HURRICANE;
@@ -33,14 +43,24 @@ public class Tempest {
 
 	/** How hard a hurricane blows with this many ticks left of it, 0 when there is none. More than {@link #HURRICANE}: it is still to come. In the eye it is all but still. */
 	public static float force(int left) {
+		return force(left, 1);
+	}
+
+	/** might: how strong this one is. */
+	public static float force(int left, float might) {
 		if (left <= 0 || left > HURRICANE) return 0;
 		double out = smooth((Math.abs(at(left) - 0.5) - 0.045) / 0.03), eye = 0.05;
-		return (float) (eye + (0.16 + 0.84 * wall(left) - eye) * out);
+		return (float) (eye + (0.16 + 0.84 * wall(left) * might - eye) * out);
 	}
 
 	/** How hard it rains in it: in bands that come and go, and not at all in the eye. */
 	public static float rain(int left) {
-		float force = force(left);
+		return rain(left, 1);
+	}
+
+	/** might: how strong this one is. */
+	public static float rain(int left, float might) {
+		float force = force(left, might);
 		return force < EYE ? 0 : (float) Math.clamp((0.2 + 0.9 * force) * (0.75 + 0.25 * Weather.wave(left / 420.0)), 0.25, 1);
 	}
 
@@ -51,7 +71,12 @@ public class Tempest {
 
 	/** How high the sea stands above its shore, in eighths of a block. */
 	public static int surge(int left) {
-		return left <= 0 || left > HURRICANE ? 0 : (int) Math.round(14 * smooth((Math.min(at(left), 1 - at(left)) - 0.12) / 0.3));
+		return surge(left, 1);
+	}
+
+	/** might: how strong this one is. */
+	public static int surge(int left, float might) {
+		return left <= 0 || left > HURRICANE ? 0 : (int) Math.round(14 * might * smooth((Math.min(at(left), 1 - at(left)) - 0.12) / 0.3));
 	}
 
 	/** How far the clouds of one that is still to come have gathered. */
@@ -101,8 +126,13 @@ public class Tempest {
 
 	/** Pressure a hurricane takes away: it falls well before, and is lowest in the eye. */
 	public static double hollow(int left) {
+		return hollow(left, 1);
+	}
+
+	/** might: how strong this one is. */
+	public static double hollow(int left, float might) {
 		if (left <= 0) return 0;
-		return left > HURRICANE ? 22 * smooth(1 - (left - HURRICANE) / (double) BREWS) : 22 * smooth(Math.min(1, left / 6000.0)) + 48 * smooth(1 - 2 * Math.abs(at(left) - 0.5));
+		return left > HURRICANE ? 22 * smooth(1 - (left - HURRICANE) / (double) BREWS) : 22 * smooth(Math.min(1, left / 6000.0)) + 48 * might * smooth(1 - 2 * Math.abs(at(left) - 0.5));
 	}
 
 	/** Bright nights full of shooting stars: the middle of August and the middle of December. */

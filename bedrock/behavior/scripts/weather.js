@@ -19,25 +19,26 @@ const CLIMATE = [
 ];
 const JULY = 4, AUGUST = 5;
 
-/** True while nothing at all falls from the sky: August and the first days of September. */
-export const parched = (clock) => clock.month() === AUGUST || (clock.year >= 2 && clock.year < 2.05);
+/** True while nothing at all falls from the sky: August, but for a rainy summer, and the first days of September. */
+export const parched = (clock, mood = 0) => (clock.month() === AUGUST ? mood >= 0 : clock.year >= 2 && clock.year < 2.05);
 
-/** What a year can be like. Winter: 1 = harsh, -1 = mild. Summer: 1 = dry and hot, -1 = cool and rainy. Two years in four are out of the ordinary, each season for itself. */
-export function moodOf(winter, yearNumber, seed) {
-  const h = noise(yearNumber, winter ? 53 : 59, seed);
+/** What a year can be like. Winter: 1 = harsh, -1 = mild. Summer: 1 = dry and hot, -1 = cool and rainy. Spring and fall: 1 = dry, -1 = wet. Two years in four are out of the ordinary, each season for itself. */
+export function moodOf(season, yearNumber, seed) {
+  const h = noise(yearNumber, [73, 59, 79, 53][season], seed);
   return h < 0.25 ? -1 : h >= 0.75 ? 1 : 0;
 }
-/** The mood of the season there is now. Spring and fall have none. */
-export function mood(clock, yearNumber, seed) {
-  const season = Math.floor(clock.month() / 3);
-  return season === 1 || season === 3 ? moodOf(season === 3, yearNumber, seed) : 0;
-}
+/** The mood of the season there is now. */
+export const mood = (clock, yearNumber, seed) => moodOf(Math.floor(clock.month() / 3), yearNumber, seed);
 
-/** This month in a year like this. August stays dry whatever the year. */
+/** August in a rainy summer: a shower now and then. */
+const SHOWERS = [0.1, 0.3, 2, 5, 0.6, 0, 0];
+
+/** This month in a year like this. */
 function climate(clock, mood = 0) {
-  const c = CLIMATE[parched(clock) ? AUGUST : clock.month()];
+  if (!parched(clock, mood) && clock.month() === AUGUST) return SHOWERS;
+  const c = CLIMATE[parched(clock, mood) ? AUGUST : clock.month()];
   if (!mood || !c[1]) return c;
-  const winter = clock.month() >= 9, wet = winter ? (mood > 0 ? 1.3 : 0.8) : mood > 0 ? 0.7 : 1.5, dry = winter ? (mood > 0 ? 0.7 : 1.4) : mood > 0 ? 1.5 : 0.55;
+  const season = Math.floor(clock.month() / 3), [wet, dry] = (season === 3 ? [[0.8, 1.4], [1.3, 0.7]] : season === 1 ? [[1.5, 0.55], [0.7, 1.5]] : [[1.3, 0.7], [0.75, 1.35]])[mood > 0 ? 1 : 0];
   return [c[0] * wet, c[1] * wet, c[2] * dry, c[3] * dry, c[4], Math.min(0.85, c[5] * (mood > 0 ? 1.5 : 0.4)), c[6]];
 }
 
@@ -52,11 +53,11 @@ const smooth = (f) => ((f = clamp(f, 0, 1)), f * f * (3 - 2 * f));
 /** How hard a storm rains at its worst: every one is different, but thunderstorms pour and blizzards do their worst. */
 export const peak = (spell) => (!spell.wet ? 0 : spell.blizzard ? 1 : spell.thunder ? 0.8 + 0.2 * Math.random() : 0.4 + 0.6 * Math.random());
 
-/** How hard it rains with this many ticks left of a storm: a drizzle at first, then ever harder, and a drizzle again at the end. Without a span, all of it at once. */
+/** How hard it rains with this many ticks left of a storm: a drizzle at first, then ever harder, and a drizzle again at the end. Some come on fast and some slowly, and the rain comes in bands. Without a span, all of it at once. */
 export function strength(span, left, peak) {
   if (!(span > 0)) return 1;
-  const at = 1 - left / span;
-  return DRIZZLE + (peak - DRIZZLE) * smooth(Math.min(at / 0.35, (1 - at) / 0.3));
+  const at = 1 - left / span, band = 1 - 0.3 * wave((left + span * 3) / 900);
+  return DRIZZLE + (peak - DRIZZLE) * band * smooth(Math.min(at / (0.15 + 0.3 * noise(span, 83, 1)), (1 - at) / (0.15 + 0.3 * noise(span, 89, 1))));
 }
 /** Thunder and the whiteout of a blizzard come with the worst of a storm only. */
 export const raging = (span, strength, peak) => !(span > 0) || strength > DRIZZLE + (peak - DRIZZLE) * 0.5;
@@ -103,8 +104,10 @@ export function next(clock, wetNow, fresh, blizzards, time, mood = 0) {
   return { wet, flurry, thunder: wet && !cold && !flurry && Math.random() < thunder, blizzard: wet && cold && blizzards && Math.random() < blizzard, length };
 }
 
-/** How long hail and a sandstorm last, in ticks. */
+/** How long hail and a sandstorm last at most, or at an even pace, in ticks. Those that come by themselves are all of a different length. */
 export const HAIL = 1600, SAND = 5000;
+/** One tick less of something that runs its course at this pace: 2 is twice as fast. */
+export const less = (left, pace, tick) => Math.max(0, left - Math.floor((tick + 1) * pace) + Math.floor(tick * pace));
 /** Ticks a sandstorm takes to rise, and to settle again. */
 const RISE = 700, SETTLE = 1000;
 /** How thick the sand flies with this many ticks left of a sandstorm: it rises, comes and goes in gusts, and settles. */

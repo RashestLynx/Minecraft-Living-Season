@@ -96,14 +96,14 @@ public class Almanac extends Item {
 		MutableComponent today = head(clock.date()).append(clock.stage() + "\n\n");
 		double t = temperature(level, p);
 		today.append("%d °C / %d °F\n\n".formatted(Math.round(t), Thermometer.fahrenheit(t)));
-		today.append(seasons ? coming(clock, p.getBlockY()) + "\n\n" : (Seasonal.tropic(level.getBiome(p.blockPosition()).value()) ? dev.livingseasons.core.Tempest.rainySeason(clock) ? "It is the rainy season, until November." : "It is the dry season, until May." : "This land has no winter.") + "\n\n");
+		today.append(seasons ? coming(clock, p.getBlockY(), SeasonEngine::daysUntil) + "\n\n" : (Seasonal.tropic(level.getBiome(p.blockPosition()).value()) ? dev.livingseasons.core.Tempest.rainySeason(clock) ? "It is the rainy season, until November." : "It is the dry season, until May." : "This land has no winter.") + "\n\n");
 		pages.add(today.append(SeasonEngine.forecast(level, p.blockPosition())));
 		// On a page of its own: a page shows 14 lines, and the rest is cut off.
 		String outlook = SeasonEngine.outlook(level, p.blockPosition());
 		if (!outlook.isEmpty()) pages.add(head("What to expect").append(outlook));
 		if (!seasons) return pages;
 		int month = clock.month();
-		MutableComponent now = head("In " + SeasonClock.MONTHS[month]).append("Growing well:\n");
+		MutableComponent now = head("At this time of year").append("Growing well:\n");
 		now.append(names(blocks(month)).withStyle(ChatFormatting.DARK_GREEN));
 		now.append("\n\nHaving young:\n");
 		List<Component> young = new ArrayList<>();
@@ -147,12 +147,17 @@ public class Almanac extends Item {
 
 	/** Minecraft days until the ground freezes here, or thaws. */
 	public static String coming(SeasonClock clock, double y) {
+		return coming(clock, y, by -> by * SeasonConfig.INSTANCE.daysPerYear / 4);
+	}
+
+	/** days: how many of them go by until this much more of the year is over. */
+	public static String coming(SeasonClock clock, double y, java.util.function.DoubleUnaryOperator days) {
 		boolean frozen = clock.freezing(y);
-		double step = 0.005, days = SeasonConfig.INSTANCE.daysPerYear / 4;
+		double step = 0.005;
 		for (double by = step; by < 4; by += step) {
 			SeasonClock then = new SeasonClock(SeasonClock.wrap(clock.year() + by), 0, 1, 0, false);
 			if (then.freezing(y) == frozen) continue;
-			long in = Math.max(1, Math.round(by * days));
+			long in = Math.max(1, Math.round(days.applyAsDouble(by)));
 			return (frozen ? "The frost ends in " : "The frost comes in ") + in + (in == 1 ? " day." : " days.");
 		}
 		return frozen ? "Up here it is always winter." : "It never freezes here.";

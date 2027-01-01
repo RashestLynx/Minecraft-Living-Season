@@ -74,6 +74,8 @@ public class SeasonConfig {
 	public boolean hurricanes = true;
 	/** Shimmering heat, a ring around the sun before snow, and shooting stars. */
 	public boolean skySigns = true;
+	/** Every season begins up to 18 days early or late. */
+	public boolean yearsDiffer = true;
 	/** How many chunks away the land has seasons. Only land the game shows (its render distance) can have them. */
 	public int seasonDistance = 32;
 	/** Average number of dry-lightning strikes near each player during a summer drought. 0 disables them. */

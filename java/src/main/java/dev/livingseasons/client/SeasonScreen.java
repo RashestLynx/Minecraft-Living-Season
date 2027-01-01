@@ -64,6 +64,7 @@ public class SeasonScreen extends Screen {
 			rows.addChild(toggle("footprints", config.footprints, wide, (c, on) -> c.footprints = on));
 			rows.addChild(toggle("hotAir", config.hotAir, wide, (c, on) -> c.hotAir = on));
 			rows.addChild(toggle("smoke", config.smoke, wide, (c, on) -> c.smoke = on));
+			rows.addChild(toggle("yearsDiffer", config.yearsDiffer, wide, (c, on) -> c.yearsDiffer = on));
 			rows.addChild(toggle("crops", config.cropSeasons, wide, (c, on) -> c.cropSeasons = on));
 			rows.addChild(toggle("gifts", config.seasonGifts, wide, (c, on) -> c.seasonGifts = on));
 			rows.addChild(CycleButton.<Integer>builder(v -> Component.translatable("living_seasons.settings.winter." + Winter.LEVELS[v]), Winter.harsh()).withValues(0, 1, 2, 3)

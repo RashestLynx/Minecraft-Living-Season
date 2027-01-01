@@ -1,7 +1,7 @@
 import { world, system, LocationInUnloadedChunkError } from "@minecraft/server";
 import * as Frost from "./frost.js";
 import { config, loadConfig, change, START_YEAR } from "./config.js";
-import { Clock, now, noise, clamp, wrap } from "./clock.js";
+import { Clock, now, noise, clamp, wrap, late, toCalendar, toNature } from "./clock.js";
 import * as W from "./world.js";
 import { col, block, typeAt, perm, NONE, AIR, GRASS, DRY, FLOOD, PILE, SNOW, rnd, some } from "./world.js";
 import * as Snow from "./snow.js";
@@ -35,7 +35,7 @@ const AWAY_MS = 60000;
 /** The category somebody asked for. Nothing leaves it to chance. */
 let category;
 /** fog: ticks left of a fog somebody asked for. quiet: a morning that stays clear, because somebody chose other weather. asked: somebody chose this weather, so the drought does not cut it short. tornado: ticks until this storm brings one, or -1. hail, sand: ticks until the hail or the sandstorm is over. More than Weather.HAIL or Weather.SAND: it is still to come. span: how long this spell of weather is in all, or 0: somebody chose it, so it is the same all through. peak: how hard it rains at its worst. */
-const state = { year: START_YEAR, speed: 1, wind: 0, storm: 0, asked: false, wet: false, thunder: false, blizzard: false, severe: false, tornado: -1, total: 0, wall: 0, food: 0, fog: 0, quiet: -1, seed: 0, look: 0, since: 0, flurry: false, heatWave: false, hail: 0, sand: 0, span: 0, peak: 1, hurricane: 0, ice: false, downpour: 0, dryDay: -1 };
+const state = { year: START_YEAR, speed: 1, wind: 0, storm: 0, asked: false, wet: false, thunder: false, blizzard: false, severe: false, tornado: -1, total: 0, wall: 0, food: 0, fog: 0, quiet: -1, seed: 0, look: 0, since: 0, flurry: false, heatWave: false, hail: 0, sand: 0, span: 0, peak: 1, hurricane: 0, ice: false, downpour: 0, dryDay: -1, soak: 0, might: 1, pace: 1, sandPace: 1 };
 /** Raised when an update changes how the land looks. Land painted by an older version is painted again once, and not hours later when it next falls behind. */
 const LOOK = 2;
 let windTarget = 0, windLocked = false, expected = "Clear", tick = 0, carry = 0, snowCarry = 0;
@@ -89,17 +89,26 @@ export function start() {
 /** Milliseconds a tick may use. Seasons that reach further get more, up to twice as much. */
 const budget = () => config.msPerTick * clamp(config.radius / 6, 1, 2) * clamp(pace() * 2, 0.1, 1);
 
-const perTick = () => (state.speed / (config.daysPerYear * 24000)) * 4;
+/** How far the calendar moves in a tick, in seasons. Nature is a bit faster or slower than that, as the seasons of this year have it. */
+const calendarTick = () => (state.speed / (config.daysPerYear * 24000)) * 4;
+const perTick = () => calendarTick() / (config.yearsDiffer ? 1 + late(nature() + 1, state.seed) - late(nature(), state.seed) : 1);
+/** Seasons since the spring of the first year, the one there is now included, and how far into it we are. */
+const nature = (exact) => yearNumber() * 4 + (exact ? state.year : Math.floor(state.year));
+/** How far the calendar is ahead of nature by now. */
+const early = () => (config.yearsDiffer ? toCalendar(nature(true), state.seed) - nature(true) : 0);
+/** How long it is until this much more of the year has gone by, in Minecraft days. */
+export const daysUntil = (by) => ((config.yearsDiffer ? toCalendar(nature(true) + by, state.seed) - toCalendar(nature(true), state.seed) : by) * config.daysPerYear) / 4;
 
 /** Where it blows right now. On the whole it goes with the weather, and swings about that by itself, unless somebody chose it. */
 const heading = () => (windLocked ? state.wind : state.wind + Weather.swing(system.currentTick)) + Tempest.turn(state.hurricane);
 /** Ticks until the hurricane is over. More than Tempest.HURRICANE: it is still to come. */
 export const hurricaneLeft = () => state.hurricane;
+export const hurricaneMight = () => state.might;
 
 function publish() {
   const a = (heading() * Math.PI) / 180;
-  const hail = state.hail > 0 && state.hail <= Weather.HAIL && state.wet, rain = !state.wet ? 0 : state.hurricane > 0 ? Tempest.rain(state.hurricane) : Math.max(strength(), hail ? 0.85 : 0), time = world.getAbsoluteTime(), alive = world.gameRules.doWeatherCycle;
-  now.clock = new Clock(state.year, Math.cos(a), Math.sin(a), state.blizzard && raging(), state.severe, state.wet && state.flurry, 0, { hail, heatWave: state.heatWave, sandstorm: state.sand > 0 && state.sand <= Weather.SAND, dust: Weather.dust(state.sand, time), rain, ice: state.ice && state.wet, hurricane: Tempest.force(state.hurricane) });
+  const hail = state.hail > 0 && state.hail <= Weather.HAIL && state.wet, rain = !state.wet ? 0 : state.hurricane > 0 ? Tempest.rain(state.hurricane, state.might) : Math.max(strength(), hail ? 0.85 : 0), time = world.getAbsoluteTime(), alive = world.gameRules.doWeatherCycle;
+  now.clock = new Clock(state.year, Math.cos(a), Math.sin(a), state.blizzard && raging(), state.severe, state.wet && state.flurry, 0, { hail, heatWave: state.heatWave, sandstorm: state.sand > 0 && state.sand <= Weather.SAND, dust: Weather.dust(state.sand, time), rain, ice: state.ice && state.wet, hurricane: Tempest.force(state.hurricane, state.might), early: early(), soak: state.soak });
   now.clock.downpour = downpourNow(rain, time, alive);
   now.clock.flashes = !config.thunder || !state.wet || !state.thunder ? 0 : raging() ? 1 : 0.15 + 0.6 * strength();
   now.clock.cover = state.wet ? 1 : state.hurricane > 0 ? (state.hurricane > Tempest.HURRICANE ? Tempest.brewing(state.hurricane) : 0.12) : state.asked || !alive ? 0 : Math.max(state.heatWave ? 0 : Weather.cloudy(now.clock, time, state.seed), Weather.gathering(state.span, state.storm, stormComing()));
@@ -127,10 +136,10 @@ function downpourNow(rain, time, alive) {
 /** How hard this storm rains by now, and whether it is at its worst. */
 const strength = () => Weather.strength(state.span, state.storm, state.peak), raging = () => Weather.raging(state.span, strength(), state.peak);
 /** Will it rain when this dry spell is over? */
-const stormComing = () => state.coming || !(state.hurricane > 0) && !state.asked && !state.wet && state.storm > 0 && !Weather.parched(now.clock);
+const stormComing = () => state.coming || !(state.hurricane > 0) && !state.asked && !state.wet && state.storm > 0 && !Weather.parched(now.clock, mood());
 /** Counts up on the first day of spring. */
 const yearNumber = () => Math.round((state.total - state.year) / 4 + 0.05);
-/** What this winter or summer is like. */
+/** What this season is like. */
 const mood = () => Weather.mood(now.clock, yearNumber(), state.seed);
 /** How much faster or slower snow piles up than on the average. */
 const pouring = () => (state.wet && state.span > 0 ? 0.6 + 0.7 * strength() : 1);
@@ -175,18 +184,19 @@ export function setYear(y) {
 
 /** Moves the calendar on by this many Minecraft days at once. Land catches up as it is seen. */
 export function skip(days) {
-  state.year = wrap(state.year + days * 24000 * perTick());
-  state.total += days * 24000 * perTick();
+  const at = nature(true), gone = days * 24000 * calendarTick(), by = config.yearsDiffer ? Math.max(0, toNature(toCalendar(at, state.seed) + gone, state.seed) - at) : gone;
+  state.year = wrap(state.year + by);
+  state.total += by;
   jumped();
 }
 
 /** No heat wave, no hail and no sandstorm, until the weather brings another. */
-const SETTLED = { heatWave: false, hail: 0, sand: 0, span: 0, peak: 1, coming: false, hurricane: 0, ice: false };
+const SETTLED = { heatWave: false, hail: 0, sand: 0, span: 0, peak: 1, coming: false, hurricane: 0, ice: false, might: 1, pace: 1 };
 
 function jumped() {
   state.storm = 0;
   state.asked = false;
-  Object.assign(state, { blizzard: false, severe: false, tornado: -1, flurry: false, ...SETTLED });
+  Object.assign(state, { blizzard: false, severe: false, tornado: -1, flurry: false, soak: 0, ...SETTLED });
   publish();
   save();
 }
@@ -308,8 +318,8 @@ function brewHurricane(ahead) {
 /** One tick of a hurricane. */
 function rages() {
   if (!config.hurricanes || now.clock.freezing(66)) state.hurricane = 1;
-  state.storm = --state.hurricane;
-  const force = Tempest.force(state.hurricane), wet = Tempest.rain(state.hurricane) > 0, thunder = wet && force > 0.75;
+  state.storm = state.hurricane = Weather.less(state.hurricane, state.pace, tick);
+  const force = Tempest.force(state.hurricane, state.might), wet = Tempest.rain(state.hurricane, state.might) > 0, thunder = wet && force > 0.75;
   if (wet !== state.wet || thunder !== state.thunder) {
     Object.assign(state, { wet, thunder });
     publish();
@@ -323,7 +333,10 @@ function rages() {
 function hurricaneSeason() {
   if (state.hurricane > 0 || !config.hurricanes || state.speed <= 0 || !world.gameRules.doWeatherCycle) return;
   const at = Tempest.hurricaneAt(yearNumber(), state.seed);
-  if (at >= 0 && state.year >= at && state.year - perTick() < at) brewHurricane(Tempest.BREWS);
+  if (at >= 0 && state.year >= at && state.year - perTick() < at) {
+    brewHurricane(Tempest.BREWS);
+    Object.assign(state, { might: Tempest.mightAt(yearNumber(), state.seed), pace: Tempest.paceAt(yearNumber(), state.seed) });
+  }
 }
 
 /** Ticks before a storm at which the air pressure begins to fall. The clouds only come Weather.BUILD before it. */
@@ -331,7 +344,7 @@ const FORESEES = 12000;
 /** Millibars here, this many ticks from now if nothing unforeseen happens. */
 export function pressure({ x, y, z }, ahead) {
   const time = world.getAbsoluteTime() + ahead;
-  if (state.hurricane > 0) return Tempest.pressure(time, Tempest.hollow(Math.max(0, state.hurricane - ahead)));
+  if (state.hurricane > 0) return Tempest.pressure(time, Tempest.hollow(Math.max(0, state.hurricane - ahead * state.pace), state.might));
   if (now.clock.downpour >= 0 && W.climate(Math.floor(x), Math.floor(y), Math.floor(z)) & W.TROPIC) {
     let most = now.clock.downpour;
     // What the afternoon will bring.
@@ -345,13 +358,18 @@ export function pressure({ x, y, z }, ahead) {
 /** The deserts have their own weather, so the rest of the sky stays as it is. */
 export function setSandstorm() {
   state.sand = Weather.SAND;
+  state.sandPace = 1;
   publish();
 }
 
 /** What comes and goes on its own within a spell of weather. */
 function extremes() {
   if (state.hail > 0) state.hail = state.wet && config.hail && !now.clock.freezing(66) ? state.hail - 1 : 0;
-  if (state.sand > 0) state.sand = config.sandstorms ? state.sand - 1 : 0;
+  // It begins. Some hail is over in half a minute.
+  if (state.hail === Weather.HAIL) state.hail = Math.round(Weather.HAIL * (0.35 + 0.65 * Math.random()));
+  if (state.sand > 0) state.sand = config.sandstorms ? Weather.less(state.sand, state.sandPace, tick) : 0;
+  // The ground takes up the rain within half a day, and dries out within two or three, or one in a heat wave.
+  state.soak = clamp(state.soak + Math.max(1, state.speed) * (now.clock.rain > 0 ? now.clock.rain / 10000 : (state.heatWave ? -2 : -1) / 60000), 0, 1);
   if (state.heatWave && (!config.summerHeat || state.wet || !Weather.hotMonths(now.clock))) state.heatWave = false;
 }
 
@@ -437,7 +455,7 @@ function weather() {
   if (state.hurricane > 0) return rages();
   if (!world.gameRules.doWeatherCycle) return;
   const fresh = state.storm <= 0;
-  if (state.wet && !state.asked && state.storm > 200 && Weather.parched(clock)) state.storm = 200;
+  if (state.wet && !state.asked && state.storm > 200 && Weather.parched(clock, mood())) state.storm = 200;
   if (--state.storm > 0) {
     // The wind turns before the storm comes.
     if (!windLocked && state.storm === Weather.build(state.span) && stormComing()) windTarget = state.wind + (Math.random() - 0.5) * 150;
@@ -457,7 +475,7 @@ function weather() {
   // By how long it really lasts, for that is shorter when time runs fast.
   const real = { ...spell, length: state.storm };
   state.hail = config.hail ? Weather.hail(clock, real) : 0;
-  if (state.sand <= 0 && config.sandstorms) state.sand = Weather.sandstorm(real);
+  if (state.sand <= 0 && config.sandstorms) Object.assign(state, { sand: Weather.sandstorm(real), sandPace: 0.5 + 1.2 * Math.random() });
   state.ice = config.iceStorms && Tempest.iceStorm(clock, spell);
   if (state.ice) state.flurry = false;
   category = undefined;
@@ -870,12 +888,12 @@ function tropics(c) {
   return "Dry for the rest of the day.";
 }
 
-/** What this year has in store, for summer from spring on and for winter from fall on. */
+/** What this year has in store, for summer from spring on and for winter from fall on, and how the season there is now has turned out. */
 function years(c) {
-  const winter = c.month() >= 6, already = Math.floor(c.month() / 3) % 2 === 1, m = Weather.moodOf(winter, yearNumber(), state.seed);
-  if (!m) return "";
-  const what = winter ? (m > 0 ? "harsh winter" : "mild winter") : m > 0 ? "hot, dry summer" : "cool, rainy summer";
-  return already ? ` It is a ${what} this year.` : ` The signs point to a ${what}.`;
+  const season = Math.floor(c.month() / 3), already = season % 2 === 1, n = yearNumber(), of = (s) => Weather.moodOf(s, n, state.seed), m = of(season), ahead = already ? 0 : of(season + 1);
+  const days = config.yearsDiffer ? Math.round((late(nature(), state.seed) * 365) / 4) : 0, name = ["Spring", "Summer", "Fall", "Winter"][season];
+  const what = ["rainy spring|dry spring", "cool, rainy summer|hot, dry summer", "wet fall|dry, golden fall", "mild winter|harsh winter"], say = (s, mood) => what[s].split("|")[mood > 0 ? 1 : 0];
+  return (Math.abs(days) > 2 ? ` ${name} came ${Math.abs(days)} days ${days > 0 ? "late" : "early"}.` : "") + (m ? ` It is a ${say(season, m)} this year.` : "") + (ahead ? ` The signs point to a ${say(season + 1, ahead)}.` : "");
 }
 
 const COMPASS = ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"];

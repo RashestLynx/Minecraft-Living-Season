@@ -16,7 +16,7 @@ export const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
 const ramp = (x, from, to) => clamp((x - from) / (to - from), 0, 1);
 
 export class Clock {
-  constructor(year, windX = 1, windZ = 0, blizzard = false, severe = false, flurry = false, rime = 0, { hail = false, heatWave = false, sandstorm = false, rain = 0, cover = 0, chill = 0, dust = sandstorm ? 1 : 0, ice = false, hurricane = 0, downpour = -1, flashes = 0 } = {}) {
+  constructor(year, windX = 1, windZ = 0, blizzard = false, severe = false, flurry = false, rime = 0, { hail = false, heatWave = false, sandstorm = false, rain = 0, cover = 0, chill = 0, dust = sandstorm ? 1 : 0, ice = false, hurricane = 0, downpour = -1, flashes = 0, early = 0, soak = 0 } = {}) {
     this.year = wrap(year);
     this.windX = windX;
     this.windZ = windZ;
@@ -47,6 +47,10 @@ export class Clock {
     this.downpour = downpour;
     /** How close the lightning is: 0 none, 1 all around. */
     this.flashes = flashes;
+    /** How far the calendar is ahead of nature, in seasons: below 0 when everything comes early this year. */
+    this.early = early;
+    /** How wet the ground is from the rain of the last days, 0 to 1. */
+    this.soak = soak;
   }
 
   /** In the middle of a hurricane it is calm. */
@@ -59,9 +63,9 @@ export class Clock {
     return this.heatWave ? 2 : this.month() === 5 ? 1 : 0;
   }
 
-  /** Month, 0 is March, and the day of it, 0 is the first. */
-  calendar() {
-    let day = Math.min(364, Math.floor((this.year / 4) * 365)), m = 0;
+  /** Month, 0 is March, and the day of it, 0 is the first. early: go by the calendar on the wall, and not by what nature is up to. */
+  calendar(early = 0) {
+    let day = Math.min(364, Math.floor((wrap(this.year + early) / 4) * 365)), m = 0;
     while (day >= DAYS[m]) day -= DAYS[m++];
     return [m, day];
   }
@@ -77,7 +81,7 @@ export class Clock {
 
   /** Calendar date, with spring starting on 1 March. */
   date() {
-    const [m, day] = this.calendar();
+    const [m, day] = this.calendar(this.early);
     return `${day + 1} ${MONTHS[m]}`;
   }
 
@@ -168,10 +172,10 @@ export class Clock {
     return l >= 2.88 || l < 0.12;
   }
 
-  /** 0..1 how yellow and flammable the grass is: a little from early July on, between the storms, most in August, and over by the middle of September. */
+  /** 0..1 how yellow and flammable the grass is. Rain of the last days keeps it green. Without any: a little from early July on, between the storms, most in August, and over by the middle of September. */
   drought() {
     const yr = this.year;
-    return yr > 1 && yr < 2.2 ? Math.max(0.4 * ramp(yr, 1.34, 1.42), ramp(yr, 1.6, 1.75)) * (1 - ramp(yr, 2, 2.2)) : 0;
+    return yr > 1 && yr < 2.2 ? Math.max(0.4 * ramp(yr, 1.34, 1.42), ramp(yr, 1.6, 1.75)) * (1 - ramp(yr, 2, 2.2)) * (1 - 0.85 * this.soak) : 0;
   }
 
   evaporating() {
@@ -197,6 +201,23 @@ export function noise(x, y, z) {
   h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d);
   h = Math.imul(h ^ (h >>> 12), 0x297a2d39);
   return ((h ^ (h >>> 15)) & 0xffff) / 65536;
+}
+
+/**
+ * No two years are alike: every season begins up to 18 days before or after its day in the calendar, so it is longer or shorter too.
+ * Nature goes by its own time, in seasons since the world began, and the calendar by another. season: counted since then as well.
+ */
+export const late = (season, seed) => (noise(season, 71, seed) - 0.5) * 0.4;
+/** What the calendar says at this moment of nature, and the other way round. */
+export function toCalendar(nature, seed) {
+  const k = Math.floor(nature), f = nature - k;
+  return nature + late(k, seed) * (1 - f) + late(k + 1, seed) * f;
+}
+export function toNature(calendar, seed) {
+  let k = Math.floor(calendar) + 1;
+  while (k + late(k, seed) > calendar) k--;
+  const from = k + late(k, seed);
+  return k + (calendar - from) / (k + 1 + late(k + 1, seed) - from);
 }
 
 /** The one shared state every part of the mod reads. */

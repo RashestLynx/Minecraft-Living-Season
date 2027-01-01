@@ -181,6 +181,8 @@
   "living_seasons.settings.rainySeason.tip": "Jungles and savannas have a downpour most afternoons from May to October. The rest of the year is dry and the grass turns yellow.",
   "living_seasons.settings.hurricanes": "Hurricanes",
   "living_seasons.settings.hurricanes.tip": "About every second year, in late summer. The wind grows for a day, the eye is calm, then it hits again from the other side. Low coasts flood.",
+  "living_seasons.settings.yearsDiffer": "No two years alike",
+  "living_seasons.settings.yearsDiffer.tip": "Every season comes up to 18 days early or late, so some are longer than others. The almanac tells you.",
   "living_seasons.settings.skySigns": "Sky signs",
   "living_seasons.settings.skySigns.tip": "Shimmering heat over hot sand, a ring around the sun before snow, and shooting stars on clear nights."
 }

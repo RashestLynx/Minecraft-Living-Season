@@ -7,6 +7,7 @@ world before you go back to one.
 
 | Version | Download |
 |---|---|
+| 3.8.0 | [living-seasons-java.jar](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/a0f13faacdfb678ea1030990577d9d522ce33541/download/living-seasons-java.jar) |
 | 3.7.0 | [living-seasons-java.jar](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/9cbeb2400348a5f0e3c3d9b1d1550d98cc5109c7/download/living-seasons-java.jar) |
 | 3.6.0 | [living-seasons-java.jar](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/4721dda0ee39a66ad3f75ed9fff235120290f78c/download/living-seasons-java.jar) |
 | 3.5.0 | [living-seasons-java.jar](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/c26b9bff7b69a9a466af8fe6975e6e586a5a032f/download/living-seasons-java.jar) |
@@ -43,6 +44,7 @@ world before you go back to one.
 
 | Version | Download |
 |---|---|
+| 3.8.0 | [living-seasons-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/a0f13faacdfb678ea1030990577d9d522ce33541/download/living-seasons-bedrock.mcaddon) |
 | 3.7.0 | [living-seasons-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/9cbeb2400348a5f0e3c3d9b1d1550d98cc5109c7/download/living-seasons-bedrock.mcaddon) |
 | 3.6.0 | [living-seasons-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/4721dda0ee39a66ad3f75ed9fff235120290f78c/download/living-seasons-bedrock.mcaddon) |
 | 3.5.0 | [living-seasons-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/c26b9bff7b69a9a466af8fe6975e6e586a5a032f/download/living-seasons-bedrock.mcaddon) |

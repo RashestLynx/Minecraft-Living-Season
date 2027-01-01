@@ -9,6 +9,7 @@ import dev.livingseasons.core.Season;
 import dev.livingseasons.core.SeasonClock;
 import dev.livingseasons.core.Tempest;
 import dev.livingseasons.core.Weather;
+import dev.livingseasons.core.Years;
 import dev.livingseasons.net.SeasonPayload;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
@@ -41,8 +42,8 @@ public class SeasonEngine {
 	 * The rest of the weather. On its own, because a record can be saved with sixteen things in it and no more.
 	 * span: how long this spell of weather is in all, 0 if somebody chose it. peak: how hard it gets. coming: it is dry, but a storm somebody asked for is on its way.
 	 */
-	private record Sky(boolean heatWave, int hail, int sand, int span, float peak, boolean thunder, boolean coming, int hurricane, boolean ice, int downpour) {
-		static final Sky CALM = new Sky(false, 0, 0, 0, 1, false, false, 0, false, 0);
+	private record Sky(boolean heatWave, int hail, int sand, int span, float peak, boolean thunder, boolean coming, int hurricane, boolean ice, int downpour, float soak, float might, float pace, float sandPace) {
+		static final Sky CALM = new Sky(false, 0, 0, 0, 1, false, false, 0, false, 0, 0, 1, 1, 1);
 		static final com.mojang.serialization.MapCodec<Sky> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
 			Codec.BOOL.optionalFieldOf("heat_wave", false).forGetter(Sky::heatWave),
 			Codec.INT.optionalFieldOf("hail", 0).forGetter(Sky::hail),
@@ -53,7 +54,11 @@ public class SeasonEngine {
 			Codec.BOOL.optionalFieldOf("coming", false).forGetter(Sky::coming),
 			Codec.INT.optionalFieldOf("hurricane", 0).forGetter(Sky::hurricane),
 			Codec.BOOL.optionalFieldOf("ice", false).forGetter(Sky::ice),
-			Codec.INT.optionalFieldOf("downpour", 0).forGetter(Sky::downpour)).apply(i, Sky::new));
+			Codec.INT.optionalFieldOf("downpour", 0).forGetter(Sky::downpour),
+			Codec.FLOAT.optionalFieldOf("soak", 0F).forGetter(Sky::soak),
+			Codec.FLOAT.optionalFieldOf("might", 1F).forGetter(Sky::might),
+			Codec.FLOAT.optionalFieldOf("pace", 1F).forGetter(Sky::pace),
+			Codec.FLOAT.optionalFieldOf("sand_pace", 1F).forGetter(Sky::sandPace)).apply(i, Sky::new));
 	}
 
 	private record Save(double year, double speed, double wind, int storm, boolean blizzard, double total, long wall, boolean asked, boolean severe, int tornado, int look, double since, boolean flurry, Sky sky) {
@@ -109,6 +114,10 @@ public class SeasonEngine {
 	private static boolean thunder;
 	/** Ticks until the hurricane is over. More than {@link Tempest#HURRICANE}: it is still to come. */
 	private static int hurricane;
+	/** How strong this hurricane is, and how fast it and the sandstorm run their course. 1 for those somebody asked for. */
+	private static float might = 1, pace = 1, sandPace = 1;
+	/** How wet the ground is from the rain of the last days, 0 to 1. */
+	private static float soak;
 	/** This storm is freezing rain. */
 	private static boolean ice;
 	/** Ticks left of a downpour somebody asked for in the jungles and savannas. dryDay: the day on which none comes there, because somebody chose other weather. */
@@ -157,6 +166,10 @@ public class SeasonEngine {
 		hurricane = s.sky.hurricane;
 		ice = s.sky.ice;
 		downpour = s.sky.downpour;
+		soak = s.sky.soak;
+		might = s.sky.might;
+		pace = s.sky.pace;
+		sandPace = s.sky.sandPace;
 		dryDay = -1;
 		Seasonal.forget();
 		Seasonal.learn(server.registryAccess());
@@ -189,8 +202,27 @@ public class SeasonEngine {
 		LATER.add(new Later(now + ticks, run));
 	}
 
-	private static double perTick() {
+	/** How far the calendar moves in a tick, in seasons. */
+	private static double calendarTick() {
 		return speed / (SeasonConfig.INSTANCE.daysPerYear * 24000) * 4;
+	}
+
+	/** Nature is a bit faster or slower than that, as the seasons of this year have it. */
+	private static double perTick() {
+		if (!SeasonConfig.INSTANCE.yearsDiffer) return calendarTick();
+		long season = (long) Math.floor(nature()), seed = overworld.getSeed();
+		return calendarTick() / (1 + Years.late(season + 1, seed) - Years.late(season, seed));
+	}
+
+	/** Seasons since the spring of the first year. */
+	private static double nature() {
+		return yearNumber() * 4 + year;
+	}
+
+	/** How long it is until this much more of the year has gone by, in Minecraft days. */
+	public static double daysUntil(double by) {
+		double real = SeasonConfig.INSTANCE.yearsDiffer && overworld != null ? Years.toCalendar(nature() + by, overworld.getSeed()) - Years.toCalendar(nature(), overworld.getSeed()) : by;
+		return real * SeasonConfig.INSTANCE.daysPerYear / 4;
 	}
 
 	/** Where it blows right now. On the whole it goes with the weather, and swings about that by itself, unless somebody chose it. */
@@ -201,10 +233,11 @@ public class SeasonEngine {
 	private static void publish() {
 		double a = Math.toRadians(heading());
 		boolean hails = hail > 0 && hail <= Weather.HAIL && raining;
-		float rain = !overworld.getLevelData().isRaining() ? 0 : hurricane > 0 ? Tempest.rain(hurricane) : Math.max(strength(), hails ? 0.85F : 0);
+		float rain = !overworld.getLevelData().isRaining() ? 0 : hurricane > 0 ? Tempest.rain(hurricane, might) : Math.max(strength(), hails ? 0.85F : 0);
 		SeasonClock.current = new SeasonClock(year, perTick(), (float) Math.cos(a), (float) Math.sin(a), blizzard && Weather.raging(span, strength(), peak), severe, fog, flurry && raining, rime,
-			hails, heatWave, sand > 0 && sand <= Weather.SAND, rain, coverNow(rain), chillNow(), Weather.dust(sand, overworld.getGameTime()), ice && raining, Tempest.force(hurricane), downpourNow(rain), flashesNow());
-		overworld.setAttached(SAVE, new Save(year, speed, wind, stormTimer, blizzard, total, wall, asked, severe, tornado, LOOK, since, flurry, new Sky(heatWave, hail, sand, span, peak, thunder, coming, hurricane, ice, downpour)));
+			hails, heatWave, sand > 0 && sand <= Weather.SAND, rain, coverNow(rain), chillNow(), Weather.dust(sand, overworld.getGameTime()), ice && raining, Tempest.force(hurricane, might), downpourNow(rain), flashesNow(),
+			SeasonConfig.INSTANCE.yearsDiffer ? (float) (Years.toCalendar(nature(), overworld.getSeed()) - nature()) : 0, soak);
+		overworld.setAttached(SAVE, new Save(year, speed, wind, stormTimer, blizzard, total, wall, asked, severe, tornado, LOOK, since, flurry, new Sky(heatWave, hail, sand, span, peak, thunder, coming, hurricane, ice, downpour, soak, might, pace, sandPace)));
 	}
 
 	/** The rain of jungles and savannas, or -1 if they have none of their own. */
@@ -230,7 +263,7 @@ public class SeasonEngine {
 
 	/** Will it rain when this dry spell is over? */
 	private static boolean stormComing() {
-		return coming || hurricane <= 0 && !asked && !raining && stormTimer > 0 && !Weather.parched(SeasonClock.current);
+		return coming || hurricane <= 0 && !asked && !raining && stormTimer > 0 && !Weather.parched(SeasonClock.current, mood());
 	}
 
 	private static float coverNow(float rain) {
@@ -252,7 +285,7 @@ public class SeasonEngine {
 		return Math.round((total - year) / 4 + 0.05);
 	}
 
-	/** What this winter or summer is like. See {@link Weather#mood}. */
+	/** What this season is like. See {@link Weather#mood}. */
 	private static int mood() {
 		return Weather.mood(SeasonClock.current, yearNumber(), overworld.getSeed());
 	}
@@ -275,20 +308,24 @@ public class SeasonEngine {
 		flurry = false;
 		tornado = -1;
 		asked = false;
+		soak = 0;
 		if (!SeasonClock.current.freezing(64)) blizzard = false;
 		sync();
 	}
 
 	/** Moves the calendar on by this many Minecraft ticks at once. Chunks catch up as they are seen. */
 	public static void skip(double ticks) {
-		year = SeasonClock.wrap(year + ticks * perTick());
-		total += ticks * perTick();
+		double by = ticks * calendarTick();
+		if (SeasonConfig.INSTANCE.yearsDiffer) by = Math.max(0, Years.toNature(Years.toCalendar(nature(), overworld.getSeed()) + by, overworld.getSeed()) - nature());
+		year = SeasonClock.wrap(year + by);
+		total += by;
 		settleDown();
 		stormTimer = 0;
 		severe = false;
 		flurry = false;
 		tornado = -1;
 		asked = false;
+		soak = 0;
 		blizzard = false;
 		// Whole days only, so the sun is where you left it.
 		if (overworld.getGameRules().get(GameRules.ADVANCE_TIME)) overworld.setDayTime(overworld.getDayTime() + (long) (ticks / 24000) * 24000);
@@ -304,6 +341,7 @@ public class SeasonEngine {
 		peak = 1;
 		hail = sand = 0;
 		hurricane = 0;
+		might = pace = 1;
 		ice = false;
 	}
 
@@ -430,6 +468,7 @@ public class SeasonEngine {
 	/** The deserts have their own weather, so the rest of the sky stays as it is. */
 	public static void setSandstorm() {
 		sand = Weather.SAND;
+		sandPace = 1;
 		sync();
 	}
 
@@ -476,7 +515,7 @@ public class SeasonEngine {
 		tornado = -1;
 		hurricane = Tempest.HURRICANE + ahead;
 		stormTimer = hurricane;
-		level.setWeatherParameters(hurricane + 200, 0, false, false);
+		level.setWeatherParameters(hurricane * 2 + 200, 0, false, false);
 		sync();
 		LivingSeasons.LOG.info("A hurricane is on its way");
 	}
@@ -484,12 +523,12 @@ public class SeasonEngine {
 	/** One tick of a hurricane. */
 	private static void blow(ServerLevel level) {
 		if (!SeasonConfig.INSTANCE.hurricanes || SeasonClock.current.freezing(66)) hurricane = 1;
-		stormTimer = --hurricane;
-		float force = Tempest.force(hurricane);
-		boolean wet = Tempest.rain(hurricane) > 0, lightning = wet && force > 0.75F;
+		stormTimer = hurricane = Weather.less(hurricane, pace, now);
+		float force = Tempest.force(hurricane, might);
+		boolean wet = Tempest.rain(hurricane, might) > 0, lightning = wet && force > 0.75F;
 		if (wet != level.getLevelData().isRaining() || lightning != level.getLevelData().isThundering()) {
 			raining = wet;
-			level.setWeatherParameters(wet ? 0 : hurricane + 200, wet ? hurricane + 200 : 0, wet, lightning);
+			level.setWeatherParameters(wet ? 0 : hurricane * 2 + 200, wet ? hurricane * 2 + 200 : 0, wet, lightning);
 			sync();
 		}
 		// After it a dry spell comes.
@@ -503,14 +542,18 @@ public class SeasonEngine {
 	private static void season(ServerLevel level) {
 		if (hurricane > 0 || !SeasonConfig.INSTANCE.hurricanes || speed <= 0 || !level.getGameRules().get(GameRules.ADVANCE_WEATHER)) return;
 		double at = Tempest.hurricaneAt(yearNumber(), level.getSeed());
-		if (at >= 0 && year >= at && year - perTick() < at) brewHurricane(level, Tempest.BREWS);
+		if (at >= 0 && year >= at && year - perTick() < at) {
+			brewHurricane(level, Tempest.BREWS);
+			might = Tempest.mightAt(yearNumber(), level.getSeed());
+			pace = Tempest.paceAt(yearNumber(), level.getSeed());
+		}
 	}
 
 	/** Millibars here, this many ticks from now if nothing unforeseen happens. */
 	public static double pressure(ServerLevel level, BlockPos at, int ahead) {
 		long time = level.getGameTime() + ahead;
 		if (level.dimension() != net.minecraft.world.level.Level.OVERWORLD || overworld != level) return Tempest.pressure(0, 0);
-		if (hurricane > 0) return Tempest.pressure(time, Tempest.hollow(Math.max(0, hurricane - ahead)));
+		if (hurricane > 0) return Tempest.pressure(time, Tempest.hollow((int) Math.max(0, hurricane - ahead * pace), might));
 		if (Seasonal.tropic(level.getBiome(at).value())) {
 			double most = SeasonClock.current.downpour();
 			// What the afternoon will bring.
@@ -645,7 +688,12 @@ public class SeasonEngine {
 		SeasonConfig config = SeasonConfig.INSTANCE;
 		boolean was = SeasonClock.current.hail() || SeasonClock.current.sandstorm(), hot = heatWave;
 		if (hail > 0) hail = level.getLevelData().isRaining() && config.hail && !SeasonClock.current.freezing(66) ? hail - 1 : 0;
-		if (sand > 0) sand = config.sandstorms ? sand - 1 : 0;
+		// It begins. Some hail is over in half a minute.
+		if (hail == Weather.HAIL) hail = (int) (Weather.HAIL * (0.35 + 0.65 * level.random.nextDouble()));
+		if (sand > 0) sand = config.sandstorms ? Weather.less(sand, sandPace, SeasonEngine.now) : 0;
+		// The ground takes up the rain within half a day, and dries out within two or three, or one in a heat wave.
+		float rain = SeasonClock.current.rain();
+		soak = (float) Math.clamp(soak + Math.max(1, speed) * (rain > 0 ? rain / 10000.0 : (heatWave ? -2 : -1) / 60000.0), 0, 1);
 		if (heatWave && (!config.summerHeat || level.getLevelData().isRaining() || !Weather.hotMonths(SeasonClock.current))) heatWave = false;
 		boolean now = hail > 0 && hail <= Weather.HAIL || sand > 0 && sand <= Weather.SAND;
 		if (was != now || hot != heatWave) sync();
@@ -683,7 +731,7 @@ public class SeasonEngine {
 			blow(level);
 			return;
 		}
-		boolean fresh = stormTimer <= 0, driedUp = !asked && wet && Weather.parched(clock) && stormTimer > 200;
+		boolean fresh = stormTimer <= 0, driedUp = !asked && wet && Weather.parched(clock, mood()) && stormTimer > 200;
 		if (driedUp) stormTimer = 200;
 		if (--stormTimer > 0) {
 			// The wind turns before the storm comes, and thunder joins in only when it is at its worst.
@@ -716,7 +764,10 @@ public class SeasonEngine {
 		// By how long it really lasts, for that is shorter when time runs fast.
 		Weather.Spell real = new Weather.Spell(spell.wet(), spell.thunder(), spell.blizzard(), spell.flurry(), stormTimer);
 		hail = SeasonConfig.INSTANCE.hail ? Weather.hail(clock, real, level.random) : 0;
-		if (sand <= 0 && SeasonConfig.INSTANCE.sandstorms) sand = Weather.sandstorm(real, level.random);
+		if (sand <= 0 && SeasonConfig.INSTANCE.sandstorms) {
+			sand = Weather.sandstorm(real, level.random);
+			sandPace = 0.5F + 1.2F * level.random.nextFloat();
+		}
 		ice = SeasonConfig.INSTANCE.iceStorms && Tempest.iceStorm(clock, spell, level.random);
 		if (ice) flurry = false;
 		asked = false;
@@ -785,7 +836,7 @@ public class SeasonEngine {
 		if (!CatchUp.inReach(level, chunk) || CatchUp.behind(chunk)) return;
 		Dunes.awake(level, chunk);
 		Hail.chunk(level, chunk);
-		Damp.chunk(level, chunk, Tempest.surge(hurricane), SeasonClock.current.hurricane());
+		Damp.chunk(level, chunk, Tempest.surge(hurricane, might), SeasonClock.current.hurricane());
 		long turn = level.getGameTime() + chunk.getPos().x * 7L + chunk.getPos().z * 5L;
 		if (turn % TIDY_EVERY == 0) {
 			int n = (int) (turn / TIDY_EVERY & 255);
@@ -982,13 +1033,17 @@ public class SeasonEngine {
 		return !Seasonal.is(biome) && !biome.hasPrecipitation();
 	}
 
-	/** What this year has in store, for summer from spring on and for winter from fall on. */
+	private static final String[][] MOODS = {{"rainy spring", "dry spring"}, {"cool, rainy summer", "hot, dry summer"}, {"wet fall", "dry, golden fall"}, {"mild winter", "harsh winter"}};
+
+	/** What this year has in store, for summer from spring on and for winter from fall on, and how the season there is now has turned out. */
 	private static String years(SeasonClock c) {
-		boolean winter = c.month() >= 6, already = c.month() / 3 % 2 == 1;
-		int mood = Weather.mood(winter, yearNumber(), overworld.getSeed());
-		if (mood == 0) return "";
-		String what = winter ? mood > 0 ? "harsh winter" : "mild winter" : mood > 0 ? "hot, dry summer" : "cool, rainy summer";
-		return "\n\n" + (already ? "It is a " + what + " this year." : "The signs point to a " + what + ".");
+		int season = c.month() / 3, mood = Weather.mood(season, yearNumber(), overworld.getSeed()), ahead = season % 2 == 1 ? 0 : Weather.mood(season + 1, yearNumber(), overworld.getSeed());
+		long days = SeasonConfig.INSTANCE.yearsDiffer ? Math.round(Years.late((long) Math.floor(nature()), overworld.getSeed()) * 365 / 4) : 0;
+		String out = "";
+		if (Math.abs(days) > 2) out += "\n\n" + Season.values()[season].display() + " came " + Math.abs(days) + " days " + (days > 0 ? "late." : "early.");
+		if (mood != 0) out += "\n\nIt is a " + MOODS[season][mood > 0 ? 1 : 0] + " this year.";
+		if (ahead != 0) out += "\n\nThe signs point to a " + MOODS[season + 1][ahead > 0 ? 1 : 0] + ".";
+		return out;
 	}
 
 	public static String status(ServerLevel level, BlockPos at) {

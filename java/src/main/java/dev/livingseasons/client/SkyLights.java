@@ -23,8 +23,8 @@ import org.joml.Quaternionf;
 import java.util.Arrays;
 
 /**
- * A rainbow when the rain is over, and northern lights on winter nights. Both are particles that stay where they are in the
- * sky however far you walk, like the sun does.
+ * A rainbow when the rain is over, and northern lights on winter nights. The lights stay where they are in the sky however far
+ * you walk, like the sun does. A rainbow stands in one place in the world.
  */
 public abstract class SkyLights extends SingleQuadParticle {
 	/** Two curtains, each so many pieces long and high. */
@@ -33,6 +33,11 @@ public abstract class SkyLights extends SingleQuadParticle {
 	private static final double PIECE = 15, FAR = 92;
 	/** Ticks a rainbow stays. */
 	private static final int LASTS = 2400;
+
+	/** How far off a rainbow stands, in blocks, and its size and how deep its middle lies below you, both for each block of that. */
+	private static final double AWAY = 200, WIDTH = 1.35, SUNK = 0.68;
+	/** Where it stands, until it has faded. */
+	private static Vec3 bow;
 
 	private static float rainbow, aurora;
 	private static int left;
@@ -49,6 +54,7 @@ public abstract class SkyLights extends SingleQuadParticle {
 			shownIn = level;
 			Arrays.fill(SHOWN, null);
 			rainbow = aurora = left = 0;
+			bow = null;
 			wet = false;
 		}
 		Vec3 eye = mc.gameRenderer.getMainCamera().position();
@@ -66,6 +72,12 @@ public abstract class SkyLights extends SingleQuadParticle {
 		boolean day = time > 500 && time < 11500;
 		rainbow = Mth.approach(rainbow, here && day && left > 0 && rain < 0.7F && !clock.freezing(at.getY()) ? 1 : 0, 0.008F);
 		aurora = Mth.approach(aurora, here && Seasonal.is(level.getBiome(at).value()) && Weather.aurora(clock, level.getDayTime()) ? Weather.auroraAt(level.getDayTime()) * (1 - rain) * (1 - Ambience.veil()) : 0, 0.005F);
+		if (rainbow <= 0) bow = null;
+		else if (bow == null) {
+			// One big bow opposite the sun.
+			double a = time / 12000.0 * Math.PI, x = -Math.cos(a), z = -Math.sin(a) * Math.max(0.25, Math.cos(clock.noonSun())), flat = Math.hypot(x, z);
+			bow = new Vec3(eye.x + x / flat * AWAY, eye.y - AWAY * SUNK, eye.z + z / flat * AWAY);
+		}
 		ticks++;
 		for (int i = 0; i < SHOWN.length; i++) {
 			if ((i == 0 ? rainbow : aurora) <= 0) continue;
@@ -78,6 +90,11 @@ public abstract class SkyLights extends SingleQuadParticle {
 	public static void rainbowNow() {
 		left = LASTS;
 		rainbow = 1;
+	}
+
+	/** For tests: where it stands, or null. */
+	public static Vec3 rainbowAt() {
+		return bow;
 	}
 
 	/** For tests: at full strength at once. */
@@ -129,7 +146,7 @@ public abstract class SkyLights extends SingleQuadParticle {
 		return Layer.TRANSLUCENT;
 	}
 
-	/** One big bow opposite the sun. The lower the sun, the higher it stands. */
+	/** One big bow opposite the sun. */
 	static class Rainbow extends SkyLights {
 		Rainbow(ClientLevel level, double x, double y, double z, int number, SpriteSet sprites) {
 			super(level, x, y, z, number, sprites, 0, 0);
@@ -142,13 +159,14 @@ public abstract class SkyLights extends SingleQuadParticle {
 
 		@Override
 		public void extract(QuadParticleRenderState state, Camera camera, float partial) {
-			double a = Math.floorMod(level.getDayTime(), 24000L) / 12000.0 * Math.PI, lean = Math.cos(SeasonClock.current.noonSun());
-			double dx = -Math.cos(a), dz = -Math.sin(a) * Math.max(0.25, lean), flat = Math.hypot(dx, dz), far = FAR * reach(FAR);
-			dx /= flat;
-			dz /= flat;
-			quadSize = (float) (far * 0.9);
-			setAlpha(rainbow * (1 - Ambience.haze()));
-			extractRotatedQuad(state, new Quaternionf().rotationY((float) Math.atan2(-dx, -dz)), (float) (dx * far), (float) (-far * Math.min(0.35, 0.4 * Math.sin(a))), (float) (dz * far), partial);
+			if (bow == null) return;
+			Vec3 to = bow.subtract(camera.position());
+			// Drawn nearer and smaller, so that even its ends are this side of the fog. To the eye it is the same.
+			double flat = Math.hypot(to.x, to.z), k = Math.min(1, Minecraft.getInstance().options.getEffectiveRenderDistance() * 16 * 0.55 / Math.max(1, flat));
+			quadSize = (float) (AWAY * WIDTH * k);
+			// Nobody gets to the end of a rainbow: it fades before you are there.
+			setAlpha(rainbow * (1 - Ambience.haze()) * (float) Math.clamp((flat / AWAY - 0.25) / 0.25, 0, 1));
+			extractRotatedQuad(state, new Quaternionf().rotationY((float) Math.atan2(-to.x, -to.z)), (float) (to.x * k), (float) (to.y * k), (float) (to.z * k), partial);
 		}
 
 		static ParticleProvider<SimpleParticleType> provider(SpriteSet sprites) {

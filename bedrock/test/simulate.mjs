@@ -102,7 +102,7 @@ const names = (o) => new Proxy(o, { get: (t, k) => t[k] ?? k }), items = new Set
 class Plain { setFloat() {} setColorRGB() {} setColorRGBA() {} setVector3() {} }
 class Volume { constructor(from, to) { Object.assign(this, { from, to }); } }
 globalThis.mc = { world, system, ItemStack, BlockPermutation: { resolve: (id, st) => new Perm(id, { ...st }) }, BlockTypes: { getAll: () => [...Object.keys(blocks), "minecraft:oak_leaves", "minecraft:oak_log", "minecraft:stone", "minecraft:lightning_rod"].map((id) => ({ id })), get: (id) => ({ id }) },
-  ItemTypes: { get: (id) => (id.startsWith("minecraft:") || items.has(id) ? { id } : undefined) }, BlockVolume: Volume, MolangVariableMap: Plain, Player: Plain,
+  ItemTypes: { get: (id) => (id.startsWith("minecraft:") || items.has(id) ? { id } : undefined) }, BlockVolume: Volume, MolangVariableMap: class { values = {}; setFloat(k, v) { this.values[k] = v; } setVector3(k, v) { this.values[k] = v; } setColorRGB() {} setColorRGBA() {} }, Player: Plain,
   LocationInUnloadedChunkError: class extends Error {},
   ...Object.fromEntries(["ButtonState", "CommandPermissionLevel", "CustomCommandParamType", "CustomCommandStatus", "EquipmentSlot", "GameMode", "InputButton", "PlayerPermissionLevel"].map((n) => [n, names({})])) };
 let failed = 0, warned = 0;
@@ -187,6 +187,17 @@ const tell = (id, message) => system.afterEvents.scriptEventReceive.fire({ id, m
   const thunder = { wet: true, thunder: true, length: 9000 }, dry = { wet: false, thunder: false, length: 9000 };
   ok(about(dice(() => Weather.hail(in_(4), thunder)), 0.3) && !dice(() => Weather.hail(in_(7), thunder)) && !dice(() => Weather.hail(in_(4), dry)), "three in ten summer thunderstorms bring hail, and none in fall");
   ok(about(dice(() => Weather.heatWave(in_(5), dry)), 0.3) && !dice(() => Weather.heatWave(in_(1), dry)), "three in ten dry spells in August are a heat wave, none in April");
+  {
+    const C = await load("clock"), T = await load("tempest"), W2 = Weather, seed = 77, out = [];
+    let least = 9, most = -9, back = 0, prev = -9; for (let n = 0; n < 400; n += 0.01) { const c = C.toCalendar(n, seed); if (c <= prev) back++; prev = c; out.push(Math.abs(C.toNature(c, seed) - n)); const l = C.late(Math.floor(n), seed); least = Math.min(least, l); most = Math.max(most, l); }
+    ok(!back && Math.max(...out) < 1e-6 && least < -0.12 && most > 0.12 && least >= -0.2 && most <= 0.2, "seasons come early and late, and the calendar never runs backwards", [least, most, back]);
+    const moods = [0, 1, 2, 3].map((s) => { const n = [0, 0, 0]; for (let y = 0; y < 2000; y++) n[W2.moodOf(s, y, seed) + 1]++; return n; }); ok(moods.every((n) => Math.abs(n[0] - 500) < 100 && Math.abs(n[2] - 500) < 100), "every season has its own good and bad years", moods);
+    const aug = in_(5), falls = (m) => { let wet = 0, all = 0, was = false; for (let i = 0; i < 3000; i++) { const s = W2.next(aug, was, false, true, -1, m); was = s.wet; all += s.length; if (was) wet += s.length; } return wet / all; }, rainy = falls(-1); ok(!falls(0) && !falls(1) && rainy > 0.01 && rainy < 0.12, "a rainy summer has a few showers in August, others none", rainy);
+    const soaked = new C.Clock(1.8, 0, 1); const dryness = soaked.drought(); soaked.soak = 1; ok(dryness > 0.95 && soaked.drought() < 0.25, "rain ends the drought for a while", [dryness, soaked.drought()]);
+    const shape = (span) => [0.1, 0.2, 0.3, 0.5, 0.7, 0.8, 0.9].map((a) => W2.strength(span, span * (1 - a), 1)), a = shape(9000), b = shape(9700); ok(a.some((v, i) => Math.abs(v - b[i]) > 0.1), "no two storms rise and fall alike", [a, b]);
+    let t = 0, left = 5000; while (left > 0) left = W2.less(left, 1.6, t++); ok(Math.abs(t - 3125) < 3, "a fast one is over sooner", t);
+    const mights = Array.from({ length: 300 }, (_, y) => T.mightAt(y, seed)); ok(Math.min(...mights) < 0.55 && Math.max(...mights) > 0.95 && T.force(T.HURRICANE * 0.4, 0.5) < T.force(T.HURRICANE * 0.4) - 0.2 && T.surge(T.HURRICANE / 2, 0.5) === 7, "hurricanes are weak and strong");
+  }
   ok(about(dice(() => Weather.sandstorm(dry)), 0.2), "one spell in five stirs up the desert");
   const nights = Array.from({ length: 2000 }, (_, i) => Weather.aurora(in_(10), i * 24000 + 18000)).filter(Boolean).length / 2000; ok(about(nights, 0.4) && !Weather.aurora(in_(4), 18000), "northern lights on four winter nights in ten", nights);
   // Thermometer
@@ -234,7 +245,13 @@ const tell = (id, message) => system.afterEvents.scriptEventReceive.fire({ id, m
   const crop = (n, x = 3, z = 3, id = "minecraft:wheat") => { grid.set(`${x},${TOP},${z}`, new Perm("minecraft:farmland", {})); grid.set(`${x},${TOP + 1},${z}`, new Perm(id, { growth: n })); W.forget(x, z); }, stage = (x = 3, z = 3) => new Block({ x, y: TOP + 1, z }).permutation.getState("growth");
   crop(5); Hail.beat(3, 3); ok(stage() === 4, "it beats down crops", stage()); grid.set(`3,${TOP + 5},3`, stone); W.forget(3, 3); Hail.beat(3, 3); ok(stage() === 4, "but not under a roof"); grid.delete(`3,${TOP + 5},3`);
   // The rain is over
-  shown.clear(); Engine.setStorm(true, false); go(3); Engine.setStorm(false, false); time = 5000; go(400); ok(shown.has("ls:rainbow"), "a rainbow follows the rain"); ok(Sky.bowAt(50) === 0 && Sky.bowAt(1000) === 1 && Sky.bowAt(3000) === 0, "and goes again");
+  shown.clear(); Engine.setStorm(true, false); go(3); Engine.setStorm(false, false); time = 5000; go(400); ok(shown.has("ls:rainbow"), "a rainbow follows the rain");
+  {
+    const was = player.location, spots = [], old = player.spawnParticle; player.spawnParticle = (id, at, m) => { if (id === "ls:rainbow") { const v = Object.fromEntries(Object.entries(m.values ?? m.v ?? m).map(([k, x]) => [k.replace("variable.", ""), x])); spots.push([at.x + v.ox, at.y + v.oy, at.z + v.oz, v.r]); } };
+    for (let i = 0; i < 6; i++) { player.location = { x: was.x + i * 7, y: was.y, z: was.z - i * 5 }; time += 200; go(20); } player.location = was; player.spawnParticle = old;
+    ok(spots.length >= 5 && spots.every((s) => s.every((v, i) => Math.abs(v - spots[0][i]) < 1e-6)), "it stays in one place while you walk", spots.slice(0, 2));
+  }
+   ok(Sky.bowAt(50) === 0 && Sky.bowAt(1000) === 1 && Sky.bowAt(3000) === 0, "and goes again");
   shown.clear(); time = 15000; go(400); ok(shown.has("ls:firefly"), "fireflies come out at night");
   // Crops out of their months
   let grew = 0; sets(1); go(400); for (let i = 0; i < 400; i++) { crop(2); Winter.hold(0, TOP, 0); crop(3); Winter.hold(0, TOP, 0); if (stage() === 3) grew++; crop(0); Winter.hold(0, TOP, 0); } ok(grew > 60 && grew < 140, "in April a quarter of what wheat grows is kept", grew / 400);
@@ -268,7 +285,7 @@ const tell = (id, message) => system.afterEvents.scriptEventReceive.fire({ id, m
     for (let i = 0; i < 50; i++) { Engine.setStorm(false, false); Engine.callStorm(); if (now.clock.cover < 0.05) break; time += 24000; }
     Engine.setStorm(false, false); ok(Engine.callStorm() && !now.storm && now.clock.cover < 0.05, "a storm asked for does not start at once");
     go(300); const half = now.clock.cover; go(290); ok(!now.storm && half > 0.3 && half < 0.7 && now.clock.cover > 0.95, "first the clouds gather", [half, now.clock.cover]); go(20); const first = now.clock.rain; go(2500); const worst = now.clock.rain; go(3300); const last = now.clock.rain;
-    ok(first > 0 && first < 0.3 && worst > 0.95 && last > 0 && last < 0.35, "it drizzles, pours and lets up again", [first, worst, last]); go(300); ok(!now.storm, "and then it is over"); ok(Engine.callStorm() && (Engine.setStorm(false, false), go(700), !now.storm), "clear skies call it off");
+    ok(first > 0 && first < 0.3 && worst > 0.65 && last > 0 && last < 0.35, "it drizzles, pours and lets up again", [first, worst, last]); go(300); ok(!now.storm, "and then it is over"); ok(Engine.callStorm() && (Engine.setStorm(false, false), go(700), !now.storm), "clear skies call it off");
     Engine.setStorm(true, false); ok(!Engine.callStorm() && now.clock.rain === 1, "while it rains it goes on"); world.gameRules.doWeatherCycle = false; Engine.setStorm(false, false); ok(!Engine.callStorm() && now.storm, "with the weather standing still it is there at once"); Engine.setStorm(false, false);
   }
   // Firebreaks
@@ -428,6 +445,14 @@ const tell = (id, message) => system.afterEvents.scriptEventReceive.fire({ id, m
     calm(); ok(Math.abs(Far.sunAt(6000)[1] - 1) < 0.02 && Far.sunAt(1000)[0] > 0.8 && Far.sunAt(11000)[0] < -0.8, "the sun is where the game has it", Far.sunAt(6000)); shown.clear(); Engine.setYear(1.8); for (let i = 0; i < 20; i++) { time = 18000; go(100); } ok(shown.has("ls:shooting_star"), "shooting stars in August");
     for (const k of ["iceStorms", "icicles", "mud", "thunder", "rainySeason", "hurricanes", "skySigns"]) ok(config[k] === true, `${k} has a switch`);
     grid.clear(); [dim.getBiome, dim.isChunkLoaded, player.location, land, time, health.currentValue, system.currentTick] = was; W.forgetNear(0, 0, 60); calm(); intervals.splice(0); intervals.push(...idle);
+  }
+  {
+    Engine.setSpeed(1);
+    // Nine years, one day at a time: nature may hurry or dawdle, the calendar on the wall never does.
+    const day = () => { const c = now.clock; return wrap_(c.year + c.early) / 4 * 365; }, wrap_ = (y) => ((y % 4) + 4) % 4, days = config.daysPerYear, lengths = []; let worst = 0, had = day(), since = 0, season = Math.floor(now.clock.year);
+    for (let i = 0; i < days * 9; i++) { Engine.skip(1); const d = day(); worst = Math.max(worst, Math.abs(((d - had + 365) % 365) - 365 / days)); had = d; since++; const s = Math.floor(now.clock.year); if (s !== season) { lengths.push(since); since = 0; season = s; } }
+    const real = lengths.slice(1); ok(worst < 0.01 && Math.max(...real) - Math.min(...real) > days * 0.04, "the calendar goes day by day, and the seasons differ in length", [worst, real]);
+    config.yearsDiffer = false; Engine.skip(1); ok(now.clock.early === 0, "and there is a switch for that"); config.yearsDiffer = true; Engine.setSpeed(0);
   }
   // Every particle and fog the scripts name is there.
   const names_ = new Set([...readdirSync(join(pack, "../resource/particles")).map((f) => JSON.parse(readFileSync(join(pack, "../resource/particles", f))).particle_effect.description.identifier), ...readdirSync(join(pack, "../resource/fogs")).map((f) => JSON.parse(readFileSync(join(pack, "../resource/fogs", f)))["minecraft:fog_settings"].description.identifier)]);

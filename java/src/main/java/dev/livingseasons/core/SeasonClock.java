@@ -12,10 +12,11 @@ package dev.livingseasons.core;
  * rain: how hard it rains or snows, 0 when it is dry to 1. cover: how much of the sky is clouded over, 0 to 1. chill: how many °C warmer than usual these days are, below 0 for colder.
  * hail: it is hailing where it rains. heatWave: a few days hotter than the rest. sandstorm: the deserts are full of flying sand. dust: how thick it is, 0 to 1.
  * ice: the rain freezes to whatever it falls on. hurricane: how hard one blows, 0 when there is none; next to nothing in its eye.
+ * early: how far the calendar is ahead of nature, in seasons, below 0 when everything comes early this year. soak: how wet the ground is from the rain of the last days, 0 to 1.
  * downpour: how hard it rains in jungles and savannas, which have a weather of their own, or -1 if they go along with everybody else's. flashes: how close the lightning of a thunderstorm is, 0 for none.
  */
 public record SeasonClock(double year, double yearPerTick, float windX, float windZ, boolean blizzard, boolean severe, float fog, boolean flurry, float rime, boolean hail, boolean heatWave, boolean sandstorm, float rain, float cover, float chill, float dust,
-	boolean ice, float hurricane, float downpour, float flashes) {
+	boolean ice, float hurricane, float downpour, float flashes, float early, float soak) {
 	/** Is the ground frozen at this height? The edge is a clean line that comes down from the peaks in winter and goes back up in spring, all gone by a tenth of it. */
 	public boolean frosty(double y) {
 		return year < 1 ? year < 0.02 + 0.06 * Math.clamp((y - 66) / 110.0, 0, 1) : localYear(y) >= 2.9;
@@ -23,6 +24,11 @@ public record SeasonClock(double year, double yearPerTick, float windX, float wi
 
 	public SeasonClock(double year, double yearPerTick, float windX, float windZ, boolean blizzard, boolean severe, float fog, boolean flurry, float rime, boolean hail, boolean heatWave, boolean sandstorm, float rain, float cover, float chill, float dust) {
 		this(year, yearPerTick, windX, windZ, blizzard, severe, fog, flurry, rime, hail, heatWave, sandstorm, rain, cover, chill, dust, false, 0, -1, 0);
+	}
+
+	public SeasonClock(double year, double yearPerTick, float windX, float windZ, boolean blizzard, boolean severe, float fog, boolean flurry, float rime, boolean hail, boolean heatWave, boolean sandstorm, float rain, float cover, float chill, float dust,
+		boolean ice, float hurricane, float downpour, float flashes) {
+		this(year, yearPerTick, windX, windZ, blizzard, severe, fog, flurry, rime, hail, heatWave, sandstorm, rain, cover, chill, dust, ice, hurricane, downpour, flashes, 0, 0);
 	}
 
 	/** In the middle of a hurricane, where the sun shines. */
@@ -70,9 +76,9 @@ public record SeasonClock(double year, double yearPerTick, float windX, float wi
 	public static final String[] MONTHS = {"March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "January", "February"};
 	private static final int[] DAYS = {31, 30, 31, 30, 31, 31, 30, 31, 30, 31, 31, 28};
 
-	/** Calendar date, with spring starting on 1 March. */
+	/** The date on the wall. Nature may be some days ahead of it or behind, see {@link Years}. */
 	public String date() {
-		int day = dayOfYear(), m = 0;
+		int day = Math.min(364, (int) (wrap(year + early) / 4 * 365)), m = 0;
 		while (day >= DAYS[m]) day -= DAYS[m++];
 		return (day + 1) + " " + MONTHS[m];
 	}
@@ -193,10 +199,10 @@ public record SeasonClock(double year, double yearPerTick, float windX, float wi
 		return l >= 2.88 || l < 0.12;
 	}
 
-	/** 0..1 how yellow and flammable the grass is: a little from early July on, between the storms, most in August, and over by the middle of September. */
+	/** 0..1 how yellow and flammable the grass is. Rain of the last days keeps it green. Without any: a little from early July on, between the storms, most in August, and over by the middle of September. */
 	public double drought() {
 		double yr = wrap(year);
-		return yr > 1 && yr < 2.2 ? Math.max(0.4 * ramp(yr, 1.34, 1.42), ramp(yr, 1.6, 1.75)) * (1 - ramp(yr, 2, 2.2)) : 0;
+		return yr > 1 && yr < 2.2 ? Math.max(0.4 * ramp(yr, 1.34, 1.42), ramp(yr, 1.6, 1.75)) * (1 - ramp(yr, 2, 2.2)) * (1 - 0.85 * soak) : 0;
 	}
 
 	/** How hot the sun is on people: 0 for most of the year, 1 in August, 2 in a heat wave. */
@@ -215,7 +221,7 @@ public record SeasonClock(double year, double yearPerTick, float windX, float wi
 	}
 
 	public SeasonClock advance(double ticks) {
-		return new SeasonClock(wrap(year + yearPerTick * ticks), yearPerTick, windX, windZ, blizzard, severe, fog, flurry, rime, hail, heatWave, sandstorm, rain, cover, chill, dust, ice, hurricane, downpour, flashes);
+		return new SeasonClock(wrap(year + yearPerTick * ticks), yearPerTick, windX, windZ, blizzard, severe, fog, flurry, rime, hail, heatWave, sandstorm, rain, cover, chill, dust, ice, hurricane, downpour, flashes, early, soak);
 	}
 
 	/** Cheap deterministic noise, used so colours and drops look patchy rather than uniform. */

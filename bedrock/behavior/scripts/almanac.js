@@ -1,13 +1,13 @@
 import { rainySeason } from "./tempest.js";
 import { EquipmentSlot, system, world } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
-import { Clock, MONTHS, now, wrap } from "./clock.js";
+import { Clock, now, wrap } from "./clock.js";
 import { config } from "./config.js";
 import * as W from "./world.js";
 import * as Crops from "./crops.js";
 import * as Survive from "./survive.js";
 import * as Goals from "./goals.js";
-import { players, forecast } from "./engine.js";
+import { daysUntil, players, forecast } from "./engine.js";
 import { leftOf, underRoof, byFire, rowTaken } from "./warmth.js";
 import { freshness } from "./heat.js";
 
@@ -93,11 +93,11 @@ export function tick() {
 // ---------------------------------------------------------------- what the book says
 
 /** Minecraft days until the ground freezes here, or thaws. */
-export function coming(clock, y) {
-  const frozen = clock.freezing(y), days = config.daysPerYear / 4;
+export function coming(clock, y, days = (by) => (by * config.daysPerYear) / 4) {
+  const frozen = clock.freezing(y);
   for (let by = 0.005; by < 4; by += 0.005) {
     if (new Clock(wrap(clock.year + by)).freezing(y) === frozen) continue;
-    const n = Math.max(1, Math.round(by * days));
+    const n = Math.max(1, Math.round(days(by)));
     return `The frost ${frozen ? "ends" : "comes"} in ${n} day${n === 1 ? "" : "s"}.`;
   }
   return frozen ? "Up here it is always winter." : "It never freezes here.";
@@ -108,12 +108,12 @@ const names = (all) => all.join(", ") || "Nothing";
 
 export function pages(p) {
   const clock = now.clock, { x, y, z } = p.location, at = [Math.floor(x), Math.floor(y), Math.floor(z)], t = temperature(p), month = clock.month();
-  const seasons = (W.climate(...at) & 3) > 0, today = [`§l${clock.date()}§r, ${clock.stage()}`, `${Math.round(t)} °C / ${fahrenheit(t)} °F`, seasons ? coming(clock, at[1]) : W.climate(...at) & W.TROPIC && clock.downpour >= 0 ? (rainySeason(clock) ? "It is the rainy season, until November." : "It is the dry season, until May.") : "This land has no winter.", forecast(p)];
+  const seasons = (W.climate(...at) & 3) > 0, today = [`§l${clock.date()}§r, ${clock.stage()}`, `${Math.round(t)} °C / ${fahrenheit(t)} °F`, seasons ? coming(clock, at[1], daysUntil) : W.climate(...at) & W.TROPIC && clock.downpour >= 0 ? (rainySeason(clock) ? "It is the rainy season, until November." : "It is the dry season, until May.") : "This land has no winter.", forecast(p)];
   if (!seasons) return today.join("\n\n");
   // Winter grows nothing at all, whatever the settings say about the rest of the year.
   const growing = month < 9 ? Crops.all().filter((c) => !config.cropSeasons || Crops.inSeason(c, month)).map(Crops.nameOf) : [];
   const cold = Survive.harsh() > 0 && clock.freezing(at[1]), young = cold ? [] : ANIMALS.filter((a) => !config.breedingSeasons || Survive.inSeason(a, month)).map(nameOf);
-  today.push(`§lIn ${MONTHS[month]}§r\nGrowing well: ${names(growing)}\nHaving young: ${names(young)}`);
+  today.push(`§lAt this time of year§r\nGrowing well: ${names(growing)}\nHaving young: ${names(young)}`);
   if (config.cropSeasons) today.push("§lWhen to sow§r\n" + Crops.all().map((c) => `${Crops.nameOf(c)}: ${Crops.when(c)}`).join("\n"));
   if (config.breedingSeasons) today.push("§lWhen animals have young§r\n" + ANIMALS.map((a) => `${nameOf(a)}: ${Survive.mating(a)}`).join("\n"));
   return today.join("\n\n");

@@ -46,6 +46,7 @@ const SWITCHES = [
   ["thunder", "Far thunder, and danger on hilltops and open water in a thunderstorm"],
   ["rainySeason", "Rainy season in jungles and savannas, from May to October"],
   ["hurricanes", "Hurricanes, about every second year in late summer (low coasts flood)"],
+  ["yearsDiffer", "No two years alike: every season comes up to 18 days early or late"],
   ["skySigns", "Heat shimmer, a ring around the sun before snow, shooting stars"],
 ];
 
