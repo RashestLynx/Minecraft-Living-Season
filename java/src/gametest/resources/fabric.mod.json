@@ -6,7 +6,8 @@
   "environment": "*",
   "entrypoints": {
     "fabric-gametest": ["dev.livingseasons.test.VideoClaimsTest", "dev.livingseasons.test.WarmArmorTest", "dev.livingseasons.test.WeatherTest", "dev.livingseasons.test.StraySnowTest"],
-    "fabric-client-gametest": ["dev.livingseasons.test.ScreenshotTest"]
+    "fabric-client-gametest": ["dev.livingseasons.test.ScreenshotTest", "dev.livingseasons.test.ShowcaseFilm", "dev.livingseasons.test.StarFilm"]
   },
+  "mixins": ["film.mixins.json"],
   "depends": { "living_seasons": "*" }
 }

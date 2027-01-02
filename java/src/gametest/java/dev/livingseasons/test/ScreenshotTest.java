@@ -57,6 +57,8 @@ public class ScreenshotTest implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
+		if (System.getenv("LS_FILM") != null) return;
+
 		this.context = context;
 		// Software rendering keeps the server permanently behind schedule, and then vanilla never gets round to loading chunks.
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(server -> server.tickRateManager().setTickRate(4));
